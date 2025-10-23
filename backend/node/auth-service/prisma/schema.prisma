@@ -1,3 +1,4 @@
+// Complete schema for all services
 generator client {
   provider = "prisma-client-js"
   output   = "../src/generated/prisma"
@@ -9,14 +10,47 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
+// ============================================================================
+// ACCOUNTS & AUTH
+// ============================================================================
+
 model Account {
   id           String         @id @default(uuid())
   phone        String         @unique
-  tokenBalance Int            @default(0) @map("token_balance")
-  createdAt    DateTime       @default(now()) @map("created_at")
-  updatedAt    DateTime       @updatedAt @map("updated_at")
+  tokenBalance Int            @default(100) @map("token_balance")
   
-  verifications Verification[]
+  // Token economy
+  tokensEarnedLifetime  Decimal @default(0) @map("tokens_earned_lifetime") @db.Decimal(12, 2)
+  tokensSpentLifetime   Decimal @default(0) @map("tokens_spent_lifetime") @db.Decimal(12, 2)
+  
+  // Taxation & Stipend
+  lastTaxCollectedAt    DateTime? @map("last_tax_collected_at")
+  lastStipendReceivedAt DateTime? @map("last_stipend_received_at")
+  totalTaxPaid          Decimal   @default(0) @map("total_tax_paid") @db.Decimal(12, 2)
+  totalStipendReceived  Decimal   @default(0) @map("total_stipend_received") @db.Decimal(12, 2)
+  
+  // Activity
+  dailyCommentsFreeRemaining Int      @default(2) @map("daily_comments_free_remaining")
+  dailyCommentsResetAt       DateTime @default(now()) @map("daily_comments_reset_at") @db.Date
+  lastActiveAt               DateTime @default(now()) @map("last_active_at")
+  
+  // Stats
+  postsCreatedCount    Int @default(0) @map("posts_created_count")
+  commentsCreatedCount Int @default(0) @map("comments_created_count")
+  
+  // Metadata
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  
+  // Relations
+  verifications    Verification[]
+  pages           Page[]
+  posts           Post[]
+  comments        Comment[]
+  spentTokens     TokenTransaction[] @relation("spender")
+  receivedTokens  TokenTransaction[] @relation("recipient")
+  taxCollections  TaxCollection[]
+  stipends        StipendDistribution[]
 
   @@map("accounts")
 }
@@ -32,4 +66,217 @@ model Verification {
   account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
 
   @@map("verifications")
+}
+
+// ============================================================================
+// USER PROFILES
+// ============================================================================
+
+model Page {
+  id          String  @id @default(uuid()) @map("page_id")
+  accountId   String  @map("account_id")
+  
+  username    String  @unique
+  displayName String  @map("display_name")
+  bio         String?
+  avatarUrl   String? @map("avatar_url")
+  
+  isActive    Boolean @default(true) @map("is_active")
+  isPrimary   Boolean @default(true) @map("is_primary")
+  
+  // Stats
+  followersCount      Int     @default(0) @map("followers_count")
+  postsCount          Int     @default(0) @map("posts_count")
+  totalTokensEarned   Decimal @default(0) @map("total_tokens_earned") @db.Decimal(12, 2)
+  
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  
+  account  Account   @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  posts    Post[]
+  comments Comment[]
+
+  @@map("pages")
+}
+
+// ============================================================================
+// CONTENT
+// ============================================================================
+
+model Post {
+  id        String @id @default(uuid()) @map("post_id")
+  pageId    String @map("page_id")
+  accountId String @map("account_id")
+  
+  content     String
+  contentHash String? @map("content_hash")
+  
+  // Token metrics
+  totalTokensReceived Decimal @default(0) @map("total_tokens_received") @db.Decimal(12, 2)
+  uniqueSpendersCount Int     @default(0) @map("unique_spenders_count")
+  
+  // MLFQ
+  queueLevel           Int      @default(0) @map("queue_level")
+  queueEnteredAt       DateTime @default(now()) @map("queue_entered_at")
+  lastQueuePromotionAt DateTime? @map("last_queue_promotion_at")
+  lastQueueDemotionAt  DateTime? @map("last_queue_demotion_at")
+  
+  // Decay
+  decayRate            Decimal  @default(0.02) @map("decay_rate") @db.Decimal(5, 4)
+  lastDecayAppliedAt   DateTime @default(now()) @map("last_decay_applied_at")
+  lastTokenReceivedAt  DateTime? @map("last_token_received_at")
+  tokensLostToDecay    Decimal  @default(0) @map("tokens_lost_to_decay") @db.Decimal(12, 2)
+  
+  // Ranking
+  visibilityScore     Decimal @default(0) @map("visibility_score") @db.Decimal(12, 4)
+  engagementVelocity  Decimal @default(0) @map("engagement_velocity") @db.Decimal(12, 4)
+  
+  // Stats
+  commentsCount Int    @default(0) @map("comments_count")
+  viewsCount    BigInt @default(0) @map("views_count")
+  
+  // Lifecycle
+  isEdited  Boolean   @default(false) @map("is_edited")
+  editedAt  DateTime? @map("edited_at")
+  deletedAt DateTime? @map("deleted_at")
+  deletedBy String?   @map("deleted_by")
+  
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  
+  page         Page               @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  account      Account            @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  comments     Comment[]
+  transactions TokenTransaction[]
+  decayEvents  DecayEvent[]
+
+  @@map("posts")
+}
+
+model Comment {
+  id        String @id @default(uuid()) @map("comment_id")
+  postId    String @map("post_id")
+  pageId    String @map("page_id")
+  accountId String @map("account_id")
+  
+  content String
+  
+  // Token metrics
+  totalTokensReceived Decimal @default(0) @map("total_tokens_received") @db.Decimal(12, 2)
+  uniqueSpendersCount Int     @default(0) @map("unique_spenders_count")
+  
+  // Threading
+  parentCommentId String? @map("parent_comment_id")
+  threadDepth     Int     @default(0) @map("thread_depth")
+  
+  // Cost tracking
+  wasFree   Boolean @default(true) @map("was_free")
+  tokenCost Decimal @default(0) @map("token_cost") @db.Decimal(4, 2)
+  
+  deletedAt DateTime? @map("deleted_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  
+  post            Post               @relation(fields: [postId], references: [id], onDelete: Cascade)
+  page            Page               @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  account         Account            @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  parentComment   Comment?           @relation("CommentThread", fields: [parentCommentId], references: [id], onDelete: Cascade)
+  replies         Comment[]          @relation("CommentThread")
+  transactions    TokenTransaction[]
+
+  @@map("comments")
+}
+
+// ============================================================================
+// TOKEN ECONOMY
+// ============================================================================
+
+model TokenTransaction {
+  id String @id @default(uuid()) @map("transaction_id")
+  
+  // Spender
+  spenderAccountId String  @map("spender_account_id")
+  spenderPageId    String? @map("spender_page_id")
+  
+  // Target
+  targetType String @map("target_type") // 'post' or 'comment'
+  targetId   String @map("target_id")
+  
+  // Amounts
+  tokensSpent        Decimal @map("tokens_spent") @db.Decimal(12, 2)
+  tokensToCreator    Decimal @map("tokens_to_creator") @db.Decimal(12, 2)
+  tokensToGovernment Decimal @map("tokens_to_government") @db.Decimal(12, 2)
+  tokensBurned       Decimal @map("tokens_burned") @db.Decimal(12, 2)
+  
+  // Recipient
+  recipientAccountId String? @map("recipient_account_id")
+  recipientPageId    String? @map("recipient_page_id")
+  
+  // Unlike window
+  canUnlikeUntil DateTime  @map("can_unlike_until")
+  unlikedAt      DateTime? @map("unliked_at")
+  
+  createdAt DateTime @default(now()) @map("created_at")
+  
+  spenderAccount   Account  @relation("spender", fields: [spenderAccountId], references: [id])
+  recipientAccount Account? @relation("recipient", fields: [recipientAccountId], references: [id])
+  post             Post?    @relation(fields: [targetId], references: [id])
+  comment          Comment? @relation(fields: [targetId], references: [id])
+
+  @@map("token_transactions")
+}
+
+model TaxCollection {
+  id String @id @default(uuid()) @map("collection_id")
+  
+  accountId String @map("account_id")
+  
+  balanceBefore Decimal @map("balance_before") @db.Decimal(12, 2)
+  taxBracket    String  @map("tax_bracket")
+  taxRate       Decimal @map("tax_rate") @db.Decimal(5, 4)
+  tokensTaxed   Decimal @map("tokens_taxed") @db.Decimal(12, 2)
+  balanceAfter  Decimal @map("balance_after") @db.Decimal(12, 2)
+  
+  collectedAt DateTime @default(now()) @map("collected_at")
+  
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@map("tax_collections")
+}
+
+model StipendDistribution {
+  id String @id @default(uuid()) @map("distribution_id")
+  
+  accountId String @map("account_id")
+  
+  baseStipend      Decimal @map("base_stipend") @db.Decimal(12, 2)
+  engagementBonus  Decimal @default(0) @map("engagement_bonus") @db.Decimal(12, 2)
+  newUserBonus     Decimal @default(0) @map("new_user_bonus") @db.Decimal(12, 2)
+  totalStipend     Decimal @map("total_stipend") @db.Decimal(12, 2)
+  
+  wasActive                Boolean @map("was_active")
+  tokensEarnedLastWeek     Decimal @default(0) @map("tokens_earned_last_week") @db.Decimal(12, 2)
+  
+  distributedAt DateTime @default(now()) @map("distributed_at")
+  
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@map("stipend_distributions")
+}
+
+model DecayEvent {
+  id String @id @default(uuid()) @map("event_id")
+  
+  postId String @map("post_id")
+  
+  balanceBefore  Decimal @map("balance_before") @db.Decimal(12, 2)
+  decayRate      Decimal @map("decay_rate") @db.Decimal(5, 4)
+  tokensDecayed  Decimal @map("tokens_decayed") @db.Decimal(12, 2)
+  balanceAfter   Decimal @map("balance_after") @db.Decimal(12, 2)
+  
+  appliedAt DateTime @default(now()) @map("applied_at")
+  
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@map("decay_events")
 }
