@@ -1,0 +1,358 @@
+Directory structure:
+└── auth-service/
+    ├── package.json
+    ├── prisma.config.ts
+    ├── tsconfig.json
+    ├── prisma/
+    │   └── schema.prisma
+    └── src/
+        ├── app.ts
+        ├── server.ts
+        ├── api/
+        │   ├── controllers/
+        │   │   └── auth.controller.ts
+        │   ├── routes/
+        │   │   └── auth.routes.ts
+        │   ├── schemas/
+        │   │   └── auth.schema.ts
+        │   └── services/
+        │       └── otp.service.ts
+        ├── middleware/
+        │   └── error.middleware.ts
+        └── utils/
+            └── prisma.ts
+
+================================================
+FILE: package.json
+================================================
+{
+  "name": "auth-service",
+  "version": "1.0.0",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "ts-node-dev --respawn src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.18.0",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.0",
+    "twilio": "^5.10.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^4.17.21",
+    "@types/jsonwebtoken": "^9.0.2",
+    "@types/node": "^20.6.3",
+    "prisma": "^6.18.0",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.1.6"
+  }
+}
+
+
+
+================================================
+FILE: prisma.config.ts
+================================================
+import { defineConfig, env } from "prisma/config";
+
+export default defineConfig({
+  schema: "prisma/schema.prisma",
+  migrations: {
+    path: "prisma/migrations",
+  },
+  engine: "classic",
+  datasource: {
+    url: env("DATABASE_URL"),
+    directUrl: env("DIRECT_URL")
+  },
+});
+
+
+
+================================================
+FILE: tsconfig.json
+================================================
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "CommonJS",
+    "outDir": "dist",
+    "rootDir": "src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true
+  },
+  "include": ["src"]
+}
+
+
+
+================================================
+FILE: prisma/schema.prisma
+================================================
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Account {
+  account_id        String   @id @default(uuid())
+  phone_number      String   @unique
+  phone_verified_at DateTime?
+  created_at        DateTime @default(now())
+  updated_at        DateTime @default(now())
+
+  phoneVerifications PhoneVerification[]
+}
+
+model PhoneVerification {
+  verification_id    String   @id @default(uuid())
+  phone_number       String
+  verification_code  String
+  code_hash          String
+  attempts           Int      @default(0)
+  max_attempts       Int      @default(3)
+  verified_at        DateTime?
+  expires_at         DateTime
+  created_at         DateTime @default(now())
+
+  account Account? @relation(fields: [phone_number], references: [phone_number])
+}
+
+
+
+================================================
+FILE: src/app.ts
+================================================
+import express from 'express';
+import cors from 'cors';
+import authRoutes from './api/routes/auth.routes';
+import { errorHandler } from './middleware/error.middleware';
+
+const app = express();
+
+// Middlewares
+app.use(cors());
+app.use(express.json());
+
+// Routes
+app.use('/api/v1/auth', authRoutes);
+
+// Global Error Handler
+app.use(errorHandler);
+
+export default app;
+
+
+
+================================================
+FILE: src/server.ts
+================================================
+import app from "./app";
+import dotenv from "dotenv";
+import "dotenv/config";
+
+dotenv.config();
+
+const PORT = process.env.PORT || 4000;
+
+app.listen(PORT, () => {
+  console.log(`Auth Service running on port ${PORT}`);
+});
+
+
+
+================================================
+FILE: src/api/controllers/auth.controller.ts
+================================================
+// src/api/controllers/auth.controller.ts
+import { Request, Response, NextFunction } from "express";
+import prisma from "../../utils/prisma";
+import { sendOtp as sendOtpService } from "../services/otp.service";
+import { sendOtpSchema, verifyOtpSchema } from "../schemas/auth.schema";
+import jwt from "jsonwebtoken";
+
+const generateOtp = () =>
+  Math.floor(100000 + Math.random() * 900000).toString();
+
+export const sendOtp = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const { phone } = sendOtpSchema.parse(req.body);
+
+    let account = await prisma.account.findUnique({ where: { phone } });
+    if (!account) {
+      account = await prisma.account.create({ data: { phone } });
+    }
+
+    const code = generateOtp();
+    const expiresAt = new Date(Date.now() + 5 * 60 * 1000); // 5 minutes
+
+    const verification = await prisma.verification.create({
+      data: {
+        code,
+        accountId: account.id,
+        expiresAt,
+      },
+    });
+
+    await sendOtpService(phone, code);
+
+    res.status(200).json({
+      verification_id: verification.id,
+      expires_at: expiresAt.toISOString(),
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+export const verifyOtp = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const { verification_id, code } = verifyOtpSchema.parse(req.body);
+
+    const verification = await prisma.verification.findUnique({
+      where: { id: verification_id },
+      include: { account: true },
+    });
+
+    if (!verification) throw new Error("Invalid verification ID");
+    if (verification.verified) throw new Error("OTP already used");
+    if (verification.code !== code) throw new Error("Invalid OTP");
+    if (verification.expiresAt < new Date()) throw new Error("OTP expired");
+
+    // Mark as verified
+    await prisma.verification.update({
+      where: { id: verification_id },
+      data: { verified: true },
+    });
+
+    const tokenPayload = {
+      accountId: verification.account.id,
+      phone: verification.account.phone,
+    };
+    const accessToken = jwt.sign(tokenPayload, process.env.JWT_SECRET!, {
+      // expiresIn: process.env.JWT_EXPIRES_IN || "15m",
+      expiresIn: "1h",
+    });
+
+    const refreshToken = jwt.sign(tokenPayload, process.env.JWT_SECRET!, {
+      expiresIn: "7d",
+    });
+
+    res.status(200).json({
+      account: {
+        account_id: verification.account.id,
+        phone_number: verification.account.phone,
+        token_balance: verification.account.tokenBalance,
+      },
+      tokens: { access: accessToken, refresh: refreshToken },
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+
+
+================================================
+FILE: src/api/routes/auth.routes.ts
+================================================
+import { Router } from 'express';
+import { sendOtp, verifyOtp } from '../controllers/auth.controller';
+
+const router = Router();
+
+router.post('/send-otp', sendOtp);
+router.post('/verify-otp', verifyOtp);
+
+export default router;
+
+
+
+================================================
+FILE: src/api/schemas/auth.schema.ts
+================================================
+// src/api/schemas/auth.schema.ts
+import { z } from 'zod';
+
+export const sendOtpSchema = z.object({
+  phone: z.string().min(10).max(15),
+});
+
+export const verifyOtpSchema = z.object({
+  verification_id: z.string(),
+  code: z.string().length(6),
+});
+
+
+
+================================================
+FILE: src/api/services/otp.service.ts
+================================================
+// src/api/services/otp.service.ts
+import twilio from 'twilio';
+import dotenv from 'dotenv';
+dotenv.config();
+
+const client = twilio(process.env.TWILIO_SID, process.env.TWILIO_AUTH_TOKEN);
+
+export const sendOtp = async (phone: string, code: string) => {
+  await client.messages.create({
+    body: `Your OTP code is: ${code}`,
+    from: process.env.TWILIO_PHONE,
+    to: phone,
+  });
+};
+
+
+
+================================================
+FILE: src/middleware/error.middleware.ts
+================================================
+import { Request, Response, NextFunction } from 'express';
+
+export const errorHandler = (err: any, req: Request, res: Response, next: NextFunction) => {
+  console.error(err);
+  res.status(500).json({ error: err.message || 'Internal Server Error' });
+};
+
+
+
+================================================
+FILE: src/utils/prisma.ts
+================================================
+// src/utils/prisma.ts
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
+export default prisma;
+
+

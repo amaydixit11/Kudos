@@ -1,0 +1,91 @@
+# ------------------------------
+# Global
+# ------------------------------
+# OS / Editor / Misc
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*.swo
+*.bak
+*.pid
+*.seed
+*.lock
+.env
+.env.*
+!.env.example
+
+# Node version manager files
+.nvmrc
+.node-version
+
+# ------------------------------
+# Node / TypeScript (Backend & Frontend)
+# ------------------------------
+node_modules/
+dist/
+build/
+coverage/
+.nyc_output/
+lib/
+.cache/
+tmp/
+temp/
+
+# TypeScript
+*.tsbuildinfo
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ------------------------------
+# Prisma
+# ------------------------------
+/backend/node/auth-service/prisma/dev.db
+/backend/node/auth-service/prisma/migrations/
+*.db-journal
+
+# ------------------------------
+# Next.js (Frontend)
+# ------------------------------
+.next/
+out/
+.vercel/
+.next.cache/
+# Optional: if using Next.js standalone build
+standalone/
+
+# Next.js build artifacts
+frontend/.next/
+frontend/out/
+frontend/.vercel/
+
+# ------------------------------
+# IDE / Editor Specific
+# ------------------------------
+.vscode/
+.idea/
+*.iml
+*.sublime-workspace
+*.sublime-project
+
+# ------------------------------
+# Lock files (optional - uncomment if you want consistent installs)
+# ------------------------------
+# yarn.lock
+# package-lock.json
+# pnpm-lock.yaml
+# bun.lockb
+
+# ------------------------------
+# Miscellaneous
+# ------------------------------
+coverage-final.json
+eslintcache
+stylelintcache
+tsconfig.tsbuildinfo
+.cache-loader
