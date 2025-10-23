@@ -1,0 +1,122 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Account {
+  id           String   @id @default(uuid())
+  phone        String   @unique
+  tokenBalance Int      @default(100) @map("token_balance")
+  
+  dailyCommentsFreeRemaining Int      @default(2) @map("daily_comments_free_remaining")
+  dailyCommentsResetAt       DateTime @default(now()) @map("daily_comments_reset_at") @db.Date
+  
+  postsCreatedCount    Int @default(0) @map("posts_created_count")
+  commentsCreatedCount Int @default(0) @map("comments_created_count")
+  
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  
+  pages    Page[]
+  posts    Post[]
+  comments Comment[]
+
+  @@map("accounts")
+}
+
+model Page {
+  id          String  @id @default(uuid()) @map("page_id")
+  accountId   String  @map("account_id")
+  
+  username    String  @unique
+  displayName String  @map("display_name")
+  bio         String?
+  avatarUrl   String? @map("avatar_url")
+  
+  isActive  Boolean @default(true) @map("is_active")
+  isPrimary Boolean @default(true) @map("is_primary")
+  
+  postsCount Int @default(0) @map("posts_count")
+  
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  
+  account  Account   @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  posts    Post[]
+  comments Comment[]
+
+  @@map("pages")
+}
+
+model Post {
+  id        String @id @default(uuid()) @map("post_id")
+  pageId    String @map("page_id")
+  accountId String @map("account_id")
+  
+  content     String
+  contentHash String? @map("content_hash")
+  
+  totalTokensReceived Decimal @default(0) @map("total_tokens_received") @db.Decimal(12, 2)
+  uniqueSpendersCount Int     @default(0) @map("unique_spenders_count")
+  
+  queueLevel         Int      @default(0) @map("queue_level")
+  queueEnteredAt     DateTime @default(now()) @map("queue_entered_at")
+  visibilityScore    Decimal  @default(0) @map("visibility_score") @db.Decimal(12, 4)
+  engagementVelocity Decimal  @default(0) @map("engagement_velocity") @db.Decimal(12, 4)
+  
+  commentsCount Int    @default(0) @map("comments_count")
+  viewsCount    BigInt @default(0) @map("views_count")
+  
+  isEdited  Boolean   @default(false) @map("is_edited")
+  editedAt  DateTime? @map("edited_at")
+  deletedAt DateTime? @map("deleted_at")
+  
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  
+  page     Page      @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  account  Account   @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  comments Comment[]
+
+  @@index([pageId, createdAt(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+  @@index([queueLevel, visibilityScore(sort: Desc), createdAt(sort: Desc)])
+  @@map("posts")
+}
+
+model Comment {
+  id        String @id @default(uuid()) @map("comment_id")
+  postId    String @map("post_id")
+  pageId    String @map("page_id")
+  accountId String @map("account_id")
+  
+  content String
+  
+  totalTokensReceived Decimal @default(0) @map("total_tokens_received") @db.Decimal(12, 2)
+  uniqueSpendersCount Int     @default(0) @map("unique_spenders_count")
+  
+  parentCommentId String? @map("parent_comment_id")
+  threadDepth     Int     @default(0) @map("thread_depth")
+  
+  wasFree   Boolean @default(true) @map("was_free")
+  tokenCost Decimal @default(0) @map("token_cost") @db.Decimal(4, 2)
+  
+  deletedAt DateTime? @map("deleted_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  
+  post          Post      @relation(fields: [postId], references: [id], onDelete: Cascade)
+  page          Page      @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  account       Account   @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  parentComment Comment?  @relation("CommentThread", fields: [parentCommentId], references: [id], onDelete: Cascade)
+  replies       Comment[] @relation("CommentThread")
+
+  @@index([postId, createdAt(sort: Desc)])
+  @@map("comments")
+}
