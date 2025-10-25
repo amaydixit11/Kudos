@@ -234,9 +234,10 @@ CREATE INDEX idx_transactions_spender ON token_transactions(spender_account_id, 
 CREATE INDEX idx_transactions_recipient ON token_transactions(recipient_account_id, created_at DESC) 
     WHERE recipient_account_id IS NOT NULL;
 CREATE INDEX idx_transactions_target ON token_transactions(target_type, target_id, created_at DESC);
-CREATE INDEX idx_transactions_unlikeable ON token_transactions(
-    spender_account_id, can_unlike_until
-) WHERE unliked_at IS NULL AND can_unlike_until > NOW();
+DROP INDEX IF EXISTS idx_transactions_unlikeable;
+
+CREATE INDEX idx_transactions_unlikeable ON token_transactions(spender_account_id, can_unlike_until)
+ WHERE unliked_at IS NULL;
 
 -- Tax Collections: Weekly progressive taxation
 CREATE TABLE tax_collections (

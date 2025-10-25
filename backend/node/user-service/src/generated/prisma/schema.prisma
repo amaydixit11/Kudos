@@ -1,0 +1,78 @@
+// User Service Prisma Schema
+// This is a subset of the full schema focused on user/page management
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================================================
+// ACCOUNTS
+// ============================================================================
+
+model Account {
+  id           String @id @default(uuid())
+  phone        String @unique
+  tokenBalance Int    @default(100) @map("token_balance")
+
+  // Token economy
+  tokensEarnedLifetime Decimal @default(0) @map("tokens_earned_lifetime") @db.Decimal(12, 2)
+  tokensSpentLifetime  Decimal @default(0) @map("tokens_spent_lifetime") @db.Decimal(12, 2)
+
+  // Activity
+  lastActiveAt DateTime @default(now()) @map("last_active_at")
+
+  // Stats
+  postsCreatedCount    Int @default(0) @map("posts_created_count")
+  commentsCreatedCount Int @default(0) @map("comments_created_count")
+
+  // Metadata
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  pages Page[]
+
+  @@map("accounts")
+}
+
+// ============================================================================
+// USER PROFILES (PAGES)
+// ============================================================================
+
+model Page {
+  id        String @id @default(uuid()) @map("page_id")
+  accountId String @map("account_id")
+
+  // Identity
+  username    String  @unique
+  displayName String  @map("display_name")
+  bio         String?
+  avatarUrl   String? @map("avatar_url")
+
+  // Status
+  isActive  Boolean @default(true) @map("is_active")
+  isPrimary Boolean @default(true) @map("is_primary")
+
+  // Stats (denormalized for performance)
+  followersCount    Int     @default(0) @map("followers_count")
+  postsCount        Int     @default(0) @map("posts_count")
+  totalTokensEarned Decimal @default(0) @map("total_tokens_earned") @db.Decimal(12, 2)
+
+  // Metadata
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  account Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId])
+  @@index([username])
+  @@map("pages")
+}
