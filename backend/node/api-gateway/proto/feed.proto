@@ -1,0 +1,72 @@
+syntax = "proto3";
+package feed;
+
+service FeedService {
+  rpc GetGlobalFeed (FeedRequest) returns (FeedResponse);
+  rpc GetPersonalizedFeed (PersonalizedFeedRequest) returns (FeedResponse);
+  rpc GetTrendingPosts (TrendingPostsRequest) returns (FeedResponse);
+}
+
+message FeedRequest {
+  optional string account_id = 1;
+  repeated int32 queue_levels = 2;
+  int32 limit = 3;
+  int32 offset = 4;
+  optional string sort_by = 5;  // "visibility_score", "created_at", "tokens"
+}
+
+message PersonalizedFeedRequest {
+  string account_id = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+  optional FeedPreferences preferences = 4;
+}
+
+message FeedPreferences {
+  optional double min_tokens = 1;
+  optional int32 max_queue_level = 2;
+}
+
+message TrendingPostsRequest {
+  string time_window = 1;  // "hour", "day", "week"
+  int32 limit = 2;
+}
+
+message FeedPost {
+  string post_id = 1;
+  string page_id = 2;
+  string username = 3;
+  string display_name = 4;
+  optional string avatar_url = 5;
+  string content = 6;
+  double total_tokens_received = 7;
+  int32 unique_spenders_count = 8;
+  int32 comments_count = 9;
+  string views_count = 10;
+  int32 queue_level = 11;
+  double visibility_score = 12;
+  double engagement_velocity = 13;
+  string created_at = 14;
+  string updated_at = 15;
+  optional bool has_spent = 16;
+  optional double tokens_spent_by_me = 17;
+}
+
+message Pagination {
+  int32 total = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+  bool has_more = 4;
+}
+
+message QueueDistribution {
+  int32 queue_0 = 1;
+  int32 queue_1 = 2;
+  int32 queue_2 = 3;
+}
+
+message FeedResponse {
+  repeated FeedPost posts = 1;
+  Pagination pagination = 2;
+  optional QueueDistribution queue_distribution = 3;
+}

@@ -1,13 +1,8 @@
--- ============================================================================
 -- EXTENSION SETUP
--- ============================================================================
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS "pg_trgm"; -- For fuzzy text search
 
--- ============================================================================
 -- CORE ENTITIES
--- ============================================================================
-
 -- Accounts: One per phone number, holds all tokens
 CREATE TABLE accounts (
     account_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -44,14 +39,12 @@ CREATE TABLE accounts (
     
     CONSTRAINT chk_phone_format CHECK (phone_number ~ '^\+[1-9]\d{1,14}$')
 );
-
 CREATE INDEX idx_accounts_phone ON accounts(phone_number);
 CREATE INDEX idx_accounts_balance ON accounts(token_balance DESC) WHERE token_balance > 0;
 CREATE INDEX idx_accounts_tax ON accounts(last_tax_collected_at, token_balance) 
     WHERE token_balance > 200;
 CREATE INDEX idx_accounts_stipend ON accounts(last_stipend_received_at, last_active_at);
 CREATE INDEX idx_accounts_active ON accounts(last_active_at DESC);
-
 -- Pages: User identity (MVP: 1 per account)
 CREATE TABLE pages (
     page_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -79,11 +72,9 @@ CREATE TABLE pages (
     CONSTRAINT chk_username_format CHECK (username ~ '^[a-z0-9_]{3,30}$'),
     CONSTRAINT chk_bio_length CHECK (LENGTH(bio) <= 500)
 );
-
 CREATE UNIQUE INDEX idx_pages_username ON pages(LOWER(username));
 CREATE INDEX idx_pages_account ON pages(account_id);
 CREATE INDEX idx_pages_created ON pages(created_at DESC);
-
 -- Posts: Content created by pages
 CREATE TABLE posts (
     post_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -135,25 +126,19 @@ CREATE TABLE posts (
     
     CONSTRAINT chk_content_length CHECK (LENGTH(content) BETWEEN 1 AND 2000)
 );
-
 CREATE INDEX idx_posts_page ON posts(page_id, created_at DESC) WHERE deleted_at IS NULL;
 CREATE INDEX idx_posts_account ON posts(account_id, created_at DESC);
 CREATE INDEX idx_posts_created ON posts(created_at DESC) WHERE deleted_at IS NULL;
-
 -- Hot Feed: Queue 0-1, sorted by visibility score then time
 CREATE INDEX idx_posts_hot_feed ON posts(queue_level, visibility_score DESC, created_at DESC) 
     WHERE deleted_at IS NULL AND queue_level IN (0, 1);
-
--- Token leaderboard
+    -- Token leaderboard
 CREATE INDEX idx_posts_tokens ON posts(total_tokens_received DESC) WHERE deleted_at IS NULL;
-
 -- Decay job
 CREATE INDEX idx_posts_decay ON posts(last_decay_applied_at, total_tokens_received) 
     WHERE deleted_at IS NULL AND total_tokens_received > 0;
-
--- Queue management
+    -- Queue management
 CREATE INDEX idx_posts_queue ON posts(queue_level, queue_entered_at) WHERE deleted_at IS NULL;
-
 -- Comments: Responses to posts
 CREATE TABLE comments (
     comment_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -185,15 +170,12 @@ CREATE TABLE comments (
     
     CONSTRAINT chk_comment_length CHECK (LENGTH(content) BETWEEN 1 AND 1000)
 );
-
 CREATE INDEX idx_comments_post ON comments(post_id, created_at DESC) WHERE deleted_at IS NULL;
 CREATE INDEX idx_comments_page ON comments(page_id, created_at DESC);
 CREATE INDEX idx_comments_account ON comments(account_id, created_at DESC);
 CREATE INDEX idx_comments_parent ON comments(parent_comment_id) WHERE parent_comment_id IS NOT NULL;
 
--- ============================================================================
 -- TOKEN ECONOMY
--- ============================================================================
 
 -- Token Transactions: Every token movement is recorded
 CREATE TABLE token_transactions (
@@ -229,17 +211,14 @@ CREATE TABLE token_transactions (
     ),
     CONSTRAINT chk_not_self_spend CHECK (spender_account_id != recipient_account_id)
 );
-
 CREATE INDEX idx_transactions_spender ON token_transactions(spender_account_id, created_at DESC);
 CREATE INDEX idx_transactions_recipient ON token_transactions(recipient_account_id, created_at DESC) 
     WHERE recipient_account_id IS NOT NULL;
 CREATE INDEX idx_transactions_target ON token_transactions(target_type, target_id, created_at DESC);
 DROP INDEX IF EXISTS idx_transactions_unlikeable;
-
 CREATE INDEX idx_transactions_unlikeable ON token_transactions(spender_account_id, can_unlike_until)
  WHERE unliked_at IS NULL;
-
--- Tax Collections: Weekly progressive taxation
+ -- Tax Collections: Weekly progressive taxation
 CREATE TABLE tax_collections (
     collection_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     account_id UUID NOT NULL REFERENCES accounts(account_id) ON DELETE CASCADE,
@@ -254,10 +233,8 @@ CREATE TABLE tax_collections (
     
     CONSTRAINT chk_tax_math CHECK (balance_after = balance_before - tokens_taxed)
 );
-
 CREATE INDEX idx_tax_account ON tax_collections(account_id, collected_at DESC);
 CREATE INDEX idx_tax_collected ON tax_collections(collected_at DESC);
-
 -- Stipend Distributions: Weekly universal basic income
 CREATE TABLE stipend_distributions (
     distribution_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -277,10 +254,8 @@ CREATE TABLE stipend_distributions (
         total_stipend = base_stipend + engagement_bonus + new_user_bonus
     )
 );
-
 CREATE INDEX idx_stipend_account ON stipend_distributions(account_id, distributed_at DESC);
 CREATE INDEX idx_stipend_distributed ON stipend_distributions(distributed_at DESC);
-
 -- Decay Events: Track token decay applications
 CREATE TABLE decay_events (
     event_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -295,13 +270,10 @@ CREATE TABLE decay_events (
     
     CONSTRAINT chk_decay_math CHECK (balance_after = balance_before - tokens_decayed)
 );
-
 CREATE INDEX idx_decay_post ON decay_events(post_id, applied_at DESC);
 CREATE INDEX idx_decay_applied ON decay_events(applied_at DESC);
 
--- ============================================================================
 -- SYSTEM STATE & MONITORING
--- ============================================================================
 
 -- System State: Global token supply and system metrics
 CREATE TABLE system_state (
@@ -330,10 +302,8 @@ CREATE TABLE system_state (
     -- Metadata
     updated_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
-
 -- Initialize system state
 INSERT INTO system_state (id) VALUES (1);
-
 -- Phone Verifications: OTP management
 CREATE TABLE phone_verifications (
     verification_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
@@ -352,12 +322,10 @@ CREATE TABLE phone_verifications (
     
     CONSTRAINT chk_code_format CHECK (verification_code ~ '^\d{6}$')
 );
-
 CREATE INDEX idx_verifications_phone ON phone_verifications(phone_number, created_at DESC);
 CREATE INDEX idx_verifications_expiry ON phone_verifications(expires_at) 
     WHERE verified_at IS NULL;
-
--- Notifications: User alerts
+    -- Notifications: User alerts
 CREATE TABLE notifications (
     notification_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     account_id UUID NOT NULL REFERENCES accounts(account_id) ON DELETE CASCADE,
@@ -379,12 +347,10 @@ CREATE TABLE notifications (
         'stipend_received', 'post_boosted', 'unlike_refund'
     ))
 );
-
 CREATE INDEX idx_notifications_account ON notifications(account_id, is_read, created_at DESC);
 CREATE INDEX idx_notifications_unread ON notifications(account_id, created_at DESC) 
     WHERE is_read = FALSE;
-
--- Audit Logs: System-wide audit trail
+    -- Audit Logs: System-wide audit trail
 CREATE TABLE audit_logs (
     log_id BIGSERIAL PRIMARY KEY,
     
@@ -401,15 +367,12 @@ CREATE TABLE audit_logs (
     
     created_at TIMESTAMP NOT NULL DEFAULT NOW()
 );
-
 CREATE INDEX idx_audit_account ON audit_logs(account_id, created_at DESC);
 CREATE INDEX idx_audit_action ON audit_logs(action, created_at DESC);
 CREATE INDEX idx_audit_entity ON audit_logs(entity_type, entity_id, created_at DESC);
 CREATE INDEX idx_audit_created ON audit_logs(created_at DESC);
 
--- ============================================================================
 -- VIEWS FOR COMMON QUERIES
--- ============================================================================
 
 -- Hot Feed View
 CREATE VIEW v_hot_feed AS
@@ -431,7 +394,6 @@ JOIN pages pg ON p.page_id = pg.page_id
 WHERE p.deleted_at IS NULL
     AND p.queue_level IN (0, 1)
 ORDER BY p.visibility_score DESC, p.created_at DESC;
-
 -- Account Wealth View
 CREATE VIEW v_account_wealth AS
 SELECT 
@@ -448,9 +410,7 @@ LEFT JOIN posts p ON a.account_id = p.account_id
     AND p.deleted_at IS NULL
 GROUP BY a.account_id;
 
--- ============================================================================
 -- FUNCTIONS & TRIGGERS
--- ============================================================================
 
 -- Update updated_at timestamp
 -- CREATE OR REPLACE FUNCTION update_updated_at_column()
@@ -460,16 +420,12 @@ GROUP BY a.account_id;
 --     RETURN NEW;
 -- END;
 -- $$ language 'plpgsql';
-
 -- CREATE TRIGGER update_accounts_updated_at BEFORE UPDATE ON accounts
 --     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
-
 -- CREATE TRIGGER update_pages_updated_at BEFORE UPDATE ON pages
 --     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
-
 -- CREATE TRIGGER update_posts_updated_at BEFORE UPDATE ON posts
 --     FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
-
 -- -- Reset daily free comments
 -- CREATE OR REPLACE FUNCTION reset_daily_free_comments()
 -- RETURNS TRIGGER AS $$
@@ -481,10 +437,8 @@ GROUP BY a.account_id;
 --     RETURN NEW;
 -- END;
 -- $$ language 'plpgsql';
-
 -- CREATE TRIGGER reset_free_comments_on_update BEFORE UPDATE ON accounts
 --     FOR EACH ROW EXECUTE FUNCTION reset_daily_free_comments();
-
 -- -- Maintain comment count on posts
 -- CREATE OR REPLACE FUNCTION update_post_comment_count()
 -- RETURNS TRIGGER AS $$
@@ -505,14 +459,10 @@ GROUP BY a.account_id;
 --     RETURN NEW;
 -- END;
 -- $$ language 'plpgsql';
-
 -- CREATE TRIGGER maintain_comment_count AFTER INSERT OR UPDATE ON comments
 --     FOR EACH ROW EXECUTE FUNCTION update_post_comment_count();
-
 -- ---
-
 -- ## 🔌 Complete API Design
-
 -- ### API Principles
 -- - **RESTful**: Resource-oriented URLs
 -- - **Versioned**: `/api/v1/...` for future compatibility
@@ -520,7 +470,6 @@ GROUP BY a.account_id;
 -- - **Secure**: JWT authentication, rate limiting
 -- - **Validated**: Zod schemas for all inputs
 -- - **Documented**: OpenAPI/Swagger spec
-
 -- ### Authentication Flow
 -- ┌─────────┐                                    ┌─────────┐
 -- │ Client  │                                    │  Server │

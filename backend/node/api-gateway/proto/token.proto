@@ -1,0 +1,103 @@
+syntax = "proto3";
+package token;
+
+service TokenService {
+  rpc SpendTokens (TokenSpendRequest) returns (TokenSpendResponse);
+  rpc UnlikeContent (TokenUnlikeRequest) returns (TokenUnlikeResponse);
+  rpc GetBalance (TokenBalanceRequest) returns (TokenBalanceResponse);
+  rpc GetTransactionHistory (TokenTransactionHistoryRequest) returns (TokenTransactionHistoryResponse);
+  rpc GetCommentCost (CommentCostRequest) returns (CommentCostResponse);
+  rpc ChargeComment (ChargeCommentRequest) returns (ChargeCommentResponse);
+}
+
+message TokenSpendRequest {
+  string account_id = 1;
+  optional string page_id = 2;
+  string target_type = 3;  // "post" or "comment"
+  string target_id = 4;
+  double amount = 5;
+}
+
+message TokenSpendResponse {
+  bool success = 1;
+  string transaction_id = 2;
+  double tokens_spent = 3;
+  double tokens_to_creator = 4;
+  double tokens_to_government = 5;
+  double tokens_burned = 6;
+  double new_balance = 7;
+  string can_unlike_until = 8;
+}
+
+message TokenUnlikeRequest {
+  string account_id = 1;
+  string transaction_id = 2;
+}
+
+message TokenUnlikeResponse {
+  bool success = 1;
+  double tokens_refunded = 2;
+  double new_balance = 3;
+}
+
+message TokenBalanceRequest {
+  string account_id = 1;
+}
+
+message TokenBalanceResponse {
+  string account_id = 1;
+  double token_balance = 2;
+  double tokens_earned_lifetime = 3;
+  double tokens_spent_lifetime = 4;
+}
+
+message TokenTransactionHistoryRequest {
+  string account_id = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+}
+
+message TokenTransaction {
+  string transaction_id = 1;
+  string spender_account_id = 2;
+  string target_type = 3;
+  string target_id = 4;
+  double tokens_spent = 5;
+  double tokens_to_creator = 6;
+  double tokens_to_government = 7;
+  double tokens_burned = 8;
+  optional string recipient_account_id = 9;
+  string can_unlike_until = 10;
+  optional string unliked_at = 11;
+  string created_at = 12;
+}
+
+message TokenTransactionHistoryResponse {
+  repeated TokenTransaction transactions = 1;
+  int32 total = 2;
+  int32 limit = 3;
+  int32 offset = 4;
+  bool has_more = 5;
+}
+
+message CommentCostRequest {
+  string account_id = 1;
+}
+
+message CommentCostResponse {
+  bool is_free = 1;
+  double cost = 2;
+  int32 free_remaining = 3;
+  bool has_sufficient_balance = 4;
+  double current_balance = 5;
+}
+
+message ChargeCommentRequest {
+  string account_id = 1;
+}
+
+message ChargeCommentResponse {
+  bool success = 1;
+  bool was_free = 2;
+  string message = 3;
+}
