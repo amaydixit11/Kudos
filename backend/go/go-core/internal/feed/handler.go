@@ -27,7 +27,11 @@ func (h *Handler) GetGlobalFeed(ctx context.Context, req *pb.FeedRequest) (*pb.F
 		QueueLevels: convertQueueLevels(req.QueueLevels),
 		Limit:       int(req.Limit),
 		Offset:      int(req.Offset),
-		SortBy:      req.SortBy,
+		SortBy:      "",
+	}
+
+	if req.SortBy != nil {
+		feedReq.SortBy = *req.SortBy
 	}
 
 	if req.AccountId != nil {
