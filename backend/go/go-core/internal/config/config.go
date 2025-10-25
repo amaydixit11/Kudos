@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"os"
 	"strconv"
-	"time"
 
 	"github.com/joho/godotenv"
 )
@@ -42,25 +41,6 @@ type Config struct {
 	EngagementBonus    float64 // 10 tokens
 	NewUserBonus       float64 // 20 tokens
 	NewUserWeeks       int     // 4 weeks
-
-	FeedServicePort string
-	RedisURL        string
-	FeedConfig      FeedConfiguration
-}
-type FeedConfiguration struct {
-	// Global feed mix
-	HotQueuePercentage  float64 // 70% from hot queue
-	WarmQueuePercentage float64 // 30% from warm queue
-
-	// Personalization
-	PersonalizedMixRatio float64 // 50% personalized, 50% global
-
-	// Cache settings
-	CacheTTL time.Duration // 5 minutes default
-
-	// Pagination
-	DefaultLimit int // 20 default
-	MaxLimit     int // 100 max
 }
 
 func Load() (*Config, error) {
@@ -99,18 +79,6 @@ func Load() (*Config, error) {
 		EngagementBonus:    10.0,
 		NewUserBonus:       20.0,
 		NewUserWeeks:       4,
-
-		FeedServicePort: getEnv("FEED_SERVICE_PORT", "50052"),
-		RedisURL:        getEnv("REDIS_URL", "redis://localhost:6379/0"),
-
-		FeedConfig: FeedConfiguration{
-			HotQueuePercentage:   getEnvFloat("FEED_HOT_PERCENTAGE", 0.7),
-			WarmQueuePercentage:  getEnvFloat("FEED_WARM_PERCENTAGE", 0.3),
-			PersonalizedMixRatio: getEnvFloat("FEED_PERSONALIZED_RATIO", 0.5),
-			CacheTTL:             time.Duration(getEnvInt("FEED_CACHE_TTL_MINUTES", 5)) * time.Minute,
-			DefaultLimit:         getEnvInt("FEED_DEFAULT_LIMIT", 20),
-			MaxLimit:             getEnvInt("FEED_MAX_LIMIT", 100),
-		},
 	}
 
 	// Validate required fields
