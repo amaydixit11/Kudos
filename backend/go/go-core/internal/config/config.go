@@ -48,7 +48,7 @@ func Load() (*Config, error) {
 	_ = godotenv.Load()
 
 	cfg := &Config{
-		ServerPort:  getEnv("PORT", "4004"), // Jobs service on 4004
+		ServerPort:  getEnv("JOBS_PORT", "4004"), // Jobs service on 4004
 		DatabaseURL: getEnv("DATABASE_URL", ""),
 		JWTSecret:   getEnv("JWT_SECRET", ""),
 		Environment: getEnv("NODE_ENV", "development"),
