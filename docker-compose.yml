@@ -29,7 +29,7 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=4000
-      - DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@postgres:5432/kudos
+      - DATABASE_URL=postgresql://postgres.lytidfiammskrbwpxzhk:${DB_PASSWORD}@aws-1-ap-south-1.pooler.supabase.com:6543/postgres?pgbouncer=true
       - JWT_SECRET=${JWT_SECRET}
       - TWILIO_SID=${TWILIO_SID}
       - TWILIO_AUTH_TOKEN=${TWILIO_AUTH_TOKEN}
@@ -40,6 +40,11 @@ services:
     restart: unless-stopped
     networks:
       - kudos-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:4000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
     # NOTE: You might want to add a healthcheck here too, 
     # similar to your other Node.js services.
 
@@ -52,7 +57,7 @@ services:
       - "4004:4004"
     environment:
       - PORT=4004
-      - DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@postgres:5432/kudos?sslmode=disable
+      - DATABASE_URL=postgresql://postgres.lytidfiammskrbwpxzhk:${DB_PASSWORD}@aws-1-ap-south-1.pooler.supabase.com:6543/postgres?pgbouncer=true&sslmode=disable
       - SERVICE_TYPE=jobs  # For larger connection pool
       - DECAY_RATE=0.02
       - TAX_DAY=0
@@ -119,7 +124,7 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=4001
-      - DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@postgres:5432/kudos
+      - DATABASE_URL=postgresql://postgres.lytidfiammskrbwpxzhk:${DB_PASSWORD}@aws-1-ap-south-1.pooler.supabase.com:6543/postgres?pgbouncer=true
       - JWT_SECRET=${JWT_SECRET}
     depends_on:
       postgres:
@@ -141,7 +146,7 @@ services:
     environment:
       - NODE_ENV=production
       - PORT=4002
-      - DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@postgres:5432/kudos
+      - DATABASE_URL=postgresql://postgres.lytidfiammskrbwpxzhk:${DB_PASSWORD}@aws-1-ap-south-1.pooler.supabase.com:6543/postgres?pgbouncer=true
       - JWT_SECRET=${JWT_SECRET}
       - AWS_REGION=${AWS_REGION}
       - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
@@ -169,7 +174,7 @@ services:
       - "50051:50051"
     environment:
       - TOKEN_PORT=50051
-      - DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@postgres:5432/kudos?sslmode=disable
+      - DATABASE_URL=postgresql://postgres.lytidfiammskrbwpxzhk:${DB_PASSWORD}@aws-1-ap-south-1.pooler.supabase.com:6543/postgres?pgbouncer=true&sslmode=disable
       - JWT_SECRET=${JWT_SECRET}
       - SERVICE_TYPE=api
     depends_on:
@@ -188,7 +193,7 @@ services:
       - "50052:50052"
     environment:
       - FEED_PORT=50052
-      - DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@postgres:5432/kudos?sslmode=disable
+      - DATABASE_URL=postgresql://postgres.lytidfiammskrbwpxzhk:${DB_PASSWORD}@aws-1-ap-south-1.pooler.supabase.com:6543/postgres?pgbouncer=true&sslmode=disable
       - SERVICE_TYPE=api
     depends_on:
       postgres:
@@ -204,3 +209,6 @@ volumes:
 networks:
   kudos-network:
     driver: bridge
+
+
+    
