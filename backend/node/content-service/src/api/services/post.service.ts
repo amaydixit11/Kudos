@@ -81,7 +81,13 @@ export class PostService {
       console.log(`Creating post for account: ${accountId}`);
 
       // Get or create user's primary page
-      const page = await this.getOrCreatePrimaryPage(accountId);
+      const page = await prisma.page.findFirst({
+        where: { accountId, isPrimary: true },
+      });
+
+      if (!page) {
+        throw new Error("Profile not found"); // Should never happen
+      }
 
       // Generate content hash for duplicate detection
       const contentHash = crypto

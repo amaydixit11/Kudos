@@ -40,6 +40,8 @@ services:
     restart: unless-stopped
     networks:
       - kudos-network
+    # NOTE: You might want to add a healthcheck here too, 
+    # similar to your other Node.js services.
 
   # Jobs Service (Go) - ENHANCED
   jobs-service:
@@ -90,30 +92,19 @@ services:
       - RATE_LIMIT_WINDOW_MS=900000
       - RATE_LIMIT_MAX_REQUESTS=100
     depends_on:
-      - auth-service
-      - content-service
-      - user-service
-      - token-service
-      - feed-service
+      auth-service:
+        condition: service_healthy  # Waits for healthcheck
+      content-service:
+        condition: service_healthy  # Waits for healthcheck
+      user-service:
+        condition: service_healthy  # Waits for healthcheck
+      token-service:
+        condition: service_started  # Just waits for the container to start
+      feed-service:
+        condition: service_started  # Just waits for the container to start
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-    networks:
-      - kudos-network
-
-volumes:
-  postgres_data:
-    driver: local
-
-networks:
-  kudos-network:
-    driver: 
-      bridge: unless-stopped
-    healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:4000/health"]
       interval: 30s
       timeout: 10s
       retries: 3
@@ -203,3 +194,13 @@ networks:
       postgres:
         condition: service_healthy
     restart: unless-stopped
+    networks:
+      - kudos-network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  kudos-network:
+    driver: bridge

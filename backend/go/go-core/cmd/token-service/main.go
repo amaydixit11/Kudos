@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"net"
+	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
@@ -81,4 +82,12 @@ func main() {
 	if err := grpcServer.Serve(listener); err != nil {
 		log.Fatalf("❌ Failed to serve: %v", err)
 	}
+
+	go func() {
+		http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
+			w.WriteHeader(http.StatusOK)
+			w.Write([]byte(`{"status":"healthy"}`))
+		})
+		http.ListenAndServe(":8080", nil)
+	}()
 }
