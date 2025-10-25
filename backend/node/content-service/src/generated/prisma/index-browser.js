@@ -123,13 +123,35 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
 exports.Prisma.AccountScalarFieldEnum = {
   id: 'id',
   phone: 'phone',
+  phoneVerifiedAt: 'phoneVerifiedAt',
   tokenBalance: 'tokenBalance',
+  tokensEarnedLifetime: 'tokensEarnedLifetime',
+  tokensSpentLifetime: 'tokensSpentLifetime',
+  lastTaxCollectedAt: 'lastTaxCollectedAt',
+  lastStipendReceivedAt: 'lastStipendReceivedAt',
+  totalTaxPaid: 'totalTaxPaid',
+  totalStipendReceived: 'totalStipendReceived',
   dailyCommentsFreeRemaining: 'dailyCommentsFreeRemaining',
   dailyCommentsResetAt: 'dailyCommentsResetAt',
+  lastActiveAt: 'lastActiveAt',
+  isEarlyAdopter: 'isEarlyAdopter',
+  weeksSinceSignup: 'weeksSinceSignup',
   postsCreatedCount: 'postsCreatedCount',
   commentsCreatedCount: 'commentsCreatedCount',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.VerificationScalarFieldEnum = {
+  id: 'id',
+  phoneNumber: 'phoneNumber',
+  code: 'code',
+  codeHash: 'codeHash',
+  attempts: 'attempts',
+  maxAttempts: 'maxAttempts',
+  verifiedAt: 'verifiedAt',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.PageScalarFieldEnum = {
@@ -141,7 +163,9 @@ exports.Prisma.PageScalarFieldEnum = {
   avatarUrl: 'avatarUrl',
   isActive: 'isActive',
   isPrimary: 'isPrimary',
+  followersCount: 'followersCount',
   postsCount: 'postsCount',
+  totalTokensEarned: 'totalTokensEarned',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -154,8 +178,17 @@ exports.Prisma.PostScalarFieldEnum = {
   contentHash: 'contentHash',
   totalTokensReceived: 'totalTokensReceived',
   uniqueSpendersCount: 'uniqueSpendersCount',
+  peakTokenPercentage: 'peakTokenPercentage',
   queueLevel: 'queueLevel',
   queueEnteredAt: 'queueEnteredAt',
+  lastQueuePromotionAt: 'lastQueuePromotionAt',
+  lastQueueDemotionAt: 'lastQueueDemotionAt',
+  decayRate: 'decayRate',
+  lastDecayAppliedAt: 'lastDecayAppliedAt',
+  lastTokenReceivedAt: 'lastTokenReceivedAt',
+  tokensLostToDecay: 'tokensLostToDecay',
+  lastBoostedAt: 'lastBoostedAt',
+  boostCount: 'boostCount',
   visibilityScore: 'visibilityScore',
   engagementVelocity: 'engagementVelocity',
   commentsCount: 'commentsCount',
@@ -163,6 +196,7 @@ exports.Prisma.PostScalarFieldEnum = {
   isEdited: 'isEdited',
   editedAt: 'editedAt',
   deletedAt: 'deletedAt',
+  deletedBy: 'deletedBy',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -184,9 +218,90 @@ exports.Prisma.CommentScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.TokenTransactionScalarFieldEnum = {
+  id: 'id',
+  spenderAccountId: 'spenderAccountId',
+  spenderPageId: 'spenderPageId',
+  targetType: 'targetType',
+  targetId: 'targetId',
+  tokensSpent: 'tokensSpent',
+  tokensToCreator: 'tokensToCreator',
+  tokensToGovernment: 'tokensToGovernment',
+  tokensBurned: 'tokensBurned',
+  recipientAccountId: 'recipientAccountId',
+  recipientPageId: 'recipientPageId',
+  canUnlikeUntil: 'canUnlikeUntil',
+  unlikedAt: 'unlikedAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.TaxCollectionScalarFieldEnum = {
+  id: 'id',
+  accountId: 'accountId',
+  balanceBefore: 'balanceBefore',
+  taxBracket: 'taxBracket',
+  taxRate: 'taxRate',
+  tokensTaxed: 'tokensTaxed',
+  balanceAfter: 'balanceAfter',
+  collectedAt: 'collectedAt'
+};
+
+exports.Prisma.StipendDistributionScalarFieldEnum = {
+  id: 'id',
+  accountId: 'accountId',
+  baseStipend: 'baseStipend',
+  engagementBonus: 'engagementBonus',
+  newUserBonus: 'newUserBonus',
+  totalStipend: 'totalStipend',
+  wasActive: 'wasActive',
+  tokensEarnedLastWeek: 'tokensEarnedLastWeek',
+  distributedAt: 'distributedAt'
+};
+
+exports.Prisma.DecayEventScalarFieldEnum = {
+  id: 'id',
+  postId: 'postId',
+  balanceBefore: 'balanceBefore',
+  decayRate: 'decayRate',
+  tokensDecayed: 'tokensDecayed',
+  balanceAfter: 'balanceAfter',
+  appliedAt: 'appliedAt'
+};
+
+exports.Prisma.NotificationScalarFieldEnum = {
+  id: 'id',
+  accountId: 'accountId',
+  type: 'type',
+  title: 'title',
+  message: 'message',
+  referenceType: 'referenceType',
+  referenceId: 'referenceId',
+  isRead: 'isRead',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.AuditLogScalarFieldEnum = {
+  id: 'id',
+  accountId: 'accountId',
+  pageId: 'pageId',
+  action: 'action',
+  entityType: 'entityType',
+  entityId: 'entityId',
+  details: 'details',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
+};
+
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull
 };
 
 exports.Prisma.QueryMode = {
@@ -199,12 +314,25 @@ exports.Prisma.NullsOrder = {
   last: 'last'
 };
 
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
+};
+
 
 exports.Prisma.ModelName = {
   Account: 'Account',
+  Verification: 'Verification',
   Page: 'Page',
   Post: 'Post',
-  Comment: 'Comment'
+  Comment: 'Comment',
+  TokenTransaction: 'TokenTransaction',
+  TaxCollection: 'TaxCollection',
+  StipendDistribution: 'StipendDistribution',
+  DecayEvent: 'DecayEvent',
+  Notification: 'Notification',
+  AuditLog: 'AuditLog'
 };
 
 /**

@@ -1,0 +1,336 @@
+{
+  "info": {
+    "name": "Kudos Token Service (Go)",
+    "description": "API collection for token spending, earning, and management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:4003",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "post_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "transaction_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        },
+        "description": "Check if token service is running"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Balance",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/tokens/balance",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "tokens", "balance"]
+        },
+        "description": "Get current token balance and lifetime stats"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Comment Cost",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/tokens/comment-cost",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "tokens", "comment-cost"]
+        },
+        "description": "Check if next comment is free or costs tokens"
+      },
+      "response": []
+    },
+    {
+      "name": "Spend Tokens on Post",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    const response = pm.response.json();",
+              "    pm.collectionVariables.set('transaction_id', response.transaction_id);",
+              "    console.log('Transaction ID saved:', response.transaction_id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target_type\": \"post\",\n  \"target_id\": \"{{post_id}}\",\n  \"amount\": 10.0\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/tokens/spend",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "tokens", "spend"]
+        },
+        "description": "Spend tokens on a post (60% to creator, 30% government, 10% burned)"
+      },
+      "response": []
+    },
+    {
+      "name": "Spend Tokens on Comment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"target_type\": \"comment\",\n  \"target_id\": \"comment-uuid-here\",\n  \"amount\": 5.0\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/tokens/spend",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "tokens", "spend"]
+        },
+        "description": "Spend tokens on a comment"
+      },
+      "response": []
+    },
+    {
+      "name": "Unlike Content (Refund)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"transaction_id\": \"{{transaction_id}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/tokens/unlike",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "tokens", "unlike"]
+        },
+        "description": "Refund tokens by unliking (must be within 5 minutes)"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Transaction History",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/tokens/transactions?limit=20&offset=0",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "tokens", "transactions"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "20",
+              "description": "Number of transactions to return"
+            },
+            {
+              "key": "offset",
+              "value": "0",
+              "description": "Number of transactions to skip"
+            }
+          ]
+        },
+        "description": "Get paginated transaction history"
+      },
+      "response": []
+    },
+    {
+      "name": "Charge for Comment",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/v1/tokens/charge-comment",
+          "host": ["{{base_url}}"],
+          "path": ["api", "v1", "tokens", "charge-comment"]
+        },
+        "description": "Deduct tokens for a comment (first 2/day free, then 1 token)"
+      },
+      "response": []
+    },
+    {
+      "name": "Test Workflows",
+      "item": [
+        {
+          "name": "1. Full Spend Flow",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target_type\": \"post\",\n  \"target_id\": \"{{post_id}}\",\n  \"amount\": 25.0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/tokens/spend",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tokens", "spend"]
+            },
+            "description": "Spend 25 tokens and verify distribution"
+          },
+          "response": []
+        },
+        {
+          "name": "2. Test Insufficient Balance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target_type\": \"post\",\n  \"target_id\": \"{{post_id}}\",\n  \"amount\": 999999.0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/tokens/spend",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tokens", "spend"]
+            },
+            "description": "Should fail with insufficient balance error"
+          },
+          "response": []
+        },
+        {
+          "name": "3. Test Duplicate Spend",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"target_type\": \"post\",\n  \"target_id\": \"{{post_id}}\",\n  \"amount\": 5.0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/tokens/spend",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tokens", "spend"]
+            },
+            "description": "Run twice on same post - second should fail"
+          },
+          "response": []
+        },
+        {
+          "name": "4. Test Unlike After Window",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transaction_id\": \"old-transaction-id\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/tokens/unlike",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tokens", "unlike"]
+            },
+            "description": "Try to unlike after 5 minutes - should fail"
+          },
+          "response": []
+        },
+        {
+          "name": "5. Test Comment Cost Cycle",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// First comment should be free",
+                  "const response = pm.response.json();",
+                  "pm.test('First comment is free', function() {",
+                  "    pm.expect(response.was_free).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/tokens/charge-comment",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "tokens", "charge-comment"]
+            },
+            "description": "Test daily free comment cycle"
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

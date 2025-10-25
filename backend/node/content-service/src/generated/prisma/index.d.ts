@@ -19,6 +19,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type Account = $Result.DefaultSelection<Prisma.$AccountPayload>
 /**
+ * Model Verification
+ * 
+ */
+export type Verification = $Result.DefaultSelection<Prisma.$VerificationPayload>
+/**
  * Model Page
  * 
  */
@@ -33,6 +38,36 @@ export type Post = $Result.DefaultSelection<Prisma.$PostPayload>
  * 
  */
 export type Comment = $Result.DefaultSelection<Prisma.$CommentPayload>
+/**
+ * Model TokenTransaction
+ * 
+ */
+export type TokenTransaction = $Result.DefaultSelection<Prisma.$TokenTransactionPayload>
+/**
+ * Model TaxCollection
+ * 
+ */
+export type TaxCollection = $Result.DefaultSelection<Prisma.$TaxCollectionPayload>
+/**
+ * Model StipendDistribution
+ * 
+ */
+export type StipendDistribution = $Result.DefaultSelection<Prisma.$StipendDistributionPayload>
+/**
+ * Model DecayEvent
+ * 
+ */
+export type DecayEvent = $Result.DefaultSelection<Prisma.$DecayEventPayload>
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = $Result.DefaultSelection<Prisma.$NotificationPayload>
+/**
+ * Model AuditLog
+ * 
+ */
+export type AuditLog = $Result.DefaultSelection<Prisma.$AuditLogPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -163,6 +198,16 @@ export class PrismaClient<
   get account(): Prisma.AccountDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.verification`: Exposes CRUD operations for the **Verification** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Verifications
+    * const verifications = await prisma.verification.findMany()
+    * ```
+    */
+  get verification(): Prisma.VerificationDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.page`: Exposes CRUD operations for the **Page** model.
     * Example usage:
     * ```ts
@@ -191,6 +236,66 @@ export class PrismaClient<
     * ```
     */
   get comment(): Prisma.CommentDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.tokenTransaction`: Exposes CRUD operations for the **TokenTransaction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TokenTransactions
+    * const tokenTransactions = await prisma.tokenTransaction.findMany()
+    * ```
+    */
+  get tokenTransaction(): Prisma.TokenTransactionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.taxCollection`: Exposes CRUD operations for the **TaxCollection** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more TaxCollections
+    * const taxCollections = await prisma.taxCollection.findMany()
+    * ```
+    */
+  get taxCollection(): Prisma.TaxCollectionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.stipendDistribution`: Exposes CRUD operations for the **StipendDistribution** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more StipendDistributions
+    * const stipendDistributions = await prisma.stipendDistribution.findMany()
+    * ```
+    */
+  get stipendDistribution(): Prisma.StipendDistributionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.decayEvent`: Exposes CRUD operations for the **DecayEvent** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DecayEvents
+    * const decayEvents = await prisma.decayEvent.findMany()
+    * ```
+    */
+  get decayEvent(): Prisma.DecayEventDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.notification`: Exposes CRUD operations for the **Notification** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Notifications
+    * const notifications = await prisma.notification.findMany()
+    * ```
+    */
+  get notification(): Prisma.NotificationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.auditLog`: Exposes CRUD operations for the **AuditLog** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AuditLogs
+    * const auditLogs = await prisma.auditLog.findMany()
+    * ```
+    */
+  get auditLog(): Prisma.AuditLogDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -633,9 +738,16 @@ export namespace Prisma {
 
   export const ModelName: {
     Account: 'Account',
+    Verification: 'Verification',
     Page: 'Page',
     Post: 'Post',
-    Comment: 'Comment'
+    Comment: 'Comment',
+    TokenTransaction: 'TokenTransaction',
+    TaxCollection: 'TaxCollection',
+    StipendDistribution: 'StipendDistribution',
+    DecayEvent: 'DecayEvent',
+    Notification: 'Notification',
+    AuditLog: 'AuditLog'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -654,7 +766,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "account" | "page" | "post" | "comment"
+      modelProps: "account" | "verification" | "page" | "post" | "comment" | "tokenTransaction" | "taxCollection" | "stipendDistribution" | "decayEvent" | "notification" | "auditLog"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -729,6 +841,80 @@ export namespace Prisma {
           count: {
             args: Prisma.AccountCountArgs<ExtArgs>
             result: $Utils.Optional<AccountCountAggregateOutputType> | number
+          }
+        }
+      }
+      Verification: {
+        payload: Prisma.$VerificationPayload<ExtArgs>
+        fields: Prisma.VerificationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.VerificationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.VerificationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationPayload>
+          }
+          findFirst: {
+            args: Prisma.VerificationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.VerificationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationPayload>
+          }
+          findMany: {
+            args: Prisma.VerificationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationPayload>[]
+          }
+          create: {
+            args: Prisma.VerificationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationPayload>
+          }
+          createMany: {
+            args: Prisma.VerificationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.VerificationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationPayload>[]
+          }
+          delete: {
+            args: Prisma.VerificationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationPayload>
+          }
+          update: {
+            args: Prisma.VerificationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationPayload>
+          }
+          deleteMany: {
+            args: Prisma.VerificationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.VerificationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.VerificationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationPayload>[]
+          }
+          upsert: {
+            args: Prisma.VerificationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VerificationPayload>
+          }
+          aggregate: {
+            args: Prisma.VerificationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVerification>
+          }
+          groupBy: {
+            args: Prisma.VerificationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VerificationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.VerificationCountArgs<ExtArgs>
+            result: $Utils.Optional<VerificationCountAggregateOutputType> | number
           }
         }
       }
@@ -954,6 +1140,450 @@ export namespace Prisma {
           }
         }
       }
+      TokenTransaction: {
+        payload: Prisma.$TokenTransactionPayload<ExtArgs>
+        fields: Prisma.TokenTransactionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TokenTransactionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TokenTransactionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TokenTransactionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TokenTransactionPayload>
+          }
+          findFirst: {
+            args: Prisma.TokenTransactionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TokenTransactionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TokenTransactionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TokenTransactionPayload>
+          }
+          findMany: {
+            args: Prisma.TokenTransactionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TokenTransactionPayload>[]
+          }
+          create: {
+            args: Prisma.TokenTransactionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TokenTransactionPayload>
+          }
+          createMany: {
+            args: Prisma.TokenTransactionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TokenTransactionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TokenTransactionPayload>[]
+          }
+          delete: {
+            args: Prisma.TokenTransactionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TokenTransactionPayload>
+          }
+          update: {
+            args: Prisma.TokenTransactionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TokenTransactionPayload>
+          }
+          deleteMany: {
+            args: Prisma.TokenTransactionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TokenTransactionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TokenTransactionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TokenTransactionPayload>[]
+          }
+          upsert: {
+            args: Prisma.TokenTransactionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TokenTransactionPayload>
+          }
+          aggregate: {
+            args: Prisma.TokenTransactionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTokenTransaction>
+          }
+          groupBy: {
+            args: Prisma.TokenTransactionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TokenTransactionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TokenTransactionCountArgs<ExtArgs>
+            result: $Utils.Optional<TokenTransactionCountAggregateOutputType> | number
+          }
+        }
+      }
+      TaxCollection: {
+        payload: Prisma.$TaxCollectionPayload<ExtArgs>
+        fields: Prisma.TaxCollectionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.TaxCollectionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaxCollectionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.TaxCollectionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaxCollectionPayload>
+          }
+          findFirst: {
+            args: Prisma.TaxCollectionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaxCollectionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.TaxCollectionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaxCollectionPayload>
+          }
+          findMany: {
+            args: Prisma.TaxCollectionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaxCollectionPayload>[]
+          }
+          create: {
+            args: Prisma.TaxCollectionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaxCollectionPayload>
+          }
+          createMany: {
+            args: Prisma.TaxCollectionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.TaxCollectionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaxCollectionPayload>[]
+          }
+          delete: {
+            args: Prisma.TaxCollectionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaxCollectionPayload>
+          }
+          update: {
+            args: Prisma.TaxCollectionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaxCollectionPayload>
+          }
+          deleteMany: {
+            args: Prisma.TaxCollectionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.TaxCollectionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.TaxCollectionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaxCollectionPayload>[]
+          }
+          upsert: {
+            args: Prisma.TaxCollectionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$TaxCollectionPayload>
+          }
+          aggregate: {
+            args: Prisma.TaxCollectionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateTaxCollection>
+          }
+          groupBy: {
+            args: Prisma.TaxCollectionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<TaxCollectionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.TaxCollectionCountArgs<ExtArgs>
+            result: $Utils.Optional<TaxCollectionCountAggregateOutputType> | number
+          }
+        }
+      }
+      StipendDistribution: {
+        payload: Prisma.$StipendDistributionPayload<ExtArgs>
+        fields: Prisma.StipendDistributionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StipendDistributionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StipendDistributionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StipendDistributionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StipendDistributionPayload>
+          }
+          findFirst: {
+            args: Prisma.StipendDistributionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StipendDistributionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StipendDistributionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StipendDistributionPayload>
+          }
+          findMany: {
+            args: Prisma.StipendDistributionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StipendDistributionPayload>[]
+          }
+          create: {
+            args: Prisma.StipendDistributionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StipendDistributionPayload>
+          }
+          createMany: {
+            args: Prisma.StipendDistributionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StipendDistributionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StipendDistributionPayload>[]
+          }
+          delete: {
+            args: Prisma.StipendDistributionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StipendDistributionPayload>
+          }
+          update: {
+            args: Prisma.StipendDistributionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StipendDistributionPayload>
+          }
+          deleteMany: {
+            args: Prisma.StipendDistributionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StipendDistributionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StipendDistributionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StipendDistributionPayload>[]
+          }
+          upsert: {
+            args: Prisma.StipendDistributionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StipendDistributionPayload>
+          }
+          aggregate: {
+            args: Prisma.StipendDistributionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStipendDistribution>
+          }
+          groupBy: {
+            args: Prisma.StipendDistributionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StipendDistributionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StipendDistributionCountArgs<ExtArgs>
+            result: $Utils.Optional<StipendDistributionCountAggregateOutputType> | number
+          }
+        }
+      }
+      DecayEvent: {
+        payload: Prisma.$DecayEventPayload<ExtArgs>
+        fields: Prisma.DecayEventFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DecayEventFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DecayEventPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DecayEventFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DecayEventPayload>
+          }
+          findFirst: {
+            args: Prisma.DecayEventFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DecayEventPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DecayEventFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DecayEventPayload>
+          }
+          findMany: {
+            args: Prisma.DecayEventFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DecayEventPayload>[]
+          }
+          create: {
+            args: Prisma.DecayEventCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DecayEventPayload>
+          }
+          createMany: {
+            args: Prisma.DecayEventCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DecayEventCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DecayEventPayload>[]
+          }
+          delete: {
+            args: Prisma.DecayEventDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DecayEventPayload>
+          }
+          update: {
+            args: Prisma.DecayEventUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DecayEventPayload>
+          }
+          deleteMany: {
+            args: Prisma.DecayEventDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DecayEventUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DecayEventUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DecayEventPayload>[]
+          }
+          upsert: {
+            args: Prisma.DecayEventUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DecayEventPayload>
+          }
+          aggregate: {
+            args: Prisma.DecayEventAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDecayEvent>
+          }
+          groupBy: {
+            args: Prisma.DecayEventGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DecayEventGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DecayEventCountArgs<ExtArgs>
+            result: $Utils.Optional<DecayEventCountAggregateOutputType> | number
+          }
+        }
+      }
+      Notification: {
+        payload: Prisma.$NotificationPayload<ExtArgs>
+        fields: Prisma.NotificationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.NotificationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.NotificationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          findFirst: {
+            args: Prisma.NotificationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.NotificationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          findMany: {
+            args: Prisma.NotificationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+          }
+          create: {
+            args: Prisma.NotificationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          createMany: {
+            args: Prisma.NotificationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.NotificationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+          }
+          delete: {
+            args: Prisma.NotificationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          update: {
+            args: Prisma.NotificationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          deleteMany: {
+            args: Prisma.NotificationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.NotificationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.NotificationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>[]
+          }
+          upsert: {
+            args: Prisma.NotificationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$NotificationPayload>
+          }
+          aggregate: {
+            args: Prisma.NotificationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateNotification>
+          }
+          groupBy: {
+            args: Prisma.NotificationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<NotificationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.NotificationCountArgs<ExtArgs>
+            result: $Utils.Optional<NotificationCountAggregateOutputType> | number
+          }
+        }
+      }
+      AuditLog: {
+        payload: Prisma.$AuditLogPayload<ExtArgs>
+        fields: Prisma.AuditLogFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AuditLogFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AuditLogFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          findFirst: {
+            args: Prisma.AuditLogFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AuditLogFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          findMany: {
+            args: Prisma.AuditLogFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>[]
+          }
+          create: {
+            args: Prisma.AuditLogCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          createMany: {
+            args: Prisma.AuditLogCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AuditLogCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>[]
+          }
+          delete: {
+            args: Prisma.AuditLogDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          update: {
+            args: Prisma.AuditLogUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          deleteMany: {
+            args: Prisma.AuditLogDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AuditLogUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AuditLogUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>[]
+          }
+          upsert: {
+            args: Prisma.AuditLogUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuditLogPayload>
+          }
+          aggregate: {
+            args: Prisma.AuditLogAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAuditLog>
+          }
+          groupBy: {
+            args: Prisma.AuditLogGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AuditLogGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AuditLogCountArgs<ExtArgs>
+            result: $Utils.Optional<AuditLogCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1051,9 +1681,16 @@ export namespace Prisma {
   }
   export type GlobalOmitConfig = {
     account?: AccountOmit
+    verification?: VerificationOmit
     page?: PageOmit
     post?: PostOmit
     comment?: CommentOmit
+    tokenTransaction?: TokenTransactionOmit
+    taxCollection?: TaxCollectionOmit
+    stipendDistribution?: StipendDistributionOmit
+    decayEvent?: DecayEventOmit
+    notification?: NotificationOmit
+    auditLog?: AuditLogOmit
   }
 
   /* Types for Logging */
@@ -1137,12 +1774,26 @@ export namespace Prisma {
     pages: number
     posts: number
     comments: number
+    spentTransactions: number
+    receivedTransactions: number
+    taxCollections: number
+    stipends: number
+    notifications: number
+    auditLogs: number
+    deletedPosts: number
   }
 
   export type AccountCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     pages?: boolean | AccountCountOutputTypeCountPagesArgs
     posts?: boolean | AccountCountOutputTypeCountPostsArgs
     comments?: boolean | AccountCountOutputTypeCountCommentsArgs
+    spentTransactions?: boolean | AccountCountOutputTypeCountSpentTransactionsArgs
+    receivedTransactions?: boolean | AccountCountOutputTypeCountReceivedTransactionsArgs
+    taxCollections?: boolean | AccountCountOutputTypeCountTaxCollectionsArgs
+    stipends?: boolean | AccountCountOutputTypeCountStipendsArgs
+    notifications?: boolean | AccountCountOutputTypeCountNotificationsArgs
+    auditLogs?: boolean | AccountCountOutputTypeCountAuditLogsArgs
+    deletedPosts?: boolean | AccountCountOutputTypeCountDeletedPostsArgs
   }
 
   // Custom InputTypes
@@ -1177,6 +1828,55 @@ export namespace Prisma {
     where?: CommentWhereInput
   }
 
+  /**
+   * AccountCountOutputType without action
+   */
+  export type AccountCountOutputTypeCountSpentTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TokenTransactionWhereInput
+  }
+
+  /**
+   * AccountCountOutputType without action
+   */
+  export type AccountCountOutputTypeCountReceivedTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TokenTransactionWhereInput
+  }
+
+  /**
+   * AccountCountOutputType without action
+   */
+  export type AccountCountOutputTypeCountTaxCollectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaxCollectionWhereInput
+  }
+
+  /**
+   * AccountCountOutputType without action
+   */
+  export type AccountCountOutputTypeCountStipendsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StipendDistributionWhereInput
+  }
+
+  /**
+   * AccountCountOutputType without action
+   */
+  export type AccountCountOutputTypeCountNotificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
+  }
+
+  /**
+   * AccountCountOutputType without action
+   */
+  export type AccountCountOutputTypeCountAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AuditLogWhereInput
+  }
+
+  /**
+   * AccountCountOutputType without action
+   */
+  export type AccountCountOutputTypeCountDeletedPostsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PostWhereInput
+  }
+
 
   /**
    * Count Type PageCountOutputType
@@ -1185,11 +1885,17 @@ export namespace Prisma {
   export type PageCountOutputType = {
     posts: number
     comments: number
+    spentTransactions: number
+    receivedTransactions: number
+    auditLogs: number
   }
 
   export type PageCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     posts?: boolean | PageCountOutputTypeCountPostsArgs
     comments?: boolean | PageCountOutputTypeCountCommentsArgs
+    spentTransactions?: boolean | PageCountOutputTypeCountSpentTransactionsArgs
+    receivedTransactions?: boolean | PageCountOutputTypeCountReceivedTransactionsArgs
+    auditLogs?: boolean | PageCountOutputTypeCountAuditLogsArgs
   }
 
   // Custom InputTypes
@@ -1217,6 +1923,27 @@ export namespace Prisma {
     where?: CommentWhereInput
   }
 
+  /**
+   * PageCountOutputType without action
+   */
+  export type PageCountOutputTypeCountSpentTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TokenTransactionWhereInput
+  }
+
+  /**
+   * PageCountOutputType without action
+   */
+  export type PageCountOutputTypeCountReceivedTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TokenTransactionWhereInput
+  }
+
+  /**
+   * PageCountOutputType without action
+   */
+  export type PageCountOutputTypeCountAuditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AuditLogWhereInput
+  }
+
 
   /**
    * Count Type PostCountOutputType
@@ -1224,10 +1951,12 @@ export namespace Prisma {
 
   export type PostCountOutputType = {
     comments: number
+    decayEvents: number
   }
 
   export type PostCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     comments?: boolean | PostCountOutputTypeCountCommentsArgs
+    decayEvents?: boolean | PostCountOutputTypeCountDecayEventsArgs
   }
 
   // Custom InputTypes
@@ -1246,6 +1975,13 @@ export namespace Prisma {
    */
   export type PostCountOutputTypeCountCommentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CommentWhereInput
+  }
+
+  /**
+   * PostCountOutputType without action
+   */
+  export type PostCountOutputTypeCountDecayEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DecayEventWhereInput
   }
 
 
@@ -1297,15 +2033,25 @@ export namespace Prisma {
   }
 
   export type AccountAvgAggregateOutputType = {
-    tokenBalance: number | null
+    tokenBalance: Decimal | null
+    tokensEarnedLifetime: Decimal | null
+    tokensSpentLifetime: Decimal | null
+    totalTaxPaid: Decimal | null
+    totalStipendReceived: Decimal | null
     dailyCommentsFreeRemaining: number | null
+    weeksSinceSignup: number | null
     postsCreatedCount: number | null
     commentsCreatedCount: number | null
   }
 
   export type AccountSumAggregateOutputType = {
-    tokenBalance: number | null
+    tokenBalance: Decimal | null
+    tokensEarnedLifetime: Decimal | null
+    tokensSpentLifetime: Decimal | null
+    totalTaxPaid: Decimal | null
+    totalStipendReceived: Decimal | null
     dailyCommentsFreeRemaining: number | null
+    weeksSinceSignup: number | null
     postsCreatedCount: number | null
     commentsCreatedCount: number | null
   }
@@ -1313,9 +2059,19 @@ export namespace Prisma {
   export type AccountMinAggregateOutputType = {
     id: string | null
     phone: string | null
-    tokenBalance: number | null
+    phoneVerifiedAt: Date | null
+    tokenBalance: Decimal | null
+    tokensEarnedLifetime: Decimal | null
+    tokensSpentLifetime: Decimal | null
+    lastTaxCollectedAt: Date | null
+    lastStipendReceivedAt: Date | null
+    totalTaxPaid: Decimal | null
+    totalStipendReceived: Decimal | null
     dailyCommentsFreeRemaining: number | null
     dailyCommentsResetAt: Date | null
+    lastActiveAt: Date | null
+    isEarlyAdopter: boolean | null
+    weeksSinceSignup: number | null
     postsCreatedCount: number | null
     commentsCreatedCount: number | null
     createdAt: Date | null
@@ -1325,9 +2081,19 @@ export namespace Prisma {
   export type AccountMaxAggregateOutputType = {
     id: string | null
     phone: string | null
-    tokenBalance: number | null
+    phoneVerifiedAt: Date | null
+    tokenBalance: Decimal | null
+    tokensEarnedLifetime: Decimal | null
+    tokensSpentLifetime: Decimal | null
+    lastTaxCollectedAt: Date | null
+    lastStipendReceivedAt: Date | null
+    totalTaxPaid: Decimal | null
+    totalStipendReceived: Decimal | null
     dailyCommentsFreeRemaining: number | null
     dailyCommentsResetAt: Date | null
+    lastActiveAt: Date | null
+    isEarlyAdopter: boolean | null
+    weeksSinceSignup: number | null
     postsCreatedCount: number | null
     commentsCreatedCount: number | null
     createdAt: Date | null
@@ -1337,9 +2103,19 @@ export namespace Prisma {
   export type AccountCountAggregateOutputType = {
     id: number
     phone: number
+    phoneVerifiedAt: number
     tokenBalance: number
+    tokensEarnedLifetime: number
+    tokensSpentLifetime: number
+    lastTaxCollectedAt: number
+    lastStipendReceivedAt: number
+    totalTaxPaid: number
+    totalStipendReceived: number
     dailyCommentsFreeRemaining: number
     dailyCommentsResetAt: number
+    lastActiveAt: number
+    isEarlyAdopter: number
+    weeksSinceSignup: number
     postsCreatedCount: number
     commentsCreatedCount: number
     createdAt: number
@@ -1350,14 +2126,24 @@ export namespace Prisma {
 
   export type AccountAvgAggregateInputType = {
     tokenBalance?: true
+    tokensEarnedLifetime?: true
+    tokensSpentLifetime?: true
+    totalTaxPaid?: true
+    totalStipendReceived?: true
     dailyCommentsFreeRemaining?: true
+    weeksSinceSignup?: true
     postsCreatedCount?: true
     commentsCreatedCount?: true
   }
 
   export type AccountSumAggregateInputType = {
     tokenBalance?: true
+    tokensEarnedLifetime?: true
+    tokensSpentLifetime?: true
+    totalTaxPaid?: true
+    totalStipendReceived?: true
     dailyCommentsFreeRemaining?: true
+    weeksSinceSignup?: true
     postsCreatedCount?: true
     commentsCreatedCount?: true
   }
@@ -1365,9 +2151,19 @@ export namespace Prisma {
   export type AccountMinAggregateInputType = {
     id?: true
     phone?: true
+    phoneVerifiedAt?: true
     tokenBalance?: true
+    tokensEarnedLifetime?: true
+    tokensSpentLifetime?: true
+    lastTaxCollectedAt?: true
+    lastStipendReceivedAt?: true
+    totalTaxPaid?: true
+    totalStipendReceived?: true
     dailyCommentsFreeRemaining?: true
     dailyCommentsResetAt?: true
+    lastActiveAt?: true
+    isEarlyAdopter?: true
+    weeksSinceSignup?: true
     postsCreatedCount?: true
     commentsCreatedCount?: true
     createdAt?: true
@@ -1377,9 +2173,19 @@ export namespace Prisma {
   export type AccountMaxAggregateInputType = {
     id?: true
     phone?: true
+    phoneVerifiedAt?: true
     tokenBalance?: true
+    tokensEarnedLifetime?: true
+    tokensSpentLifetime?: true
+    lastTaxCollectedAt?: true
+    lastStipendReceivedAt?: true
+    totalTaxPaid?: true
+    totalStipendReceived?: true
     dailyCommentsFreeRemaining?: true
     dailyCommentsResetAt?: true
+    lastActiveAt?: true
+    isEarlyAdopter?: true
+    weeksSinceSignup?: true
     postsCreatedCount?: true
     commentsCreatedCount?: true
     createdAt?: true
@@ -1389,9 +2195,19 @@ export namespace Prisma {
   export type AccountCountAggregateInputType = {
     id?: true
     phone?: true
+    phoneVerifiedAt?: true
     tokenBalance?: true
+    tokensEarnedLifetime?: true
+    tokensSpentLifetime?: true
+    lastTaxCollectedAt?: true
+    lastStipendReceivedAt?: true
+    totalTaxPaid?: true
+    totalStipendReceived?: true
     dailyCommentsFreeRemaining?: true
     dailyCommentsResetAt?: true
+    lastActiveAt?: true
+    isEarlyAdopter?: true
+    weeksSinceSignup?: true
     postsCreatedCount?: true
     commentsCreatedCount?: true
     createdAt?: true
@@ -1488,9 +2304,19 @@ export namespace Prisma {
   export type AccountGroupByOutputType = {
     id: string
     phone: string
-    tokenBalance: number
+    phoneVerifiedAt: Date
+    tokenBalance: Decimal
+    tokensEarnedLifetime: Decimal
+    tokensSpentLifetime: Decimal
+    lastTaxCollectedAt: Date | null
+    lastStipendReceivedAt: Date | null
+    totalTaxPaid: Decimal
+    totalStipendReceived: Decimal
     dailyCommentsFreeRemaining: number
     dailyCommentsResetAt: Date
+    lastActiveAt: Date
+    isEarlyAdopter: boolean
+    weeksSinceSignup: number
     postsCreatedCount: number
     commentsCreatedCount: number
     createdAt: Date
@@ -1519,9 +2345,19 @@ export namespace Prisma {
   export type AccountSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     phone?: boolean
+    phoneVerifiedAt?: boolean
     tokenBalance?: boolean
+    tokensEarnedLifetime?: boolean
+    tokensSpentLifetime?: boolean
+    lastTaxCollectedAt?: boolean
+    lastStipendReceivedAt?: boolean
+    totalTaxPaid?: boolean
+    totalStipendReceived?: boolean
     dailyCommentsFreeRemaining?: boolean
     dailyCommentsResetAt?: boolean
+    lastActiveAt?: boolean
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: boolean
     postsCreatedCount?: boolean
     commentsCreatedCount?: boolean
     createdAt?: boolean
@@ -1529,15 +2365,32 @@ export namespace Prisma {
     pages?: boolean | Account$pagesArgs<ExtArgs>
     posts?: boolean | Account$postsArgs<ExtArgs>
     comments?: boolean | Account$commentsArgs<ExtArgs>
+    spentTransactions?: boolean | Account$spentTransactionsArgs<ExtArgs>
+    receivedTransactions?: boolean | Account$receivedTransactionsArgs<ExtArgs>
+    taxCollections?: boolean | Account$taxCollectionsArgs<ExtArgs>
+    stipends?: boolean | Account$stipendsArgs<ExtArgs>
+    notifications?: boolean | Account$notificationsArgs<ExtArgs>
+    auditLogs?: boolean | Account$auditLogsArgs<ExtArgs>
+    deletedPosts?: boolean | Account$deletedPostsArgs<ExtArgs>
     _count?: boolean | AccountCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["account"]>
 
   export type AccountSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     phone?: boolean
+    phoneVerifiedAt?: boolean
     tokenBalance?: boolean
+    tokensEarnedLifetime?: boolean
+    tokensSpentLifetime?: boolean
+    lastTaxCollectedAt?: boolean
+    lastStipendReceivedAt?: boolean
+    totalTaxPaid?: boolean
+    totalStipendReceived?: boolean
     dailyCommentsFreeRemaining?: boolean
     dailyCommentsResetAt?: boolean
+    lastActiveAt?: boolean
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: boolean
     postsCreatedCount?: boolean
     commentsCreatedCount?: boolean
     createdAt?: boolean
@@ -1547,9 +2400,19 @@ export namespace Prisma {
   export type AccountSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     phone?: boolean
+    phoneVerifiedAt?: boolean
     tokenBalance?: boolean
+    tokensEarnedLifetime?: boolean
+    tokensSpentLifetime?: boolean
+    lastTaxCollectedAt?: boolean
+    lastStipendReceivedAt?: boolean
+    totalTaxPaid?: boolean
+    totalStipendReceived?: boolean
     dailyCommentsFreeRemaining?: boolean
     dailyCommentsResetAt?: boolean
+    lastActiveAt?: boolean
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: boolean
     postsCreatedCount?: boolean
     commentsCreatedCount?: boolean
     createdAt?: boolean
@@ -1559,20 +2422,37 @@ export namespace Prisma {
   export type AccountSelectScalar = {
     id?: boolean
     phone?: boolean
+    phoneVerifiedAt?: boolean
     tokenBalance?: boolean
+    tokensEarnedLifetime?: boolean
+    tokensSpentLifetime?: boolean
+    lastTaxCollectedAt?: boolean
+    lastStipendReceivedAt?: boolean
+    totalTaxPaid?: boolean
+    totalStipendReceived?: boolean
     dailyCommentsFreeRemaining?: boolean
     dailyCommentsResetAt?: boolean
+    lastActiveAt?: boolean
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: boolean
     postsCreatedCount?: boolean
     commentsCreatedCount?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "phone" | "tokenBalance" | "dailyCommentsFreeRemaining" | "dailyCommentsResetAt" | "postsCreatedCount" | "commentsCreatedCount" | "createdAt" | "updatedAt", ExtArgs["result"]["account"]>
+  export type AccountOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "phone" | "phoneVerifiedAt" | "tokenBalance" | "tokensEarnedLifetime" | "tokensSpentLifetime" | "lastTaxCollectedAt" | "lastStipendReceivedAt" | "totalTaxPaid" | "totalStipendReceived" | "dailyCommentsFreeRemaining" | "dailyCommentsResetAt" | "lastActiveAt" | "isEarlyAdopter" | "weeksSinceSignup" | "postsCreatedCount" | "commentsCreatedCount" | "createdAt" | "updatedAt", ExtArgs["result"]["account"]>
   export type AccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     pages?: boolean | Account$pagesArgs<ExtArgs>
     posts?: boolean | Account$postsArgs<ExtArgs>
     comments?: boolean | Account$commentsArgs<ExtArgs>
+    spentTransactions?: boolean | Account$spentTransactionsArgs<ExtArgs>
+    receivedTransactions?: boolean | Account$receivedTransactionsArgs<ExtArgs>
+    taxCollections?: boolean | Account$taxCollectionsArgs<ExtArgs>
+    stipends?: boolean | Account$stipendsArgs<ExtArgs>
+    notifications?: boolean | Account$notificationsArgs<ExtArgs>
+    auditLogs?: boolean | Account$auditLogsArgs<ExtArgs>
+    deletedPosts?: boolean | Account$deletedPostsArgs<ExtArgs>
     _count?: boolean | AccountCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type AccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -1584,13 +2464,30 @@ export namespace Prisma {
       pages: Prisma.$PagePayload<ExtArgs>[]
       posts: Prisma.$PostPayload<ExtArgs>[]
       comments: Prisma.$CommentPayload<ExtArgs>[]
+      spentTransactions: Prisma.$TokenTransactionPayload<ExtArgs>[]
+      receivedTransactions: Prisma.$TokenTransactionPayload<ExtArgs>[]
+      taxCollections: Prisma.$TaxCollectionPayload<ExtArgs>[]
+      stipends: Prisma.$StipendDistributionPayload<ExtArgs>[]
+      notifications: Prisma.$NotificationPayload<ExtArgs>[]
+      auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
+      deletedPosts: Prisma.$PostPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       phone: string
-      tokenBalance: number
+      phoneVerifiedAt: Date
+      tokenBalance: Prisma.Decimal
+      tokensEarnedLifetime: Prisma.Decimal
+      tokensSpentLifetime: Prisma.Decimal
+      lastTaxCollectedAt: Date | null
+      lastStipendReceivedAt: Date | null
+      totalTaxPaid: Prisma.Decimal
+      totalStipendReceived: Prisma.Decimal
       dailyCommentsFreeRemaining: number
       dailyCommentsResetAt: Date
+      lastActiveAt: Date
+      isEarlyAdopter: boolean
+      weeksSinceSignup: number
       postsCreatedCount: number
       commentsCreatedCount: number
       createdAt: Date
@@ -1992,6 +2889,13 @@ export namespace Prisma {
     pages<T extends Account$pagesArgs<ExtArgs> = {}>(args?: Subset<T, Account$pagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     posts<T extends Account$postsArgs<ExtArgs> = {}>(args?: Subset<T, Account$postsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     comments<T extends Account$commentsArgs<ExtArgs> = {}>(args?: Subset<T, Account$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    spentTransactions<T extends Account$spentTransactionsArgs<ExtArgs> = {}>(args?: Subset<T, Account$spentTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TokenTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    receivedTransactions<T extends Account$receivedTransactionsArgs<ExtArgs> = {}>(args?: Subset<T, Account$receivedTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TokenTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    taxCollections<T extends Account$taxCollectionsArgs<ExtArgs> = {}>(args?: Subset<T, Account$taxCollectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaxCollectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    stipends<T extends Account$stipendsArgs<ExtArgs> = {}>(args?: Subset<T, Account$stipendsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StipendDistributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    notifications<T extends Account$notificationsArgs<ExtArgs> = {}>(args?: Subset<T, Account$notificationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    auditLogs<T extends Account$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, Account$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    deletedPosts<T extends Account$deletedPostsArgs<ExtArgs> = {}>(args?: Subset<T, Account$deletedPostsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2023,9 +2927,19 @@ export namespace Prisma {
   interface AccountFieldRefs {
     readonly id: FieldRef<"Account", 'String'>
     readonly phone: FieldRef<"Account", 'String'>
-    readonly tokenBalance: FieldRef<"Account", 'Int'>
+    readonly phoneVerifiedAt: FieldRef<"Account", 'DateTime'>
+    readonly tokenBalance: FieldRef<"Account", 'Decimal'>
+    readonly tokensEarnedLifetime: FieldRef<"Account", 'Decimal'>
+    readonly tokensSpentLifetime: FieldRef<"Account", 'Decimal'>
+    readonly lastTaxCollectedAt: FieldRef<"Account", 'DateTime'>
+    readonly lastStipendReceivedAt: FieldRef<"Account", 'DateTime'>
+    readonly totalTaxPaid: FieldRef<"Account", 'Decimal'>
+    readonly totalStipendReceived: FieldRef<"Account", 'Decimal'>
     readonly dailyCommentsFreeRemaining: FieldRef<"Account", 'Int'>
     readonly dailyCommentsResetAt: FieldRef<"Account", 'DateTime'>
+    readonly lastActiveAt: FieldRef<"Account", 'DateTime'>
+    readonly isEarlyAdopter: FieldRef<"Account", 'Boolean'>
+    readonly weeksSinceSignup: FieldRef<"Account", 'Int'>
     readonly postsCreatedCount: FieldRef<"Account", 'Int'>
     readonly commentsCreatedCount: FieldRef<"Account", 'Int'>
     readonly createdAt: FieldRef<"Account", 'DateTime'>
@@ -2490,6 +3404,174 @@ export namespace Prisma {
   }
 
   /**
+   * Account.spentTransactions
+   */
+  export type Account$spentTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionInclude<ExtArgs> | null
+    where?: TokenTransactionWhereInput
+    orderBy?: TokenTransactionOrderByWithRelationInput | TokenTransactionOrderByWithRelationInput[]
+    cursor?: TokenTransactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TokenTransactionScalarFieldEnum | TokenTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * Account.receivedTransactions
+   */
+  export type Account$receivedTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionInclude<ExtArgs> | null
+    where?: TokenTransactionWhereInput
+    orderBy?: TokenTransactionOrderByWithRelationInput | TokenTransactionOrderByWithRelationInput[]
+    cursor?: TokenTransactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TokenTransactionScalarFieldEnum | TokenTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * Account.taxCollections
+   */
+  export type Account$taxCollectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaxCollection
+     */
+    select?: TaxCollectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaxCollection
+     */
+    omit?: TaxCollectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaxCollectionInclude<ExtArgs> | null
+    where?: TaxCollectionWhereInput
+    orderBy?: TaxCollectionOrderByWithRelationInput | TaxCollectionOrderByWithRelationInput[]
+    cursor?: TaxCollectionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TaxCollectionScalarFieldEnum | TaxCollectionScalarFieldEnum[]
+  }
+
+  /**
+   * Account.stipends
+   */
+  export type Account$stipendsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StipendDistribution
+     */
+    select?: StipendDistributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StipendDistribution
+     */
+    omit?: StipendDistributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StipendDistributionInclude<ExtArgs> | null
+    where?: StipendDistributionWhereInput
+    orderBy?: StipendDistributionOrderByWithRelationInput | StipendDistributionOrderByWithRelationInput[]
+    cursor?: StipendDistributionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StipendDistributionScalarFieldEnum | StipendDistributionScalarFieldEnum[]
+  }
+
+  /**
+   * Account.notifications
+   */
+  export type Account$notificationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    cursor?: NotificationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Account.auditLogs
+   */
+  export type Account$auditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    where?: AuditLogWhereInput
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    cursor?: AuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AuditLogScalarFieldEnum | AuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * Account.deletedPosts
+   */
+  export type Account$deletedPostsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Post
+     */
+    select?: PostSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Post
+     */
+    omit?: PostOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PostInclude<ExtArgs> | null
+    where?: PostWhereInput
+    orderBy?: PostOrderByWithRelationInput | PostOrderByWithRelationInput[]
+    cursor?: PostWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PostScalarFieldEnum | PostScalarFieldEnum[]
+  }
+
+  /**
    * Account without action
    */
   export type AccountDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2509,6 +3591,1091 @@ export namespace Prisma {
 
 
   /**
+   * Model Verification
+   */
+
+  export type AggregateVerification = {
+    _count: VerificationCountAggregateOutputType | null
+    _avg: VerificationAvgAggregateOutputType | null
+    _sum: VerificationSumAggregateOutputType | null
+    _min: VerificationMinAggregateOutputType | null
+    _max: VerificationMaxAggregateOutputType | null
+  }
+
+  export type VerificationAvgAggregateOutputType = {
+    attempts: number | null
+    maxAttempts: number | null
+  }
+
+  export type VerificationSumAggregateOutputType = {
+    attempts: number | null
+    maxAttempts: number | null
+  }
+
+  export type VerificationMinAggregateOutputType = {
+    id: string | null
+    phoneNumber: string | null
+    code: string | null
+    codeHash: string | null
+    attempts: number | null
+    maxAttempts: number | null
+    verifiedAt: Date | null
+    expiresAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type VerificationMaxAggregateOutputType = {
+    id: string | null
+    phoneNumber: string | null
+    code: string | null
+    codeHash: string | null
+    attempts: number | null
+    maxAttempts: number | null
+    verifiedAt: Date | null
+    expiresAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type VerificationCountAggregateOutputType = {
+    id: number
+    phoneNumber: number
+    code: number
+    codeHash: number
+    attempts: number
+    maxAttempts: number
+    verifiedAt: number
+    expiresAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type VerificationAvgAggregateInputType = {
+    attempts?: true
+    maxAttempts?: true
+  }
+
+  export type VerificationSumAggregateInputType = {
+    attempts?: true
+    maxAttempts?: true
+  }
+
+  export type VerificationMinAggregateInputType = {
+    id?: true
+    phoneNumber?: true
+    code?: true
+    codeHash?: true
+    attempts?: true
+    maxAttempts?: true
+    verifiedAt?: true
+    expiresAt?: true
+    createdAt?: true
+  }
+
+  export type VerificationMaxAggregateInputType = {
+    id?: true
+    phoneNumber?: true
+    code?: true
+    codeHash?: true
+    attempts?: true
+    maxAttempts?: true
+    verifiedAt?: true
+    expiresAt?: true
+    createdAt?: true
+  }
+
+  export type VerificationCountAggregateInputType = {
+    id?: true
+    phoneNumber?: true
+    code?: true
+    codeHash?: true
+    attempts?: true
+    maxAttempts?: true
+    verifiedAt?: true
+    expiresAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type VerificationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Verification to aggregate.
+     */
+    where?: VerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Verifications to fetch.
+     */
+    orderBy?: VerificationOrderByWithRelationInput | VerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: VerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Verifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Verifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Verifications
+    **/
+    _count?: true | VerificationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: VerificationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: VerificationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: VerificationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: VerificationMaxAggregateInputType
+  }
+
+  export type GetVerificationAggregateType<T extends VerificationAggregateArgs> = {
+        [P in keyof T & keyof AggregateVerification]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateVerification[P]>
+      : GetScalarType<T[P], AggregateVerification[P]>
+  }
+
+
+
+
+  export type VerificationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VerificationWhereInput
+    orderBy?: VerificationOrderByWithAggregationInput | VerificationOrderByWithAggregationInput[]
+    by: VerificationScalarFieldEnum[] | VerificationScalarFieldEnum
+    having?: VerificationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: VerificationCountAggregateInputType | true
+    _avg?: VerificationAvgAggregateInputType
+    _sum?: VerificationSumAggregateInputType
+    _min?: VerificationMinAggregateInputType
+    _max?: VerificationMaxAggregateInputType
+  }
+
+  export type VerificationGroupByOutputType = {
+    id: string
+    phoneNumber: string
+    code: string
+    codeHash: string
+    attempts: number
+    maxAttempts: number
+    verifiedAt: Date | null
+    expiresAt: Date
+    createdAt: Date
+    _count: VerificationCountAggregateOutputType | null
+    _avg: VerificationAvgAggregateOutputType | null
+    _sum: VerificationSumAggregateOutputType | null
+    _min: VerificationMinAggregateOutputType | null
+    _max: VerificationMaxAggregateOutputType | null
+  }
+
+  type GetVerificationGroupByPayload<T extends VerificationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<VerificationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof VerificationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], VerificationGroupByOutputType[P]>
+            : GetScalarType<T[P], VerificationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type VerificationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    phoneNumber?: boolean
+    code?: boolean
+    codeHash?: boolean
+    attempts?: boolean
+    maxAttempts?: boolean
+    verifiedAt?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["verification"]>
+
+  export type VerificationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    phoneNumber?: boolean
+    code?: boolean
+    codeHash?: boolean
+    attempts?: boolean
+    maxAttempts?: boolean
+    verifiedAt?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["verification"]>
+
+  export type VerificationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    phoneNumber?: boolean
+    code?: boolean
+    codeHash?: boolean
+    attempts?: boolean
+    maxAttempts?: boolean
+    verifiedAt?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["verification"]>
+
+  export type VerificationSelectScalar = {
+    id?: boolean
+    phoneNumber?: boolean
+    code?: boolean
+    codeHash?: boolean
+    attempts?: boolean
+    maxAttempts?: boolean
+    verifiedAt?: boolean
+    expiresAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type VerificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "phoneNumber" | "code" | "codeHash" | "attempts" | "maxAttempts" | "verifiedAt" | "expiresAt" | "createdAt", ExtArgs["result"]["verification"]>
+
+  export type $VerificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Verification"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      phoneNumber: string
+      code: string
+      codeHash: string
+      attempts: number
+      maxAttempts: number
+      verifiedAt: Date | null
+      expiresAt: Date
+      createdAt: Date
+    }, ExtArgs["result"]["verification"]>
+    composites: {}
+  }
+
+  type VerificationGetPayload<S extends boolean | null | undefined | VerificationDefaultArgs> = $Result.GetResult<Prisma.$VerificationPayload, S>
+
+  type VerificationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<VerificationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: VerificationCountAggregateInputType | true
+    }
+
+  export interface VerificationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Verification'], meta: { name: 'Verification' } }
+    /**
+     * Find zero or one Verification that matches the filter.
+     * @param {VerificationFindUniqueArgs} args - Arguments to find a Verification
+     * @example
+     * // Get one Verification
+     * const verification = await prisma.verification.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends VerificationFindUniqueArgs>(args: SelectSubset<T, VerificationFindUniqueArgs<ExtArgs>>): Prisma__VerificationClient<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Verification that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {VerificationFindUniqueOrThrowArgs} args - Arguments to find a Verification
+     * @example
+     * // Get one Verification
+     * const verification = await prisma.verification.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends VerificationFindUniqueOrThrowArgs>(args: SelectSubset<T, VerificationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VerificationClient<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Verification that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationFindFirstArgs} args - Arguments to find a Verification
+     * @example
+     * // Get one Verification
+     * const verification = await prisma.verification.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends VerificationFindFirstArgs>(args?: SelectSubset<T, VerificationFindFirstArgs<ExtArgs>>): Prisma__VerificationClient<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Verification that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationFindFirstOrThrowArgs} args - Arguments to find a Verification
+     * @example
+     * // Get one Verification
+     * const verification = await prisma.verification.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends VerificationFindFirstOrThrowArgs>(args?: SelectSubset<T, VerificationFindFirstOrThrowArgs<ExtArgs>>): Prisma__VerificationClient<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Verifications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Verifications
+     * const verifications = await prisma.verification.findMany()
+     * 
+     * // Get first 10 Verifications
+     * const verifications = await prisma.verification.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const verificationWithIdOnly = await prisma.verification.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends VerificationFindManyArgs>(args?: SelectSubset<T, VerificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Verification.
+     * @param {VerificationCreateArgs} args - Arguments to create a Verification.
+     * @example
+     * // Create one Verification
+     * const Verification = await prisma.verification.create({
+     *   data: {
+     *     // ... data to create a Verification
+     *   }
+     * })
+     * 
+     */
+    create<T extends VerificationCreateArgs>(args: SelectSubset<T, VerificationCreateArgs<ExtArgs>>): Prisma__VerificationClient<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Verifications.
+     * @param {VerificationCreateManyArgs} args - Arguments to create many Verifications.
+     * @example
+     * // Create many Verifications
+     * const verification = await prisma.verification.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends VerificationCreateManyArgs>(args?: SelectSubset<T, VerificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Verifications and returns the data saved in the database.
+     * @param {VerificationCreateManyAndReturnArgs} args - Arguments to create many Verifications.
+     * @example
+     * // Create many Verifications
+     * const verification = await prisma.verification.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Verifications and only return the `id`
+     * const verificationWithIdOnly = await prisma.verification.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends VerificationCreateManyAndReturnArgs>(args?: SelectSubset<T, VerificationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Verification.
+     * @param {VerificationDeleteArgs} args - Arguments to delete one Verification.
+     * @example
+     * // Delete one Verification
+     * const Verification = await prisma.verification.delete({
+     *   where: {
+     *     // ... filter to delete one Verification
+     *   }
+     * })
+     * 
+     */
+    delete<T extends VerificationDeleteArgs>(args: SelectSubset<T, VerificationDeleteArgs<ExtArgs>>): Prisma__VerificationClient<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Verification.
+     * @param {VerificationUpdateArgs} args - Arguments to update one Verification.
+     * @example
+     * // Update one Verification
+     * const verification = await prisma.verification.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends VerificationUpdateArgs>(args: SelectSubset<T, VerificationUpdateArgs<ExtArgs>>): Prisma__VerificationClient<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Verifications.
+     * @param {VerificationDeleteManyArgs} args - Arguments to filter Verifications to delete.
+     * @example
+     * // Delete a few Verifications
+     * const { count } = await prisma.verification.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends VerificationDeleteManyArgs>(args?: SelectSubset<T, VerificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Verifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Verifications
+     * const verification = await prisma.verification.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends VerificationUpdateManyArgs>(args: SelectSubset<T, VerificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Verifications and returns the data updated in the database.
+     * @param {VerificationUpdateManyAndReturnArgs} args - Arguments to update many Verifications.
+     * @example
+     * // Update many Verifications
+     * const verification = await prisma.verification.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Verifications and only return the `id`
+     * const verificationWithIdOnly = await prisma.verification.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends VerificationUpdateManyAndReturnArgs>(args: SelectSubset<T, VerificationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Verification.
+     * @param {VerificationUpsertArgs} args - Arguments to update or create a Verification.
+     * @example
+     * // Update or create a Verification
+     * const verification = await prisma.verification.upsert({
+     *   create: {
+     *     // ... data to create a Verification
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Verification we want to update
+     *   }
+     * })
+     */
+    upsert<T extends VerificationUpsertArgs>(args: SelectSubset<T, VerificationUpsertArgs<ExtArgs>>): Prisma__VerificationClient<$Result.GetResult<Prisma.$VerificationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Verifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationCountArgs} args - Arguments to filter Verifications to count.
+     * @example
+     * // Count the number of Verifications
+     * const count = await prisma.verification.count({
+     *   where: {
+     *     // ... the filter for the Verifications we want to count
+     *   }
+     * })
+    **/
+    count<T extends VerificationCountArgs>(
+      args?: Subset<T, VerificationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], VerificationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Verification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends VerificationAggregateArgs>(args: Subset<T, VerificationAggregateArgs>): Prisma.PrismaPromise<GetVerificationAggregateType<T>>
+
+    /**
+     * Group by Verification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VerificationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends VerificationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: VerificationGroupByArgs['orderBy'] }
+        : { orderBy?: VerificationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, VerificationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVerificationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Verification model
+   */
+  readonly fields: VerificationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Verification.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__VerificationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Verification model
+   */
+  interface VerificationFieldRefs {
+    readonly id: FieldRef<"Verification", 'String'>
+    readonly phoneNumber: FieldRef<"Verification", 'String'>
+    readonly code: FieldRef<"Verification", 'String'>
+    readonly codeHash: FieldRef<"Verification", 'String'>
+    readonly attempts: FieldRef<"Verification", 'Int'>
+    readonly maxAttempts: FieldRef<"Verification", 'Int'>
+    readonly verifiedAt: FieldRef<"Verification", 'DateTime'>
+    readonly expiresAt: FieldRef<"Verification", 'DateTime'>
+    readonly createdAt: FieldRef<"Verification", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Verification findUnique
+   */
+  export type VerificationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Verification
+     */
+    select?: VerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Verification
+     */
+    omit?: VerificationOmit<ExtArgs> | null
+    /**
+     * Filter, which Verification to fetch.
+     */
+    where: VerificationWhereUniqueInput
+  }
+
+  /**
+   * Verification findUniqueOrThrow
+   */
+  export type VerificationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Verification
+     */
+    select?: VerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Verification
+     */
+    omit?: VerificationOmit<ExtArgs> | null
+    /**
+     * Filter, which Verification to fetch.
+     */
+    where: VerificationWhereUniqueInput
+  }
+
+  /**
+   * Verification findFirst
+   */
+  export type VerificationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Verification
+     */
+    select?: VerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Verification
+     */
+    omit?: VerificationOmit<ExtArgs> | null
+    /**
+     * Filter, which Verification to fetch.
+     */
+    where?: VerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Verifications to fetch.
+     */
+    orderBy?: VerificationOrderByWithRelationInput | VerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Verifications.
+     */
+    cursor?: VerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Verifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Verifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Verifications.
+     */
+    distinct?: VerificationScalarFieldEnum | VerificationScalarFieldEnum[]
+  }
+
+  /**
+   * Verification findFirstOrThrow
+   */
+  export type VerificationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Verification
+     */
+    select?: VerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Verification
+     */
+    omit?: VerificationOmit<ExtArgs> | null
+    /**
+     * Filter, which Verification to fetch.
+     */
+    where?: VerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Verifications to fetch.
+     */
+    orderBy?: VerificationOrderByWithRelationInput | VerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Verifications.
+     */
+    cursor?: VerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Verifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Verifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Verifications.
+     */
+    distinct?: VerificationScalarFieldEnum | VerificationScalarFieldEnum[]
+  }
+
+  /**
+   * Verification findMany
+   */
+  export type VerificationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Verification
+     */
+    select?: VerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Verification
+     */
+    omit?: VerificationOmit<ExtArgs> | null
+    /**
+     * Filter, which Verifications to fetch.
+     */
+    where?: VerificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Verifications to fetch.
+     */
+    orderBy?: VerificationOrderByWithRelationInput | VerificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Verifications.
+     */
+    cursor?: VerificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Verifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Verifications.
+     */
+    skip?: number
+    distinct?: VerificationScalarFieldEnum | VerificationScalarFieldEnum[]
+  }
+
+  /**
+   * Verification create
+   */
+  export type VerificationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Verification
+     */
+    select?: VerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Verification
+     */
+    omit?: VerificationOmit<ExtArgs> | null
+    /**
+     * The data needed to create a Verification.
+     */
+    data: XOR<VerificationCreateInput, VerificationUncheckedCreateInput>
+  }
+
+  /**
+   * Verification createMany
+   */
+  export type VerificationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Verifications.
+     */
+    data: VerificationCreateManyInput | VerificationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Verification createManyAndReturn
+   */
+  export type VerificationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Verification
+     */
+    select?: VerificationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Verification
+     */
+    omit?: VerificationOmit<ExtArgs> | null
+    /**
+     * The data used to create many Verifications.
+     */
+    data: VerificationCreateManyInput | VerificationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Verification update
+   */
+  export type VerificationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Verification
+     */
+    select?: VerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Verification
+     */
+    omit?: VerificationOmit<ExtArgs> | null
+    /**
+     * The data needed to update a Verification.
+     */
+    data: XOR<VerificationUpdateInput, VerificationUncheckedUpdateInput>
+    /**
+     * Choose, which Verification to update.
+     */
+    where: VerificationWhereUniqueInput
+  }
+
+  /**
+   * Verification updateMany
+   */
+  export type VerificationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Verifications.
+     */
+    data: XOR<VerificationUpdateManyMutationInput, VerificationUncheckedUpdateManyInput>
+    /**
+     * Filter which Verifications to update
+     */
+    where?: VerificationWhereInput
+    /**
+     * Limit how many Verifications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Verification updateManyAndReturn
+   */
+  export type VerificationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Verification
+     */
+    select?: VerificationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Verification
+     */
+    omit?: VerificationOmit<ExtArgs> | null
+    /**
+     * The data used to update Verifications.
+     */
+    data: XOR<VerificationUpdateManyMutationInput, VerificationUncheckedUpdateManyInput>
+    /**
+     * Filter which Verifications to update
+     */
+    where?: VerificationWhereInput
+    /**
+     * Limit how many Verifications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Verification upsert
+   */
+  export type VerificationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Verification
+     */
+    select?: VerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Verification
+     */
+    omit?: VerificationOmit<ExtArgs> | null
+    /**
+     * The filter to search for the Verification to update in case it exists.
+     */
+    where: VerificationWhereUniqueInput
+    /**
+     * In case the Verification found by the `where` argument doesn't exist, create a new Verification with this data.
+     */
+    create: XOR<VerificationCreateInput, VerificationUncheckedCreateInput>
+    /**
+     * In case the Verification was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<VerificationUpdateInput, VerificationUncheckedUpdateInput>
+  }
+
+  /**
+   * Verification delete
+   */
+  export type VerificationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Verification
+     */
+    select?: VerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Verification
+     */
+    omit?: VerificationOmit<ExtArgs> | null
+    /**
+     * Filter which Verification to delete.
+     */
+    where: VerificationWhereUniqueInput
+  }
+
+  /**
+   * Verification deleteMany
+   */
+  export type VerificationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Verifications to delete
+     */
+    where?: VerificationWhereInput
+    /**
+     * Limit how many Verifications to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Verification without action
+   */
+  export type VerificationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Verification
+     */
+    select?: VerificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Verification
+     */
+    omit?: VerificationOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Model Page
    */
 
@@ -2521,11 +4688,15 @@ export namespace Prisma {
   }
 
   export type PageAvgAggregateOutputType = {
+    followersCount: number | null
     postsCount: number | null
+    totalTokensEarned: Decimal | null
   }
 
   export type PageSumAggregateOutputType = {
+    followersCount: number | null
     postsCount: number | null
+    totalTokensEarned: Decimal | null
   }
 
   export type PageMinAggregateOutputType = {
@@ -2537,7 +4708,9 @@ export namespace Prisma {
     avatarUrl: string | null
     isActive: boolean | null
     isPrimary: boolean | null
+    followersCount: number | null
     postsCount: number | null
+    totalTokensEarned: Decimal | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -2551,7 +4724,9 @@ export namespace Prisma {
     avatarUrl: string | null
     isActive: boolean | null
     isPrimary: boolean | null
+    followersCount: number | null
     postsCount: number | null
+    totalTokensEarned: Decimal | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -2565,7 +4740,9 @@ export namespace Prisma {
     avatarUrl: number
     isActive: number
     isPrimary: number
+    followersCount: number
     postsCount: number
+    totalTokensEarned: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -2573,11 +4750,15 @@ export namespace Prisma {
 
 
   export type PageAvgAggregateInputType = {
+    followersCount?: true
     postsCount?: true
+    totalTokensEarned?: true
   }
 
   export type PageSumAggregateInputType = {
+    followersCount?: true
     postsCount?: true
+    totalTokensEarned?: true
   }
 
   export type PageMinAggregateInputType = {
@@ -2589,7 +4770,9 @@ export namespace Prisma {
     avatarUrl?: true
     isActive?: true
     isPrimary?: true
+    followersCount?: true
     postsCount?: true
+    totalTokensEarned?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -2603,7 +4786,9 @@ export namespace Prisma {
     avatarUrl?: true
     isActive?: true
     isPrimary?: true
+    followersCount?: true
     postsCount?: true
+    totalTokensEarned?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -2617,7 +4802,9 @@ export namespace Prisma {
     avatarUrl?: true
     isActive?: true
     isPrimary?: true
+    followersCount?: true
     postsCount?: true
+    totalTokensEarned?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -2718,7 +4905,9 @@ export namespace Prisma {
     avatarUrl: string | null
     isActive: boolean
     isPrimary: boolean
+    followersCount: number
     postsCount: number
+    totalTokensEarned: Decimal
     createdAt: Date
     updatedAt: Date
     _count: PageCountAggregateOutputType | null
@@ -2751,12 +4940,17 @@ export namespace Prisma {
     avatarUrl?: boolean
     isActive?: boolean
     isPrimary?: boolean
+    followersCount?: boolean
     postsCount?: boolean
+    totalTokensEarned?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     account?: boolean | AccountDefaultArgs<ExtArgs>
     posts?: boolean | Page$postsArgs<ExtArgs>
     comments?: boolean | Page$commentsArgs<ExtArgs>
+    spentTransactions?: boolean | Page$spentTransactionsArgs<ExtArgs>
+    receivedTransactions?: boolean | Page$receivedTransactionsArgs<ExtArgs>
+    auditLogs?: boolean | Page$auditLogsArgs<ExtArgs>
     _count?: boolean | PageCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["page"]>
 
@@ -2769,7 +4963,9 @@ export namespace Prisma {
     avatarUrl?: boolean
     isActive?: boolean
     isPrimary?: boolean
+    followersCount?: boolean
     postsCount?: boolean
+    totalTokensEarned?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     account?: boolean | AccountDefaultArgs<ExtArgs>
@@ -2784,7 +4980,9 @@ export namespace Prisma {
     avatarUrl?: boolean
     isActive?: boolean
     isPrimary?: boolean
+    followersCount?: boolean
     postsCount?: boolean
+    totalTokensEarned?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     account?: boolean | AccountDefaultArgs<ExtArgs>
@@ -2799,16 +4997,21 @@ export namespace Prisma {
     avatarUrl?: boolean
     isActive?: boolean
     isPrimary?: boolean
+    followersCount?: boolean
     postsCount?: boolean
+    totalTokensEarned?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type PageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "username" | "displayName" | "bio" | "avatarUrl" | "isActive" | "isPrimary" | "postsCount" | "createdAt" | "updatedAt", ExtArgs["result"]["page"]>
+  export type PageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "username" | "displayName" | "bio" | "avatarUrl" | "isActive" | "isPrimary" | "followersCount" | "postsCount" | "totalTokensEarned" | "createdAt" | "updatedAt", ExtArgs["result"]["page"]>
   export type PageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     account?: boolean | AccountDefaultArgs<ExtArgs>
     posts?: boolean | Page$postsArgs<ExtArgs>
     comments?: boolean | Page$commentsArgs<ExtArgs>
+    spentTransactions?: boolean | Page$spentTransactionsArgs<ExtArgs>
+    receivedTransactions?: boolean | Page$receivedTransactionsArgs<ExtArgs>
+    auditLogs?: boolean | Page$auditLogsArgs<ExtArgs>
     _count?: boolean | PageCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PageIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2824,6 +5027,9 @@ export namespace Prisma {
       account: Prisma.$AccountPayload<ExtArgs>
       posts: Prisma.$PostPayload<ExtArgs>[]
       comments: Prisma.$CommentPayload<ExtArgs>[]
+      spentTransactions: Prisma.$TokenTransactionPayload<ExtArgs>[]
+      receivedTransactions: Prisma.$TokenTransactionPayload<ExtArgs>[]
+      auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -2834,7 +5040,9 @@ export namespace Prisma {
       avatarUrl: string | null
       isActive: boolean
       isPrimary: boolean
+      followersCount: number
       postsCount: number
+      totalTokensEarned: Prisma.Decimal
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["page"]>
@@ -3234,6 +5442,9 @@ export namespace Prisma {
     account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     posts<T extends Page$postsArgs<ExtArgs> = {}>(args?: Subset<T, Page$postsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     comments<T extends Page$commentsArgs<ExtArgs> = {}>(args?: Subset<T, Page$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    spentTransactions<T extends Page$spentTransactionsArgs<ExtArgs> = {}>(args?: Subset<T, Page$spentTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TokenTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    receivedTransactions<T extends Page$receivedTransactionsArgs<ExtArgs> = {}>(args?: Subset<T, Page$receivedTransactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TokenTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    auditLogs<T extends Page$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, Page$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3271,7 +5482,9 @@ export namespace Prisma {
     readonly avatarUrl: FieldRef<"Page", 'String'>
     readonly isActive: FieldRef<"Page", 'Boolean'>
     readonly isPrimary: FieldRef<"Page", 'Boolean'>
+    readonly followersCount: FieldRef<"Page", 'Int'>
     readonly postsCount: FieldRef<"Page", 'Int'>
+    readonly totalTokensEarned: FieldRef<"Page", 'Decimal'>
     readonly createdAt: FieldRef<"Page", 'DateTime'>
     readonly updatedAt: FieldRef<"Page", 'DateTime'>
   }
@@ -3718,6 +5931,78 @@ export namespace Prisma {
   }
 
   /**
+   * Page.spentTransactions
+   */
+  export type Page$spentTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionInclude<ExtArgs> | null
+    where?: TokenTransactionWhereInput
+    orderBy?: TokenTransactionOrderByWithRelationInput | TokenTransactionOrderByWithRelationInput[]
+    cursor?: TokenTransactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TokenTransactionScalarFieldEnum | TokenTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * Page.receivedTransactions
+   */
+  export type Page$receivedTransactionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionInclude<ExtArgs> | null
+    where?: TokenTransactionWhereInput
+    orderBy?: TokenTransactionOrderByWithRelationInput | TokenTransactionOrderByWithRelationInput[]
+    cursor?: TokenTransactionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TokenTransactionScalarFieldEnum | TokenTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * Page.auditLogs
+   */
+  export type Page$auditLogsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    where?: AuditLogWhereInput
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    cursor?: AuditLogWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AuditLogScalarFieldEnum | AuditLogScalarFieldEnum[]
+  }
+
+  /**
    * Page without action
    */
   export type PageDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3751,7 +6036,11 @@ export namespace Prisma {
   export type PostAvgAggregateOutputType = {
     totalTokensReceived: Decimal | null
     uniqueSpendersCount: number | null
+    peakTokenPercentage: Decimal | null
     queueLevel: number | null
+    decayRate: Decimal | null
+    tokensLostToDecay: Decimal | null
+    boostCount: number | null
     visibilityScore: Decimal | null
     engagementVelocity: Decimal | null
     commentsCount: number | null
@@ -3761,7 +6050,11 @@ export namespace Prisma {
   export type PostSumAggregateOutputType = {
     totalTokensReceived: Decimal | null
     uniqueSpendersCount: number | null
+    peakTokenPercentage: Decimal | null
     queueLevel: number | null
+    decayRate: Decimal | null
+    tokensLostToDecay: Decimal | null
+    boostCount: number | null
     visibilityScore: Decimal | null
     engagementVelocity: Decimal | null
     commentsCount: number | null
@@ -3776,8 +6069,17 @@ export namespace Prisma {
     contentHash: string | null
     totalTokensReceived: Decimal | null
     uniqueSpendersCount: number | null
+    peakTokenPercentage: Decimal | null
     queueLevel: number | null
     queueEnteredAt: Date | null
+    lastQueuePromotionAt: Date | null
+    lastQueueDemotionAt: Date | null
+    decayRate: Decimal | null
+    lastDecayAppliedAt: Date | null
+    lastTokenReceivedAt: Date | null
+    tokensLostToDecay: Decimal | null
+    lastBoostedAt: Date | null
+    boostCount: number | null
     visibilityScore: Decimal | null
     engagementVelocity: Decimal | null
     commentsCount: number | null
@@ -3785,6 +6087,7 @@ export namespace Prisma {
     isEdited: boolean | null
     editedAt: Date | null
     deletedAt: Date | null
+    deletedBy: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3797,8 +6100,17 @@ export namespace Prisma {
     contentHash: string | null
     totalTokensReceived: Decimal | null
     uniqueSpendersCount: number | null
+    peakTokenPercentage: Decimal | null
     queueLevel: number | null
     queueEnteredAt: Date | null
+    lastQueuePromotionAt: Date | null
+    lastQueueDemotionAt: Date | null
+    decayRate: Decimal | null
+    lastDecayAppliedAt: Date | null
+    lastTokenReceivedAt: Date | null
+    tokensLostToDecay: Decimal | null
+    lastBoostedAt: Date | null
+    boostCount: number | null
     visibilityScore: Decimal | null
     engagementVelocity: Decimal | null
     commentsCount: number | null
@@ -3806,6 +6118,7 @@ export namespace Prisma {
     isEdited: boolean | null
     editedAt: Date | null
     deletedAt: Date | null
+    deletedBy: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -3818,8 +6131,17 @@ export namespace Prisma {
     contentHash: number
     totalTokensReceived: number
     uniqueSpendersCount: number
+    peakTokenPercentage: number
     queueLevel: number
     queueEnteredAt: number
+    lastQueuePromotionAt: number
+    lastQueueDemotionAt: number
+    decayRate: number
+    lastDecayAppliedAt: number
+    lastTokenReceivedAt: number
+    tokensLostToDecay: number
+    lastBoostedAt: number
+    boostCount: number
     visibilityScore: number
     engagementVelocity: number
     commentsCount: number
@@ -3827,6 +6149,7 @@ export namespace Prisma {
     isEdited: number
     editedAt: number
     deletedAt: number
+    deletedBy: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -3836,7 +6159,11 @@ export namespace Prisma {
   export type PostAvgAggregateInputType = {
     totalTokensReceived?: true
     uniqueSpendersCount?: true
+    peakTokenPercentage?: true
     queueLevel?: true
+    decayRate?: true
+    tokensLostToDecay?: true
+    boostCount?: true
     visibilityScore?: true
     engagementVelocity?: true
     commentsCount?: true
@@ -3846,7 +6173,11 @@ export namespace Prisma {
   export type PostSumAggregateInputType = {
     totalTokensReceived?: true
     uniqueSpendersCount?: true
+    peakTokenPercentage?: true
     queueLevel?: true
+    decayRate?: true
+    tokensLostToDecay?: true
+    boostCount?: true
     visibilityScore?: true
     engagementVelocity?: true
     commentsCount?: true
@@ -3861,8 +6192,17 @@ export namespace Prisma {
     contentHash?: true
     totalTokensReceived?: true
     uniqueSpendersCount?: true
+    peakTokenPercentage?: true
     queueLevel?: true
     queueEnteredAt?: true
+    lastQueuePromotionAt?: true
+    lastQueueDemotionAt?: true
+    decayRate?: true
+    lastDecayAppliedAt?: true
+    lastTokenReceivedAt?: true
+    tokensLostToDecay?: true
+    lastBoostedAt?: true
+    boostCount?: true
     visibilityScore?: true
     engagementVelocity?: true
     commentsCount?: true
@@ -3870,6 +6210,7 @@ export namespace Prisma {
     isEdited?: true
     editedAt?: true
     deletedAt?: true
+    deletedBy?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3882,8 +6223,17 @@ export namespace Prisma {
     contentHash?: true
     totalTokensReceived?: true
     uniqueSpendersCount?: true
+    peakTokenPercentage?: true
     queueLevel?: true
     queueEnteredAt?: true
+    lastQueuePromotionAt?: true
+    lastQueueDemotionAt?: true
+    decayRate?: true
+    lastDecayAppliedAt?: true
+    lastTokenReceivedAt?: true
+    tokensLostToDecay?: true
+    lastBoostedAt?: true
+    boostCount?: true
     visibilityScore?: true
     engagementVelocity?: true
     commentsCount?: true
@@ -3891,6 +6241,7 @@ export namespace Prisma {
     isEdited?: true
     editedAt?: true
     deletedAt?: true
+    deletedBy?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -3903,8 +6254,17 @@ export namespace Prisma {
     contentHash?: true
     totalTokensReceived?: true
     uniqueSpendersCount?: true
+    peakTokenPercentage?: true
     queueLevel?: true
     queueEnteredAt?: true
+    lastQueuePromotionAt?: true
+    lastQueueDemotionAt?: true
+    decayRate?: true
+    lastDecayAppliedAt?: true
+    lastTokenReceivedAt?: true
+    tokensLostToDecay?: true
+    lastBoostedAt?: true
+    boostCount?: true
     visibilityScore?: true
     engagementVelocity?: true
     commentsCount?: true
@@ -3912,6 +6272,7 @@ export namespace Prisma {
     isEdited?: true
     editedAt?: true
     deletedAt?: true
+    deletedBy?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -4011,8 +6372,17 @@ export namespace Prisma {
     contentHash: string | null
     totalTokensReceived: Decimal
     uniqueSpendersCount: number
+    peakTokenPercentage: Decimal
     queueLevel: number
     queueEnteredAt: Date
+    lastQueuePromotionAt: Date | null
+    lastQueueDemotionAt: Date | null
+    decayRate: Decimal
+    lastDecayAppliedAt: Date
+    lastTokenReceivedAt: Date | null
+    tokensLostToDecay: Decimal
+    lastBoostedAt: Date | null
+    boostCount: number
     visibilityScore: Decimal
     engagementVelocity: Decimal
     commentsCount: number
@@ -4020,6 +6390,7 @@ export namespace Prisma {
     isEdited: boolean
     editedAt: Date | null
     deletedAt: Date | null
+    deletedBy: string | null
     createdAt: Date
     updatedAt: Date
     _count: PostCountAggregateOutputType | null
@@ -4051,8 +6422,17 @@ export namespace Prisma {
     contentHash?: boolean
     totalTokensReceived?: boolean
     uniqueSpendersCount?: boolean
+    peakTokenPercentage?: boolean
     queueLevel?: boolean
     queueEnteredAt?: boolean
+    lastQueuePromotionAt?: boolean
+    lastQueueDemotionAt?: boolean
+    decayRate?: boolean
+    lastDecayAppliedAt?: boolean
+    lastTokenReceivedAt?: boolean
+    tokensLostToDecay?: boolean
+    lastBoostedAt?: boolean
+    boostCount?: boolean
     visibilityScore?: boolean
     engagementVelocity?: boolean
     commentsCount?: boolean
@@ -4060,11 +6440,14 @@ export namespace Prisma {
     isEdited?: boolean
     editedAt?: boolean
     deletedAt?: boolean
+    deletedBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     page?: boolean | PageDefaultArgs<ExtArgs>
     account?: boolean | AccountDefaultArgs<ExtArgs>
+    deleter?: boolean | Post$deleterArgs<ExtArgs>
     comments?: boolean | Post$commentsArgs<ExtArgs>
+    decayEvents?: boolean | Post$decayEventsArgs<ExtArgs>
     _count?: boolean | PostCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["post"]>
 
@@ -4076,8 +6459,17 @@ export namespace Prisma {
     contentHash?: boolean
     totalTokensReceived?: boolean
     uniqueSpendersCount?: boolean
+    peakTokenPercentage?: boolean
     queueLevel?: boolean
     queueEnteredAt?: boolean
+    lastQueuePromotionAt?: boolean
+    lastQueueDemotionAt?: boolean
+    decayRate?: boolean
+    lastDecayAppliedAt?: boolean
+    lastTokenReceivedAt?: boolean
+    tokensLostToDecay?: boolean
+    lastBoostedAt?: boolean
+    boostCount?: boolean
     visibilityScore?: boolean
     engagementVelocity?: boolean
     commentsCount?: boolean
@@ -4085,10 +6477,12 @@ export namespace Prisma {
     isEdited?: boolean
     editedAt?: boolean
     deletedAt?: boolean
+    deletedBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     page?: boolean | PageDefaultArgs<ExtArgs>
     account?: boolean | AccountDefaultArgs<ExtArgs>
+    deleter?: boolean | Post$deleterArgs<ExtArgs>
   }, ExtArgs["result"]["post"]>
 
   export type PostSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -4099,8 +6493,17 @@ export namespace Prisma {
     contentHash?: boolean
     totalTokensReceived?: boolean
     uniqueSpendersCount?: boolean
+    peakTokenPercentage?: boolean
     queueLevel?: boolean
     queueEnteredAt?: boolean
+    lastQueuePromotionAt?: boolean
+    lastQueueDemotionAt?: boolean
+    decayRate?: boolean
+    lastDecayAppliedAt?: boolean
+    lastTokenReceivedAt?: boolean
+    tokensLostToDecay?: boolean
+    lastBoostedAt?: boolean
+    boostCount?: boolean
     visibilityScore?: boolean
     engagementVelocity?: boolean
     commentsCount?: boolean
@@ -4108,10 +6511,12 @@ export namespace Prisma {
     isEdited?: boolean
     editedAt?: boolean
     deletedAt?: boolean
+    deletedBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     page?: boolean | PageDefaultArgs<ExtArgs>
     account?: boolean | AccountDefaultArgs<ExtArgs>
+    deleter?: boolean | Post$deleterArgs<ExtArgs>
   }, ExtArgs["result"]["post"]>
 
   export type PostSelectScalar = {
@@ -4122,8 +6527,17 @@ export namespace Prisma {
     contentHash?: boolean
     totalTokensReceived?: boolean
     uniqueSpendersCount?: boolean
+    peakTokenPercentage?: boolean
     queueLevel?: boolean
     queueEnteredAt?: boolean
+    lastQueuePromotionAt?: boolean
+    lastQueueDemotionAt?: boolean
+    decayRate?: boolean
+    lastDecayAppliedAt?: boolean
+    lastTokenReceivedAt?: boolean
+    tokensLostToDecay?: boolean
+    lastBoostedAt?: boolean
+    boostCount?: boolean
     visibilityScore?: boolean
     engagementVelocity?: boolean
     commentsCount?: boolean
@@ -4131,24 +6545,29 @@ export namespace Prisma {
     isEdited?: boolean
     editedAt?: boolean
     deletedAt?: boolean
+    deletedBy?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type PostOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "pageId" | "accountId" | "content" | "contentHash" | "totalTokensReceived" | "uniqueSpendersCount" | "queueLevel" | "queueEnteredAt" | "visibilityScore" | "engagementVelocity" | "commentsCount" | "viewsCount" | "isEdited" | "editedAt" | "deletedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["post"]>
+  export type PostOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "pageId" | "accountId" | "content" | "contentHash" | "totalTokensReceived" | "uniqueSpendersCount" | "peakTokenPercentage" | "queueLevel" | "queueEnteredAt" | "lastQueuePromotionAt" | "lastQueueDemotionAt" | "decayRate" | "lastDecayAppliedAt" | "lastTokenReceivedAt" | "tokensLostToDecay" | "lastBoostedAt" | "boostCount" | "visibilityScore" | "engagementVelocity" | "commentsCount" | "viewsCount" | "isEdited" | "editedAt" | "deletedAt" | "deletedBy" | "createdAt" | "updatedAt", ExtArgs["result"]["post"]>
   export type PostInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     page?: boolean | PageDefaultArgs<ExtArgs>
     account?: boolean | AccountDefaultArgs<ExtArgs>
+    deleter?: boolean | Post$deleterArgs<ExtArgs>
     comments?: boolean | Post$commentsArgs<ExtArgs>
+    decayEvents?: boolean | Post$decayEventsArgs<ExtArgs>
     _count?: boolean | PostCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PostIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     page?: boolean | PageDefaultArgs<ExtArgs>
     account?: boolean | AccountDefaultArgs<ExtArgs>
+    deleter?: boolean | Post$deleterArgs<ExtArgs>
   }
   export type PostIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     page?: boolean | PageDefaultArgs<ExtArgs>
     account?: boolean | AccountDefaultArgs<ExtArgs>
+    deleter?: boolean | Post$deleterArgs<ExtArgs>
   }
 
   export type $PostPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4156,7 +6575,9 @@ export namespace Prisma {
     objects: {
       page: Prisma.$PagePayload<ExtArgs>
       account: Prisma.$AccountPayload<ExtArgs>
+      deleter: Prisma.$AccountPayload<ExtArgs> | null
       comments: Prisma.$CommentPayload<ExtArgs>[]
+      decayEvents: Prisma.$DecayEventPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4166,8 +6587,17 @@ export namespace Prisma {
       contentHash: string | null
       totalTokensReceived: Prisma.Decimal
       uniqueSpendersCount: number
+      peakTokenPercentage: Prisma.Decimal
       queueLevel: number
       queueEnteredAt: Date
+      lastQueuePromotionAt: Date | null
+      lastQueueDemotionAt: Date | null
+      decayRate: Prisma.Decimal
+      lastDecayAppliedAt: Date
+      lastTokenReceivedAt: Date | null
+      tokensLostToDecay: Prisma.Decimal
+      lastBoostedAt: Date | null
+      boostCount: number
       visibilityScore: Prisma.Decimal
       engagementVelocity: Prisma.Decimal
       commentsCount: number
@@ -4175,6 +6605,7 @@ export namespace Prisma {
       isEdited: boolean
       editedAt: Date | null
       deletedAt: Date | null
+      deletedBy: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["post"]>
@@ -4573,7 +7004,9 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     page<T extends PageDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PageDefaultArgs<ExtArgs>>): Prisma__PageClient<$Result.GetResult<Prisma.$PagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    deleter<T extends Post$deleterArgs<ExtArgs> = {}>(args?: Subset<T, Post$deleterArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     comments<T extends Post$commentsArgs<ExtArgs> = {}>(args?: Subset<T, Post$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    decayEvents<T extends Post$decayEventsArgs<ExtArgs> = {}>(args?: Subset<T, Post$decayEventsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DecayEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4610,8 +7043,17 @@ export namespace Prisma {
     readonly contentHash: FieldRef<"Post", 'String'>
     readonly totalTokensReceived: FieldRef<"Post", 'Decimal'>
     readonly uniqueSpendersCount: FieldRef<"Post", 'Int'>
+    readonly peakTokenPercentage: FieldRef<"Post", 'Decimal'>
     readonly queueLevel: FieldRef<"Post", 'Int'>
     readonly queueEnteredAt: FieldRef<"Post", 'DateTime'>
+    readonly lastQueuePromotionAt: FieldRef<"Post", 'DateTime'>
+    readonly lastQueueDemotionAt: FieldRef<"Post", 'DateTime'>
+    readonly decayRate: FieldRef<"Post", 'Decimal'>
+    readonly lastDecayAppliedAt: FieldRef<"Post", 'DateTime'>
+    readonly lastTokenReceivedAt: FieldRef<"Post", 'DateTime'>
+    readonly tokensLostToDecay: FieldRef<"Post", 'Decimal'>
+    readonly lastBoostedAt: FieldRef<"Post", 'DateTime'>
+    readonly boostCount: FieldRef<"Post", 'Int'>
     readonly visibilityScore: FieldRef<"Post", 'Decimal'>
     readonly engagementVelocity: FieldRef<"Post", 'Decimal'>
     readonly commentsCount: FieldRef<"Post", 'Int'>
@@ -4619,6 +7061,7 @@ export namespace Prisma {
     readonly isEdited: FieldRef<"Post", 'Boolean'>
     readonly editedAt: FieldRef<"Post", 'DateTime'>
     readonly deletedAt: FieldRef<"Post", 'DateTime'>
+    readonly deletedBy: FieldRef<"Post", 'String'>
     readonly createdAt: FieldRef<"Post", 'DateTime'>
     readonly updatedAt: FieldRef<"Post", 'DateTime'>
   }
@@ -5017,6 +7460,25 @@ export namespace Prisma {
   }
 
   /**
+   * Post.deleter
+   */
+  export type Post$deleterArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    where?: AccountWhereInput
+  }
+
+  /**
    * Post.comments
    */
   export type Post$commentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5038,6 +7500,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: CommentScalarFieldEnum | CommentScalarFieldEnum[]
+  }
+
+  /**
+   * Post.decayEvents
+   */
+  export type Post$decayEventsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DecayEvent
+     */
+    select?: DecayEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DecayEvent
+     */
+    omit?: DecayEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DecayEventInclude<ExtArgs> | null
+    where?: DecayEventWhereInput
+    orderBy?: DecayEventOrderByWithRelationInput | DecayEventOrderByWithRelationInput[]
+    cursor?: DecayEventWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DecayEventScalarFieldEnum | DecayEventScalarFieldEnum[]
   }
 
   /**
@@ -6354,6 +8840,7063 @@ export namespace Prisma {
 
 
   /**
+   * Model TokenTransaction
+   */
+
+  export type AggregateTokenTransaction = {
+    _count: TokenTransactionCountAggregateOutputType | null
+    _avg: TokenTransactionAvgAggregateOutputType | null
+    _sum: TokenTransactionSumAggregateOutputType | null
+    _min: TokenTransactionMinAggregateOutputType | null
+    _max: TokenTransactionMaxAggregateOutputType | null
+  }
+
+  export type TokenTransactionAvgAggregateOutputType = {
+    tokensSpent: Decimal | null
+    tokensToCreator: Decimal | null
+    tokensToGovernment: Decimal | null
+    tokensBurned: Decimal | null
+  }
+
+  export type TokenTransactionSumAggregateOutputType = {
+    tokensSpent: Decimal | null
+    tokensToCreator: Decimal | null
+    tokensToGovernment: Decimal | null
+    tokensBurned: Decimal | null
+  }
+
+  export type TokenTransactionMinAggregateOutputType = {
+    id: string | null
+    spenderAccountId: string | null
+    spenderPageId: string | null
+    targetType: string | null
+    targetId: string | null
+    tokensSpent: Decimal | null
+    tokensToCreator: Decimal | null
+    tokensToGovernment: Decimal | null
+    tokensBurned: Decimal | null
+    recipientAccountId: string | null
+    recipientPageId: string | null
+    canUnlikeUntil: Date | null
+    unlikedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type TokenTransactionMaxAggregateOutputType = {
+    id: string | null
+    spenderAccountId: string | null
+    spenderPageId: string | null
+    targetType: string | null
+    targetId: string | null
+    tokensSpent: Decimal | null
+    tokensToCreator: Decimal | null
+    tokensToGovernment: Decimal | null
+    tokensBurned: Decimal | null
+    recipientAccountId: string | null
+    recipientPageId: string | null
+    canUnlikeUntil: Date | null
+    unlikedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type TokenTransactionCountAggregateOutputType = {
+    id: number
+    spenderAccountId: number
+    spenderPageId: number
+    targetType: number
+    targetId: number
+    tokensSpent: number
+    tokensToCreator: number
+    tokensToGovernment: number
+    tokensBurned: number
+    recipientAccountId: number
+    recipientPageId: number
+    canUnlikeUntil: number
+    unlikedAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type TokenTransactionAvgAggregateInputType = {
+    tokensSpent?: true
+    tokensToCreator?: true
+    tokensToGovernment?: true
+    tokensBurned?: true
+  }
+
+  export type TokenTransactionSumAggregateInputType = {
+    tokensSpent?: true
+    tokensToCreator?: true
+    tokensToGovernment?: true
+    tokensBurned?: true
+  }
+
+  export type TokenTransactionMinAggregateInputType = {
+    id?: true
+    spenderAccountId?: true
+    spenderPageId?: true
+    targetType?: true
+    targetId?: true
+    tokensSpent?: true
+    tokensToCreator?: true
+    tokensToGovernment?: true
+    tokensBurned?: true
+    recipientAccountId?: true
+    recipientPageId?: true
+    canUnlikeUntil?: true
+    unlikedAt?: true
+    createdAt?: true
+  }
+
+  export type TokenTransactionMaxAggregateInputType = {
+    id?: true
+    spenderAccountId?: true
+    spenderPageId?: true
+    targetType?: true
+    targetId?: true
+    tokensSpent?: true
+    tokensToCreator?: true
+    tokensToGovernment?: true
+    tokensBurned?: true
+    recipientAccountId?: true
+    recipientPageId?: true
+    canUnlikeUntil?: true
+    unlikedAt?: true
+    createdAt?: true
+  }
+
+  export type TokenTransactionCountAggregateInputType = {
+    id?: true
+    spenderAccountId?: true
+    spenderPageId?: true
+    targetType?: true
+    targetId?: true
+    tokensSpent?: true
+    tokensToCreator?: true
+    tokensToGovernment?: true
+    tokensBurned?: true
+    recipientAccountId?: true
+    recipientPageId?: true
+    canUnlikeUntil?: true
+    unlikedAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type TokenTransactionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TokenTransaction to aggregate.
+     */
+    where?: TokenTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TokenTransactions to fetch.
+     */
+    orderBy?: TokenTransactionOrderByWithRelationInput | TokenTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TokenTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TokenTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TokenTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TokenTransactions
+    **/
+    _count?: true | TokenTransactionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TokenTransactionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TokenTransactionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TokenTransactionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TokenTransactionMaxAggregateInputType
+  }
+
+  export type GetTokenTransactionAggregateType<T extends TokenTransactionAggregateArgs> = {
+        [P in keyof T & keyof AggregateTokenTransaction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTokenTransaction[P]>
+      : GetScalarType<T[P], AggregateTokenTransaction[P]>
+  }
+
+
+
+
+  export type TokenTransactionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TokenTransactionWhereInput
+    orderBy?: TokenTransactionOrderByWithAggregationInput | TokenTransactionOrderByWithAggregationInput[]
+    by: TokenTransactionScalarFieldEnum[] | TokenTransactionScalarFieldEnum
+    having?: TokenTransactionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TokenTransactionCountAggregateInputType | true
+    _avg?: TokenTransactionAvgAggregateInputType
+    _sum?: TokenTransactionSumAggregateInputType
+    _min?: TokenTransactionMinAggregateInputType
+    _max?: TokenTransactionMaxAggregateInputType
+  }
+
+  export type TokenTransactionGroupByOutputType = {
+    id: string
+    spenderAccountId: string
+    spenderPageId: string | null
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal
+    tokensToCreator: Decimal
+    tokensToGovernment: Decimal
+    tokensBurned: Decimal
+    recipientAccountId: string | null
+    recipientPageId: string | null
+    canUnlikeUntil: Date
+    unlikedAt: Date | null
+    createdAt: Date
+    _count: TokenTransactionCountAggregateOutputType | null
+    _avg: TokenTransactionAvgAggregateOutputType | null
+    _sum: TokenTransactionSumAggregateOutputType | null
+    _min: TokenTransactionMinAggregateOutputType | null
+    _max: TokenTransactionMaxAggregateOutputType | null
+  }
+
+  type GetTokenTransactionGroupByPayload<T extends TokenTransactionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TokenTransactionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TokenTransactionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TokenTransactionGroupByOutputType[P]>
+            : GetScalarType<T[P], TokenTransactionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TokenTransactionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    spenderAccountId?: boolean
+    spenderPageId?: boolean
+    targetType?: boolean
+    targetId?: boolean
+    tokensSpent?: boolean
+    tokensToCreator?: boolean
+    tokensToGovernment?: boolean
+    tokensBurned?: boolean
+    recipientAccountId?: boolean
+    recipientPageId?: boolean
+    canUnlikeUntil?: boolean
+    unlikedAt?: boolean
+    createdAt?: boolean
+    spenderAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    spenderPage?: boolean | TokenTransaction$spenderPageArgs<ExtArgs>
+    recipientAccount?: boolean | TokenTransaction$recipientAccountArgs<ExtArgs>
+    recipientPage?: boolean | TokenTransaction$recipientPageArgs<ExtArgs>
+  }, ExtArgs["result"]["tokenTransaction"]>
+
+  export type TokenTransactionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    spenderAccountId?: boolean
+    spenderPageId?: boolean
+    targetType?: boolean
+    targetId?: boolean
+    tokensSpent?: boolean
+    tokensToCreator?: boolean
+    tokensToGovernment?: boolean
+    tokensBurned?: boolean
+    recipientAccountId?: boolean
+    recipientPageId?: boolean
+    canUnlikeUntil?: boolean
+    unlikedAt?: boolean
+    createdAt?: boolean
+    spenderAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    spenderPage?: boolean | TokenTransaction$spenderPageArgs<ExtArgs>
+    recipientAccount?: boolean | TokenTransaction$recipientAccountArgs<ExtArgs>
+    recipientPage?: boolean | TokenTransaction$recipientPageArgs<ExtArgs>
+  }, ExtArgs["result"]["tokenTransaction"]>
+
+  export type TokenTransactionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    spenderAccountId?: boolean
+    spenderPageId?: boolean
+    targetType?: boolean
+    targetId?: boolean
+    tokensSpent?: boolean
+    tokensToCreator?: boolean
+    tokensToGovernment?: boolean
+    tokensBurned?: boolean
+    recipientAccountId?: boolean
+    recipientPageId?: boolean
+    canUnlikeUntil?: boolean
+    unlikedAt?: boolean
+    createdAt?: boolean
+    spenderAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    spenderPage?: boolean | TokenTransaction$spenderPageArgs<ExtArgs>
+    recipientAccount?: boolean | TokenTransaction$recipientAccountArgs<ExtArgs>
+    recipientPage?: boolean | TokenTransaction$recipientPageArgs<ExtArgs>
+  }, ExtArgs["result"]["tokenTransaction"]>
+
+  export type TokenTransactionSelectScalar = {
+    id?: boolean
+    spenderAccountId?: boolean
+    spenderPageId?: boolean
+    targetType?: boolean
+    targetId?: boolean
+    tokensSpent?: boolean
+    tokensToCreator?: boolean
+    tokensToGovernment?: boolean
+    tokensBurned?: boolean
+    recipientAccountId?: boolean
+    recipientPageId?: boolean
+    canUnlikeUntil?: boolean
+    unlikedAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type TokenTransactionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "spenderAccountId" | "spenderPageId" | "targetType" | "targetId" | "tokensSpent" | "tokensToCreator" | "tokensToGovernment" | "tokensBurned" | "recipientAccountId" | "recipientPageId" | "canUnlikeUntil" | "unlikedAt" | "createdAt", ExtArgs["result"]["tokenTransaction"]>
+  export type TokenTransactionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    spenderAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    spenderPage?: boolean | TokenTransaction$spenderPageArgs<ExtArgs>
+    recipientAccount?: boolean | TokenTransaction$recipientAccountArgs<ExtArgs>
+    recipientPage?: boolean | TokenTransaction$recipientPageArgs<ExtArgs>
+  }
+  export type TokenTransactionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    spenderAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    spenderPage?: boolean | TokenTransaction$spenderPageArgs<ExtArgs>
+    recipientAccount?: boolean | TokenTransaction$recipientAccountArgs<ExtArgs>
+    recipientPage?: boolean | TokenTransaction$recipientPageArgs<ExtArgs>
+  }
+  export type TokenTransactionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    spenderAccount?: boolean | AccountDefaultArgs<ExtArgs>
+    spenderPage?: boolean | TokenTransaction$spenderPageArgs<ExtArgs>
+    recipientAccount?: boolean | TokenTransaction$recipientAccountArgs<ExtArgs>
+    recipientPage?: boolean | TokenTransaction$recipientPageArgs<ExtArgs>
+  }
+
+  export type $TokenTransactionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TokenTransaction"
+    objects: {
+      spenderAccount: Prisma.$AccountPayload<ExtArgs>
+      spenderPage: Prisma.$PagePayload<ExtArgs> | null
+      recipientAccount: Prisma.$AccountPayload<ExtArgs> | null
+      recipientPage: Prisma.$PagePayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      spenderAccountId: string
+      spenderPageId: string | null
+      targetType: string
+      targetId: string
+      tokensSpent: Prisma.Decimal
+      tokensToCreator: Prisma.Decimal
+      tokensToGovernment: Prisma.Decimal
+      tokensBurned: Prisma.Decimal
+      recipientAccountId: string | null
+      recipientPageId: string | null
+      canUnlikeUntil: Date
+      unlikedAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["tokenTransaction"]>
+    composites: {}
+  }
+
+  type TokenTransactionGetPayload<S extends boolean | null | undefined | TokenTransactionDefaultArgs> = $Result.GetResult<Prisma.$TokenTransactionPayload, S>
+
+  type TokenTransactionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TokenTransactionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TokenTransactionCountAggregateInputType | true
+    }
+
+  export interface TokenTransactionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TokenTransaction'], meta: { name: 'TokenTransaction' } }
+    /**
+     * Find zero or one TokenTransaction that matches the filter.
+     * @param {TokenTransactionFindUniqueArgs} args - Arguments to find a TokenTransaction
+     * @example
+     * // Get one TokenTransaction
+     * const tokenTransaction = await prisma.tokenTransaction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TokenTransactionFindUniqueArgs>(args: SelectSubset<T, TokenTransactionFindUniqueArgs<ExtArgs>>): Prisma__TokenTransactionClient<$Result.GetResult<Prisma.$TokenTransactionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TokenTransaction that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TokenTransactionFindUniqueOrThrowArgs} args - Arguments to find a TokenTransaction
+     * @example
+     * // Get one TokenTransaction
+     * const tokenTransaction = await prisma.tokenTransaction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TokenTransactionFindUniqueOrThrowArgs>(args: SelectSubset<T, TokenTransactionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TokenTransactionClient<$Result.GetResult<Prisma.$TokenTransactionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TokenTransaction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TokenTransactionFindFirstArgs} args - Arguments to find a TokenTransaction
+     * @example
+     * // Get one TokenTransaction
+     * const tokenTransaction = await prisma.tokenTransaction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TokenTransactionFindFirstArgs>(args?: SelectSubset<T, TokenTransactionFindFirstArgs<ExtArgs>>): Prisma__TokenTransactionClient<$Result.GetResult<Prisma.$TokenTransactionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TokenTransaction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TokenTransactionFindFirstOrThrowArgs} args - Arguments to find a TokenTransaction
+     * @example
+     * // Get one TokenTransaction
+     * const tokenTransaction = await prisma.tokenTransaction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TokenTransactionFindFirstOrThrowArgs>(args?: SelectSubset<T, TokenTransactionFindFirstOrThrowArgs<ExtArgs>>): Prisma__TokenTransactionClient<$Result.GetResult<Prisma.$TokenTransactionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TokenTransactions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TokenTransactionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TokenTransactions
+     * const tokenTransactions = await prisma.tokenTransaction.findMany()
+     * 
+     * // Get first 10 TokenTransactions
+     * const tokenTransactions = await prisma.tokenTransaction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const tokenTransactionWithIdOnly = await prisma.tokenTransaction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TokenTransactionFindManyArgs>(args?: SelectSubset<T, TokenTransactionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TokenTransactionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TokenTransaction.
+     * @param {TokenTransactionCreateArgs} args - Arguments to create a TokenTransaction.
+     * @example
+     * // Create one TokenTransaction
+     * const TokenTransaction = await prisma.tokenTransaction.create({
+     *   data: {
+     *     // ... data to create a TokenTransaction
+     *   }
+     * })
+     * 
+     */
+    create<T extends TokenTransactionCreateArgs>(args: SelectSubset<T, TokenTransactionCreateArgs<ExtArgs>>): Prisma__TokenTransactionClient<$Result.GetResult<Prisma.$TokenTransactionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TokenTransactions.
+     * @param {TokenTransactionCreateManyArgs} args - Arguments to create many TokenTransactions.
+     * @example
+     * // Create many TokenTransactions
+     * const tokenTransaction = await prisma.tokenTransaction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TokenTransactionCreateManyArgs>(args?: SelectSubset<T, TokenTransactionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TokenTransactions and returns the data saved in the database.
+     * @param {TokenTransactionCreateManyAndReturnArgs} args - Arguments to create many TokenTransactions.
+     * @example
+     * // Create many TokenTransactions
+     * const tokenTransaction = await prisma.tokenTransaction.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TokenTransactions and only return the `id`
+     * const tokenTransactionWithIdOnly = await prisma.tokenTransaction.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TokenTransactionCreateManyAndReturnArgs>(args?: SelectSubset<T, TokenTransactionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TokenTransactionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TokenTransaction.
+     * @param {TokenTransactionDeleteArgs} args - Arguments to delete one TokenTransaction.
+     * @example
+     * // Delete one TokenTransaction
+     * const TokenTransaction = await prisma.tokenTransaction.delete({
+     *   where: {
+     *     // ... filter to delete one TokenTransaction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TokenTransactionDeleteArgs>(args: SelectSubset<T, TokenTransactionDeleteArgs<ExtArgs>>): Prisma__TokenTransactionClient<$Result.GetResult<Prisma.$TokenTransactionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TokenTransaction.
+     * @param {TokenTransactionUpdateArgs} args - Arguments to update one TokenTransaction.
+     * @example
+     * // Update one TokenTransaction
+     * const tokenTransaction = await prisma.tokenTransaction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TokenTransactionUpdateArgs>(args: SelectSubset<T, TokenTransactionUpdateArgs<ExtArgs>>): Prisma__TokenTransactionClient<$Result.GetResult<Prisma.$TokenTransactionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TokenTransactions.
+     * @param {TokenTransactionDeleteManyArgs} args - Arguments to filter TokenTransactions to delete.
+     * @example
+     * // Delete a few TokenTransactions
+     * const { count } = await prisma.tokenTransaction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TokenTransactionDeleteManyArgs>(args?: SelectSubset<T, TokenTransactionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TokenTransactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TokenTransactionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TokenTransactions
+     * const tokenTransaction = await prisma.tokenTransaction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TokenTransactionUpdateManyArgs>(args: SelectSubset<T, TokenTransactionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TokenTransactions and returns the data updated in the database.
+     * @param {TokenTransactionUpdateManyAndReturnArgs} args - Arguments to update many TokenTransactions.
+     * @example
+     * // Update many TokenTransactions
+     * const tokenTransaction = await prisma.tokenTransaction.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TokenTransactions and only return the `id`
+     * const tokenTransactionWithIdOnly = await prisma.tokenTransaction.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TokenTransactionUpdateManyAndReturnArgs>(args: SelectSubset<T, TokenTransactionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TokenTransactionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TokenTransaction.
+     * @param {TokenTransactionUpsertArgs} args - Arguments to update or create a TokenTransaction.
+     * @example
+     * // Update or create a TokenTransaction
+     * const tokenTransaction = await prisma.tokenTransaction.upsert({
+     *   create: {
+     *     // ... data to create a TokenTransaction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TokenTransaction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TokenTransactionUpsertArgs>(args: SelectSubset<T, TokenTransactionUpsertArgs<ExtArgs>>): Prisma__TokenTransactionClient<$Result.GetResult<Prisma.$TokenTransactionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TokenTransactions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TokenTransactionCountArgs} args - Arguments to filter TokenTransactions to count.
+     * @example
+     * // Count the number of TokenTransactions
+     * const count = await prisma.tokenTransaction.count({
+     *   where: {
+     *     // ... the filter for the TokenTransactions we want to count
+     *   }
+     * })
+    **/
+    count<T extends TokenTransactionCountArgs>(
+      args?: Subset<T, TokenTransactionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TokenTransactionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TokenTransaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TokenTransactionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TokenTransactionAggregateArgs>(args: Subset<T, TokenTransactionAggregateArgs>): Prisma.PrismaPromise<GetTokenTransactionAggregateType<T>>
+
+    /**
+     * Group by TokenTransaction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TokenTransactionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TokenTransactionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TokenTransactionGroupByArgs['orderBy'] }
+        : { orderBy?: TokenTransactionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TokenTransactionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTokenTransactionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TokenTransaction model
+   */
+  readonly fields: TokenTransactionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TokenTransaction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TokenTransactionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    spenderAccount<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    spenderPage<T extends TokenTransaction$spenderPageArgs<ExtArgs> = {}>(args?: Subset<T, TokenTransaction$spenderPageArgs<ExtArgs>>): Prisma__PageClient<$Result.GetResult<Prisma.$PagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    recipientAccount<T extends TokenTransaction$recipientAccountArgs<ExtArgs> = {}>(args?: Subset<T, TokenTransaction$recipientAccountArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    recipientPage<T extends TokenTransaction$recipientPageArgs<ExtArgs> = {}>(args?: Subset<T, TokenTransaction$recipientPageArgs<ExtArgs>>): Prisma__PageClient<$Result.GetResult<Prisma.$PagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TokenTransaction model
+   */
+  interface TokenTransactionFieldRefs {
+    readonly id: FieldRef<"TokenTransaction", 'String'>
+    readonly spenderAccountId: FieldRef<"TokenTransaction", 'String'>
+    readonly spenderPageId: FieldRef<"TokenTransaction", 'String'>
+    readonly targetType: FieldRef<"TokenTransaction", 'String'>
+    readonly targetId: FieldRef<"TokenTransaction", 'String'>
+    readonly tokensSpent: FieldRef<"TokenTransaction", 'Decimal'>
+    readonly tokensToCreator: FieldRef<"TokenTransaction", 'Decimal'>
+    readonly tokensToGovernment: FieldRef<"TokenTransaction", 'Decimal'>
+    readonly tokensBurned: FieldRef<"TokenTransaction", 'Decimal'>
+    readonly recipientAccountId: FieldRef<"TokenTransaction", 'String'>
+    readonly recipientPageId: FieldRef<"TokenTransaction", 'String'>
+    readonly canUnlikeUntil: FieldRef<"TokenTransaction", 'DateTime'>
+    readonly unlikedAt: FieldRef<"TokenTransaction", 'DateTime'>
+    readonly createdAt: FieldRef<"TokenTransaction", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TokenTransaction findUnique
+   */
+  export type TokenTransactionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which TokenTransaction to fetch.
+     */
+    where: TokenTransactionWhereUniqueInput
+  }
+
+  /**
+   * TokenTransaction findUniqueOrThrow
+   */
+  export type TokenTransactionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which TokenTransaction to fetch.
+     */
+    where: TokenTransactionWhereUniqueInput
+  }
+
+  /**
+   * TokenTransaction findFirst
+   */
+  export type TokenTransactionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which TokenTransaction to fetch.
+     */
+    where?: TokenTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TokenTransactions to fetch.
+     */
+    orderBy?: TokenTransactionOrderByWithRelationInput | TokenTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TokenTransactions.
+     */
+    cursor?: TokenTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TokenTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TokenTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TokenTransactions.
+     */
+    distinct?: TokenTransactionScalarFieldEnum | TokenTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * TokenTransaction findFirstOrThrow
+   */
+  export type TokenTransactionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which TokenTransaction to fetch.
+     */
+    where?: TokenTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TokenTransactions to fetch.
+     */
+    orderBy?: TokenTransactionOrderByWithRelationInput | TokenTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TokenTransactions.
+     */
+    cursor?: TokenTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TokenTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TokenTransactions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TokenTransactions.
+     */
+    distinct?: TokenTransactionScalarFieldEnum | TokenTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * TokenTransaction findMany
+   */
+  export type TokenTransactionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionInclude<ExtArgs> | null
+    /**
+     * Filter, which TokenTransactions to fetch.
+     */
+    where?: TokenTransactionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TokenTransactions to fetch.
+     */
+    orderBy?: TokenTransactionOrderByWithRelationInput | TokenTransactionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TokenTransactions.
+     */
+    cursor?: TokenTransactionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TokenTransactions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TokenTransactions.
+     */
+    skip?: number
+    distinct?: TokenTransactionScalarFieldEnum | TokenTransactionScalarFieldEnum[]
+  }
+
+  /**
+   * TokenTransaction create
+   */
+  export type TokenTransactionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TokenTransaction.
+     */
+    data: XOR<TokenTransactionCreateInput, TokenTransactionUncheckedCreateInput>
+  }
+
+  /**
+   * TokenTransaction createMany
+   */
+  export type TokenTransactionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TokenTransactions.
+     */
+    data: TokenTransactionCreateManyInput | TokenTransactionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TokenTransaction createManyAndReturn
+   */
+  export type TokenTransactionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * The data used to create many TokenTransactions.
+     */
+    data: TokenTransactionCreateManyInput | TokenTransactionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TokenTransaction update
+   */
+  export type TokenTransactionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TokenTransaction.
+     */
+    data: XOR<TokenTransactionUpdateInput, TokenTransactionUncheckedUpdateInput>
+    /**
+     * Choose, which TokenTransaction to update.
+     */
+    where: TokenTransactionWhereUniqueInput
+  }
+
+  /**
+   * TokenTransaction updateMany
+   */
+  export type TokenTransactionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TokenTransactions.
+     */
+    data: XOR<TokenTransactionUpdateManyMutationInput, TokenTransactionUncheckedUpdateManyInput>
+    /**
+     * Filter which TokenTransactions to update
+     */
+    where?: TokenTransactionWhereInput
+    /**
+     * Limit how many TokenTransactions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TokenTransaction updateManyAndReturn
+   */
+  export type TokenTransactionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * The data used to update TokenTransactions.
+     */
+    data: XOR<TokenTransactionUpdateManyMutationInput, TokenTransactionUncheckedUpdateManyInput>
+    /**
+     * Filter which TokenTransactions to update
+     */
+    where?: TokenTransactionWhereInput
+    /**
+     * Limit how many TokenTransactions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TokenTransaction upsert
+   */
+  export type TokenTransactionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TokenTransaction to update in case it exists.
+     */
+    where: TokenTransactionWhereUniqueInput
+    /**
+     * In case the TokenTransaction found by the `where` argument doesn't exist, create a new TokenTransaction with this data.
+     */
+    create: XOR<TokenTransactionCreateInput, TokenTransactionUncheckedCreateInput>
+    /**
+     * In case the TokenTransaction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TokenTransactionUpdateInput, TokenTransactionUncheckedUpdateInput>
+  }
+
+  /**
+   * TokenTransaction delete
+   */
+  export type TokenTransactionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionInclude<ExtArgs> | null
+    /**
+     * Filter which TokenTransaction to delete.
+     */
+    where: TokenTransactionWhereUniqueInput
+  }
+
+  /**
+   * TokenTransaction deleteMany
+   */
+  export type TokenTransactionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TokenTransactions to delete
+     */
+    where?: TokenTransactionWhereInput
+    /**
+     * Limit how many TokenTransactions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TokenTransaction.spenderPage
+   */
+  export type TokenTransaction$spenderPageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Page
+     */
+    select?: PageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Page
+     */
+    omit?: PageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageInclude<ExtArgs> | null
+    where?: PageWhereInput
+  }
+
+  /**
+   * TokenTransaction.recipientAccount
+   */
+  export type TokenTransaction$recipientAccountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    where?: AccountWhereInput
+  }
+
+  /**
+   * TokenTransaction.recipientPage
+   */
+  export type TokenTransaction$recipientPageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Page
+     */
+    select?: PageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Page
+     */
+    omit?: PageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageInclude<ExtArgs> | null
+    where?: PageWhereInput
+  }
+
+  /**
+   * TokenTransaction without action
+   */
+  export type TokenTransactionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TokenTransaction
+     */
+    select?: TokenTransactionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TokenTransaction
+     */
+    omit?: TokenTransactionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TokenTransactionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model TaxCollection
+   */
+
+  export type AggregateTaxCollection = {
+    _count: TaxCollectionCountAggregateOutputType | null
+    _avg: TaxCollectionAvgAggregateOutputType | null
+    _sum: TaxCollectionSumAggregateOutputType | null
+    _min: TaxCollectionMinAggregateOutputType | null
+    _max: TaxCollectionMaxAggregateOutputType | null
+  }
+
+  export type TaxCollectionAvgAggregateOutputType = {
+    balanceBefore: Decimal | null
+    taxRate: Decimal | null
+    tokensTaxed: Decimal | null
+    balanceAfter: Decimal | null
+  }
+
+  export type TaxCollectionSumAggregateOutputType = {
+    balanceBefore: Decimal | null
+    taxRate: Decimal | null
+    tokensTaxed: Decimal | null
+    balanceAfter: Decimal | null
+  }
+
+  export type TaxCollectionMinAggregateOutputType = {
+    id: string | null
+    accountId: string | null
+    balanceBefore: Decimal | null
+    taxBracket: string | null
+    taxRate: Decimal | null
+    tokensTaxed: Decimal | null
+    balanceAfter: Decimal | null
+    collectedAt: Date | null
+  }
+
+  export type TaxCollectionMaxAggregateOutputType = {
+    id: string | null
+    accountId: string | null
+    balanceBefore: Decimal | null
+    taxBracket: string | null
+    taxRate: Decimal | null
+    tokensTaxed: Decimal | null
+    balanceAfter: Decimal | null
+    collectedAt: Date | null
+  }
+
+  export type TaxCollectionCountAggregateOutputType = {
+    id: number
+    accountId: number
+    balanceBefore: number
+    taxBracket: number
+    taxRate: number
+    tokensTaxed: number
+    balanceAfter: number
+    collectedAt: number
+    _all: number
+  }
+
+
+  export type TaxCollectionAvgAggregateInputType = {
+    balanceBefore?: true
+    taxRate?: true
+    tokensTaxed?: true
+    balanceAfter?: true
+  }
+
+  export type TaxCollectionSumAggregateInputType = {
+    balanceBefore?: true
+    taxRate?: true
+    tokensTaxed?: true
+    balanceAfter?: true
+  }
+
+  export type TaxCollectionMinAggregateInputType = {
+    id?: true
+    accountId?: true
+    balanceBefore?: true
+    taxBracket?: true
+    taxRate?: true
+    tokensTaxed?: true
+    balanceAfter?: true
+    collectedAt?: true
+  }
+
+  export type TaxCollectionMaxAggregateInputType = {
+    id?: true
+    accountId?: true
+    balanceBefore?: true
+    taxBracket?: true
+    taxRate?: true
+    tokensTaxed?: true
+    balanceAfter?: true
+    collectedAt?: true
+  }
+
+  export type TaxCollectionCountAggregateInputType = {
+    id?: true
+    accountId?: true
+    balanceBefore?: true
+    taxBracket?: true
+    taxRate?: true
+    tokensTaxed?: true
+    balanceAfter?: true
+    collectedAt?: true
+    _all?: true
+  }
+
+  export type TaxCollectionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TaxCollection to aggregate.
+     */
+    where?: TaxCollectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaxCollections to fetch.
+     */
+    orderBy?: TaxCollectionOrderByWithRelationInput | TaxCollectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: TaxCollectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaxCollections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaxCollections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned TaxCollections
+    **/
+    _count?: true | TaxCollectionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: TaxCollectionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: TaxCollectionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: TaxCollectionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: TaxCollectionMaxAggregateInputType
+  }
+
+  export type GetTaxCollectionAggregateType<T extends TaxCollectionAggregateArgs> = {
+        [P in keyof T & keyof AggregateTaxCollection]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateTaxCollection[P]>
+      : GetScalarType<T[P], AggregateTaxCollection[P]>
+  }
+
+
+
+
+  export type TaxCollectionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TaxCollectionWhereInput
+    orderBy?: TaxCollectionOrderByWithAggregationInput | TaxCollectionOrderByWithAggregationInput[]
+    by: TaxCollectionScalarFieldEnum[] | TaxCollectionScalarFieldEnum
+    having?: TaxCollectionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: TaxCollectionCountAggregateInputType | true
+    _avg?: TaxCollectionAvgAggregateInputType
+    _sum?: TaxCollectionSumAggregateInputType
+    _min?: TaxCollectionMinAggregateInputType
+    _max?: TaxCollectionMaxAggregateInputType
+  }
+
+  export type TaxCollectionGroupByOutputType = {
+    id: string
+    accountId: string
+    balanceBefore: Decimal
+    taxBracket: string
+    taxRate: Decimal
+    tokensTaxed: Decimal
+    balanceAfter: Decimal
+    collectedAt: Date
+    _count: TaxCollectionCountAggregateOutputType | null
+    _avg: TaxCollectionAvgAggregateOutputType | null
+    _sum: TaxCollectionSumAggregateOutputType | null
+    _min: TaxCollectionMinAggregateOutputType | null
+    _max: TaxCollectionMaxAggregateOutputType | null
+  }
+
+  type GetTaxCollectionGroupByPayload<T extends TaxCollectionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<TaxCollectionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof TaxCollectionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], TaxCollectionGroupByOutputType[P]>
+            : GetScalarType<T[P], TaxCollectionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type TaxCollectionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    balanceBefore?: boolean
+    taxBracket?: boolean
+    taxRate?: boolean
+    tokensTaxed?: boolean
+    balanceAfter?: boolean
+    collectedAt?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["taxCollection"]>
+
+  export type TaxCollectionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    balanceBefore?: boolean
+    taxBracket?: boolean
+    taxRate?: boolean
+    tokensTaxed?: boolean
+    balanceAfter?: boolean
+    collectedAt?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["taxCollection"]>
+
+  export type TaxCollectionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    balanceBefore?: boolean
+    taxBracket?: boolean
+    taxRate?: boolean
+    tokensTaxed?: boolean
+    balanceAfter?: boolean
+    collectedAt?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["taxCollection"]>
+
+  export type TaxCollectionSelectScalar = {
+    id?: boolean
+    accountId?: boolean
+    balanceBefore?: boolean
+    taxBracket?: boolean
+    taxRate?: boolean
+    tokensTaxed?: boolean
+    balanceAfter?: boolean
+    collectedAt?: boolean
+  }
+
+  export type TaxCollectionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "balanceBefore" | "taxBracket" | "taxRate" | "tokensTaxed" | "balanceAfter" | "collectedAt", ExtArgs["result"]["taxCollection"]>
+  export type TaxCollectionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+  export type TaxCollectionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+  export type TaxCollectionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+
+  export type $TaxCollectionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "TaxCollection"
+    objects: {
+      account: Prisma.$AccountPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      accountId: string
+      balanceBefore: Prisma.Decimal
+      taxBracket: string
+      taxRate: Prisma.Decimal
+      tokensTaxed: Prisma.Decimal
+      balanceAfter: Prisma.Decimal
+      collectedAt: Date
+    }, ExtArgs["result"]["taxCollection"]>
+    composites: {}
+  }
+
+  type TaxCollectionGetPayload<S extends boolean | null | undefined | TaxCollectionDefaultArgs> = $Result.GetResult<Prisma.$TaxCollectionPayload, S>
+
+  type TaxCollectionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<TaxCollectionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: TaxCollectionCountAggregateInputType | true
+    }
+
+  export interface TaxCollectionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['TaxCollection'], meta: { name: 'TaxCollection' } }
+    /**
+     * Find zero or one TaxCollection that matches the filter.
+     * @param {TaxCollectionFindUniqueArgs} args - Arguments to find a TaxCollection
+     * @example
+     * // Get one TaxCollection
+     * const taxCollection = await prisma.taxCollection.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends TaxCollectionFindUniqueArgs>(args: SelectSubset<T, TaxCollectionFindUniqueArgs<ExtArgs>>): Prisma__TaxCollectionClient<$Result.GetResult<Prisma.$TaxCollectionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one TaxCollection that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {TaxCollectionFindUniqueOrThrowArgs} args - Arguments to find a TaxCollection
+     * @example
+     * // Get one TaxCollection
+     * const taxCollection = await prisma.taxCollection.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends TaxCollectionFindUniqueOrThrowArgs>(args: SelectSubset<T, TaxCollectionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__TaxCollectionClient<$Result.GetResult<Prisma.$TaxCollectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TaxCollection that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaxCollectionFindFirstArgs} args - Arguments to find a TaxCollection
+     * @example
+     * // Get one TaxCollection
+     * const taxCollection = await prisma.taxCollection.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends TaxCollectionFindFirstArgs>(args?: SelectSubset<T, TaxCollectionFindFirstArgs<ExtArgs>>): Prisma__TaxCollectionClient<$Result.GetResult<Prisma.$TaxCollectionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first TaxCollection that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaxCollectionFindFirstOrThrowArgs} args - Arguments to find a TaxCollection
+     * @example
+     * // Get one TaxCollection
+     * const taxCollection = await prisma.taxCollection.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends TaxCollectionFindFirstOrThrowArgs>(args?: SelectSubset<T, TaxCollectionFindFirstOrThrowArgs<ExtArgs>>): Prisma__TaxCollectionClient<$Result.GetResult<Prisma.$TaxCollectionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more TaxCollections that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaxCollectionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all TaxCollections
+     * const taxCollections = await prisma.taxCollection.findMany()
+     * 
+     * // Get first 10 TaxCollections
+     * const taxCollections = await prisma.taxCollection.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const taxCollectionWithIdOnly = await prisma.taxCollection.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends TaxCollectionFindManyArgs>(args?: SelectSubset<T, TaxCollectionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaxCollectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a TaxCollection.
+     * @param {TaxCollectionCreateArgs} args - Arguments to create a TaxCollection.
+     * @example
+     * // Create one TaxCollection
+     * const TaxCollection = await prisma.taxCollection.create({
+     *   data: {
+     *     // ... data to create a TaxCollection
+     *   }
+     * })
+     * 
+     */
+    create<T extends TaxCollectionCreateArgs>(args: SelectSubset<T, TaxCollectionCreateArgs<ExtArgs>>): Prisma__TaxCollectionClient<$Result.GetResult<Prisma.$TaxCollectionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many TaxCollections.
+     * @param {TaxCollectionCreateManyArgs} args - Arguments to create many TaxCollections.
+     * @example
+     * // Create many TaxCollections
+     * const taxCollection = await prisma.taxCollection.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends TaxCollectionCreateManyArgs>(args?: SelectSubset<T, TaxCollectionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many TaxCollections and returns the data saved in the database.
+     * @param {TaxCollectionCreateManyAndReturnArgs} args - Arguments to create many TaxCollections.
+     * @example
+     * // Create many TaxCollections
+     * const taxCollection = await prisma.taxCollection.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many TaxCollections and only return the `id`
+     * const taxCollectionWithIdOnly = await prisma.taxCollection.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends TaxCollectionCreateManyAndReturnArgs>(args?: SelectSubset<T, TaxCollectionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaxCollectionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a TaxCollection.
+     * @param {TaxCollectionDeleteArgs} args - Arguments to delete one TaxCollection.
+     * @example
+     * // Delete one TaxCollection
+     * const TaxCollection = await prisma.taxCollection.delete({
+     *   where: {
+     *     // ... filter to delete one TaxCollection
+     *   }
+     * })
+     * 
+     */
+    delete<T extends TaxCollectionDeleteArgs>(args: SelectSubset<T, TaxCollectionDeleteArgs<ExtArgs>>): Prisma__TaxCollectionClient<$Result.GetResult<Prisma.$TaxCollectionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one TaxCollection.
+     * @param {TaxCollectionUpdateArgs} args - Arguments to update one TaxCollection.
+     * @example
+     * // Update one TaxCollection
+     * const taxCollection = await prisma.taxCollection.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends TaxCollectionUpdateArgs>(args: SelectSubset<T, TaxCollectionUpdateArgs<ExtArgs>>): Prisma__TaxCollectionClient<$Result.GetResult<Prisma.$TaxCollectionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more TaxCollections.
+     * @param {TaxCollectionDeleteManyArgs} args - Arguments to filter TaxCollections to delete.
+     * @example
+     * // Delete a few TaxCollections
+     * const { count } = await prisma.taxCollection.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends TaxCollectionDeleteManyArgs>(args?: SelectSubset<T, TaxCollectionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TaxCollections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaxCollectionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many TaxCollections
+     * const taxCollection = await prisma.taxCollection.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends TaxCollectionUpdateManyArgs>(args: SelectSubset<T, TaxCollectionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more TaxCollections and returns the data updated in the database.
+     * @param {TaxCollectionUpdateManyAndReturnArgs} args - Arguments to update many TaxCollections.
+     * @example
+     * // Update many TaxCollections
+     * const taxCollection = await prisma.taxCollection.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more TaxCollections and only return the `id`
+     * const taxCollectionWithIdOnly = await prisma.taxCollection.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends TaxCollectionUpdateManyAndReturnArgs>(args: SelectSubset<T, TaxCollectionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TaxCollectionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one TaxCollection.
+     * @param {TaxCollectionUpsertArgs} args - Arguments to update or create a TaxCollection.
+     * @example
+     * // Update or create a TaxCollection
+     * const taxCollection = await prisma.taxCollection.upsert({
+     *   create: {
+     *     // ... data to create a TaxCollection
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the TaxCollection we want to update
+     *   }
+     * })
+     */
+    upsert<T extends TaxCollectionUpsertArgs>(args: SelectSubset<T, TaxCollectionUpsertArgs<ExtArgs>>): Prisma__TaxCollectionClient<$Result.GetResult<Prisma.$TaxCollectionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of TaxCollections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaxCollectionCountArgs} args - Arguments to filter TaxCollections to count.
+     * @example
+     * // Count the number of TaxCollections
+     * const count = await prisma.taxCollection.count({
+     *   where: {
+     *     // ... the filter for the TaxCollections we want to count
+     *   }
+     * })
+    **/
+    count<T extends TaxCollectionCountArgs>(
+      args?: Subset<T, TaxCollectionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], TaxCollectionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a TaxCollection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaxCollectionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends TaxCollectionAggregateArgs>(args: Subset<T, TaxCollectionAggregateArgs>): Prisma.PrismaPromise<GetTaxCollectionAggregateType<T>>
+
+    /**
+     * Group by TaxCollection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {TaxCollectionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends TaxCollectionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: TaxCollectionGroupByArgs['orderBy'] }
+        : { orderBy?: TaxCollectionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, TaxCollectionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetTaxCollectionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the TaxCollection model
+   */
+  readonly fields: TaxCollectionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for TaxCollection.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__TaxCollectionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the TaxCollection model
+   */
+  interface TaxCollectionFieldRefs {
+    readonly id: FieldRef<"TaxCollection", 'String'>
+    readonly accountId: FieldRef<"TaxCollection", 'String'>
+    readonly balanceBefore: FieldRef<"TaxCollection", 'Decimal'>
+    readonly taxBracket: FieldRef<"TaxCollection", 'String'>
+    readonly taxRate: FieldRef<"TaxCollection", 'Decimal'>
+    readonly tokensTaxed: FieldRef<"TaxCollection", 'Decimal'>
+    readonly balanceAfter: FieldRef<"TaxCollection", 'Decimal'>
+    readonly collectedAt: FieldRef<"TaxCollection", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * TaxCollection findUnique
+   */
+  export type TaxCollectionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaxCollection
+     */
+    select?: TaxCollectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaxCollection
+     */
+    omit?: TaxCollectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaxCollectionInclude<ExtArgs> | null
+    /**
+     * Filter, which TaxCollection to fetch.
+     */
+    where: TaxCollectionWhereUniqueInput
+  }
+
+  /**
+   * TaxCollection findUniqueOrThrow
+   */
+  export type TaxCollectionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaxCollection
+     */
+    select?: TaxCollectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaxCollection
+     */
+    omit?: TaxCollectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaxCollectionInclude<ExtArgs> | null
+    /**
+     * Filter, which TaxCollection to fetch.
+     */
+    where: TaxCollectionWhereUniqueInput
+  }
+
+  /**
+   * TaxCollection findFirst
+   */
+  export type TaxCollectionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaxCollection
+     */
+    select?: TaxCollectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaxCollection
+     */
+    omit?: TaxCollectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaxCollectionInclude<ExtArgs> | null
+    /**
+     * Filter, which TaxCollection to fetch.
+     */
+    where?: TaxCollectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaxCollections to fetch.
+     */
+    orderBy?: TaxCollectionOrderByWithRelationInput | TaxCollectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TaxCollections.
+     */
+    cursor?: TaxCollectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaxCollections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaxCollections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TaxCollections.
+     */
+    distinct?: TaxCollectionScalarFieldEnum | TaxCollectionScalarFieldEnum[]
+  }
+
+  /**
+   * TaxCollection findFirstOrThrow
+   */
+  export type TaxCollectionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaxCollection
+     */
+    select?: TaxCollectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaxCollection
+     */
+    omit?: TaxCollectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaxCollectionInclude<ExtArgs> | null
+    /**
+     * Filter, which TaxCollection to fetch.
+     */
+    where?: TaxCollectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaxCollections to fetch.
+     */
+    orderBy?: TaxCollectionOrderByWithRelationInput | TaxCollectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for TaxCollections.
+     */
+    cursor?: TaxCollectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaxCollections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaxCollections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of TaxCollections.
+     */
+    distinct?: TaxCollectionScalarFieldEnum | TaxCollectionScalarFieldEnum[]
+  }
+
+  /**
+   * TaxCollection findMany
+   */
+  export type TaxCollectionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaxCollection
+     */
+    select?: TaxCollectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaxCollection
+     */
+    omit?: TaxCollectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaxCollectionInclude<ExtArgs> | null
+    /**
+     * Filter, which TaxCollections to fetch.
+     */
+    where?: TaxCollectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of TaxCollections to fetch.
+     */
+    orderBy?: TaxCollectionOrderByWithRelationInput | TaxCollectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing TaxCollections.
+     */
+    cursor?: TaxCollectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` TaxCollections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` TaxCollections.
+     */
+    skip?: number
+    distinct?: TaxCollectionScalarFieldEnum | TaxCollectionScalarFieldEnum[]
+  }
+
+  /**
+   * TaxCollection create
+   */
+  export type TaxCollectionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaxCollection
+     */
+    select?: TaxCollectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaxCollection
+     */
+    omit?: TaxCollectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaxCollectionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a TaxCollection.
+     */
+    data: XOR<TaxCollectionCreateInput, TaxCollectionUncheckedCreateInput>
+  }
+
+  /**
+   * TaxCollection createMany
+   */
+  export type TaxCollectionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many TaxCollections.
+     */
+    data: TaxCollectionCreateManyInput | TaxCollectionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * TaxCollection createManyAndReturn
+   */
+  export type TaxCollectionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaxCollection
+     */
+    select?: TaxCollectionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaxCollection
+     */
+    omit?: TaxCollectionOmit<ExtArgs> | null
+    /**
+     * The data used to create many TaxCollections.
+     */
+    data: TaxCollectionCreateManyInput | TaxCollectionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaxCollectionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TaxCollection update
+   */
+  export type TaxCollectionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaxCollection
+     */
+    select?: TaxCollectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaxCollection
+     */
+    omit?: TaxCollectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaxCollectionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a TaxCollection.
+     */
+    data: XOR<TaxCollectionUpdateInput, TaxCollectionUncheckedUpdateInput>
+    /**
+     * Choose, which TaxCollection to update.
+     */
+    where: TaxCollectionWhereUniqueInput
+  }
+
+  /**
+   * TaxCollection updateMany
+   */
+  export type TaxCollectionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update TaxCollections.
+     */
+    data: XOR<TaxCollectionUpdateManyMutationInput, TaxCollectionUncheckedUpdateManyInput>
+    /**
+     * Filter which TaxCollections to update
+     */
+    where?: TaxCollectionWhereInput
+    /**
+     * Limit how many TaxCollections to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * TaxCollection updateManyAndReturn
+   */
+  export type TaxCollectionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaxCollection
+     */
+    select?: TaxCollectionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaxCollection
+     */
+    omit?: TaxCollectionOmit<ExtArgs> | null
+    /**
+     * The data used to update TaxCollections.
+     */
+    data: XOR<TaxCollectionUpdateManyMutationInput, TaxCollectionUncheckedUpdateManyInput>
+    /**
+     * Filter which TaxCollections to update
+     */
+    where?: TaxCollectionWhereInput
+    /**
+     * Limit how many TaxCollections to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaxCollectionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * TaxCollection upsert
+   */
+  export type TaxCollectionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaxCollection
+     */
+    select?: TaxCollectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaxCollection
+     */
+    omit?: TaxCollectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaxCollectionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the TaxCollection to update in case it exists.
+     */
+    where: TaxCollectionWhereUniqueInput
+    /**
+     * In case the TaxCollection found by the `where` argument doesn't exist, create a new TaxCollection with this data.
+     */
+    create: XOR<TaxCollectionCreateInput, TaxCollectionUncheckedCreateInput>
+    /**
+     * In case the TaxCollection was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<TaxCollectionUpdateInput, TaxCollectionUncheckedUpdateInput>
+  }
+
+  /**
+   * TaxCollection delete
+   */
+  export type TaxCollectionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaxCollection
+     */
+    select?: TaxCollectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaxCollection
+     */
+    omit?: TaxCollectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaxCollectionInclude<ExtArgs> | null
+    /**
+     * Filter which TaxCollection to delete.
+     */
+    where: TaxCollectionWhereUniqueInput
+  }
+
+  /**
+   * TaxCollection deleteMany
+   */
+  export type TaxCollectionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which TaxCollections to delete
+     */
+    where?: TaxCollectionWhereInput
+    /**
+     * Limit how many TaxCollections to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * TaxCollection without action
+   */
+  export type TaxCollectionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TaxCollection
+     */
+    select?: TaxCollectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TaxCollection
+     */
+    omit?: TaxCollectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TaxCollectionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model StipendDistribution
+   */
+
+  export type AggregateStipendDistribution = {
+    _count: StipendDistributionCountAggregateOutputType | null
+    _avg: StipendDistributionAvgAggregateOutputType | null
+    _sum: StipendDistributionSumAggregateOutputType | null
+    _min: StipendDistributionMinAggregateOutputType | null
+    _max: StipendDistributionMaxAggregateOutputType | null
+  }
+
+  export type StipendDistributionAvgAggregateOutputType = {
+    baseStipend: Decimal | null
+    engagementBonus: Decimal | null
+    newUserBonus: Decimal | null
+    totalStipend: Decimal | null
+    tokensEarnedLastWeek: Decimal | null
+  }
+
+  export type StipendDistributionSumAggregateOutputType = {
+    baseStipend: Decimal | null
+    engagementBonus: Decimal | null
+    newUserBonus: Decimal | null
+    totalStipend: Decimal | null
+    tokensEarnedLastWeek: Decimal | null
+  }
+
+  export type StipendDistributionMinAggregateOutputType = {
+    id: string | null
+    accountId: string | null
+    baseStipend: Decimal | null
+    engagementBonus: Decimal | null
+    newUserBonus: Decimal | null
+    totalStipend: Decimal | null
+    wasActive: boolean | null
+    tokensEarnedLastWeek: Decimal | null
+    distributedAt: Date | null
+  }
+
+  export type StipendDistributionMaxAggregateOutputType = {
+    id: string | null
+    accountId: string | null
+    baseStipend: Decimal | null
+    engagementBonus: Decimal | null
+    newUserBonus: Decimal | null
+    totalStipend: Decimal | null
+    wasActive: boolean | null
+    tokensEarnedLastWeek: Decimal | null
+    distributedAt: Date | null
+  }
+
+  export type StipendDistributionCountAggregateOutputType = {
+    id: number
+    accountId: number
+    baseStipend: number
+    engagementBonus: number
+    newUserBonus: number
+    totalStipend: number
+    wasActive: number
+    tokensEarnedLastWeek: number
+    distributedAt: number
+    _all: number
+  }
+
+
+  export type StipendDistributionAvgAggregateInputType = {
+    baseStipend?: true
+    engagementBonus?: true
+    newUserBonus?: true
+    totalStipend?: true
+    tokensEarnedLastWeek?: true
+  }
+
+  export type StipendDistributionSumAggregateInputType = {
+    baseStipend?: true
+    engagementBonus?: true
+    newUserBonus?: true
+    totalStipend?: true
+    tokensEarnedLastWeek?: true
+  }
+
+  export type StipendDistributionMinAggregateInputType = {
+    id?: true
+    accountId?: true
+    baseStipend?: true
+    engagementBonus?: true
+    newUserBonus?: true
+    totalStipend?: true
+    wasActive?: true
+    tokensEarnedLastWeek?: true
+    distributedAt?: true
+  }
+
+  export type StipendDistributionMaxAggregateInputType = {
+    id?: true
+    accountId?: true
+    baseStipend?: true
+    engagementBonus?: true
+    newUserBonus?: true
+    totalStipend?: true
+    wasActive?: true
+    tokensEarnedLastWeek?: true
+    distributedAt?: true
+  }
+
+  export type StipendDistributionCountAggregateInputType = {
+    id?: true
+    accountId?: true
+    baseStipend?: true
+    engagementBonus?: true
+    newUserBonus?: true
+    totalStipend?: true
+    wasActive?: true
+    tokensEarnedLastWeek?: true
+    distributedAt?: true
+    _all?: true
+  }
+
+  export type StipendDistributionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StipendDistribution to aggregate.
+     */
+    where?: StipendDistributionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StipendDistributions to fetch.
+     */
+    orderBy?: StipendDistributionOrderByWithRelationInput | StipendDistributionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StipendDistributionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StipendDistributions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StipendDistributions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned StipendDistributions
+    **/
+    _count?: true | StipendDistributionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: StipendDistributionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: StipendDistributionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StipendDistributionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StipendDistributionMaxAggregateInputType
+  }
+
+  export type GetStipendDistributionAggregateType<T extends StipendDistributionAggregateArgs> = {
+        [P in keyof T & keyof AggregateStipendDistribution]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStipendDistribution[P]>
+      : GetScalarType<T[P], AggregateStipendDistribution[P]>
+  }
+
+
+
+
+  export type StipendDistributionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StipendDistributionWhereInput
+    orderBy?: StipendDistributionOrderByWithAggregationInput | StipendDistributionOrderByWithAggregationInput[]
+    by: StipendDistributionScalarFieldEnum[] | StipendDistributionScalarFieldEnum
+    having?: StipendDistributionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StipendDistributionCountAggregateInputType | true
+    _avg?: StipendDistributionAvgAggregateInputType
+    _sum?: StipendDistributionSumAggregateInputType
+    _min?: StipendDistributionMinAggregateInputType
+    _max?: StipendDistributionMaxAggregateInputType
+  }
+
+  export type StipendDistributionGroupByOutputType = {
+    id: string
+    accountId: string
+    baseStipend: Decimal
+    engagementBonus: Decimal
+    newUserBonus: Decimal
+    totalStipend: Decimal
+    wasActive: boolean
+    tokensEarnedLastWeek: Decimal
+    distributedAt: Date
+    _count: StipendDistributionCountAggregateOutputType | null
+    _avg: StipendDistributionAvgAggregateOutputType | null
+    _sum: StipendDistributionSumAggregateOutputType | null
+    _min: StipendDistributionMinAggregateOutputType | null
+    _max: StipendDistributionMaxAggregateOutputType | null
+  }
+
+  type GetStipendDistributionGroupByPayload<T extends StipendDistributionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StipendDistributionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StipendDistributionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StipendDistributionGroupByOutputType[P]>
+            : GetScalarType<T[P], StipendDistributionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StipendDistributionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    baseStipend?: boolean
+    engagementBonus?: boolean
+    newUserBonus?: boolean
+    totalStipend?: boolean
+    wasActive?: boolean
+    tokensEarnedLastWeek?: boolean
+    distributedAt?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stipendDistribution"]>
+
+  export type StipendDistributionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    baseStipend?: boolean
+    engagementBonus?: boolean
+    newUserBonus?: boolean
+    totalStipend?: boolean
+    wasActive?: boolean
+    tokensEarnedLastWeek?: boolean
+    distributedAt?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stipendDistribution"]>
+
+  export type StipendDistributionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    baseStipend?: boolean
+    engagementBonus?: boolean
+    newUserBonus?: boolean
+    totalStipend?: boolean
+    wasActive?: boolean
+    tokensEarnedLastWeek?: boolean
+    distributedAt?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stipendDistribution"]>
+
+  export type StipendDistributionSelectScalar = {
+    id?: boolean
+    accountId?: boolean
+    baseStipend?: boolean
+    engagementBonus?: boolean
+    newUserBonus?: boolean
+    totalStipend?: boolean
+    wasActive?: boolean
+    tokensEarnedLastWeek?: boolean
+    distributedAt?: boolean
+  }
+
+  export type StipendDistributionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "baseStipend" | "engagementBonus" | "newUserBonus" | "totalStipend" | "wasActive" | "tokensEarnedLastWeek" | "distributedAt", ExtArgs["result"]["stipendDistribution"]>
+  export type StipendDistributionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+  export type StipendDistributionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+  export type StipendDistributionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+
+  export type $StipendDistributionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "StipendDistribution"
+    objects: {
+      account: Prisma.$AccountPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      accountId: string
+      baseStipend: Prisma.Decimal
+      engagementBonus: Prisma.Decimal
+      newUserBonus: Prisma.Decimal
+      totalStipend: Prisma.Decimal
+      wasActive: boolean
+      tokensEarnedLastWeek: Prisma.Decimal
+      distributedAt: Date
+    }, ExtArgs["result"]["stipendDistribution"]>
+    composites: {}
+  }
+
+  type StipendDistributionGetPayload<S extends boolean | null | undefined | StipendDistributionDefaultArgs> = $Result.GetResult<Prisma.$StipendDistributionPayload, S>
+
+  type StipendDistributionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StipendDistributionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StipendDistributionCountAggregateInputType | true
+    }
+
+  export interface StipendDistributionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['StipendDistribution'], meta: { name: 'StipendDistribution' } }
+    /**
+     * Find zero or one StipendDistribution that matches the filter.
+     * @param {StipendDistributionFindUniqueArgs} args - Arguments to find a StipendDistribution
+     * @example
+     * // Get one StipendDistribution
+     * const stipendDistribution = await prisma.stipendDistribution.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StipendDistributionFindUniqueArgs>(args: SelectSubset<T, StipendDistributionFindUniqueArgs<ExtArgs>>): Prisma__StipendDistributionClient<$Result.GetResult<Prisma.$StipendDistributionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one StipendDistribution that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StipendDistributionFindUniqueOrThrowArgs} args - Arguments to find a StipendDistribution
+     * @example
+     * // Get one StipendDistribution
+     * const stipendDistribution = await prisma.stipendDistribution.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StipendDistributionFindUniqueOrThrowArgs>(args: SelectSubset<T, StipendDistributionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StipendDistributionClient<$Result.GetResult<Prisma.$StipendDistributionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StipendDistribution that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StipendDistributionFindFirstArgs} args - Arguments to find a StipendDistribution
+     * @example
+     * // Get one StipendDistribution
+     * const stipendDistribution = await prisma.stipendDistribution.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StipendDistributionFindFirstArgs>(args?: SelectSubset<T, StipendDistributionFindFirstArgs<ExtArgs>>): Prisma__StipendDistributionClient<$Result.GetResult<Prisma.$StipendDistributionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StipendDistribution that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StipendDistributionFindFirstOrThrowArgs} args - Arguments to find a StipendDistribution
+     * @example
+     * // Get one StipendDistribution
+     * const stipendDistribution = await prisma.stipendDistribution.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StipendDistributionFindFirstOrThrowArgs>(args?: SelectSubset<T, StipendDistributionFindFirstOrThrowArgs<ExtArgs>>): Prisma__StipendDistributionClient<$Result.GetResult<Prisma.$StipendDistributionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more StipendDistributions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StipendDistributionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all StipendDistributions
+     * const stipendDistributions = await prisma.stipendDistribution.findMany()
+     * 
+     * // Get first 10 StipendDistributions
+     * const stipendDistributions = await prisma.stipendDistribution.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const stipendDistributionWithIdOnly = await prisma.stipendDistribution.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends StipendDistributionFindManyArgs>(args?: SelectSubset<T, StipendDistributionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StipendDistributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a StipendDistribution.
+     * @param {StipendDistributionCreateArgs} args - Arguments to create a StipendDistribution.
+     * @example
+     * // Create one StipendDistribution
+     * const StipendDistribution = await prisma.stipendDistribution.create({
+     *   data: {
+     *     // ... data to create a StipendDistribution
+     *   }
+     * })
+     * 
+     */
+    create<T extends StipendDistributionCreateArgs>(args: SelectSubset<T, StipendDistributionCreateArgs<ExtArgs>>): Prisma__StipendDistributionClient<$Result.GetResult<Prisma.$StipendDistributionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many StipendDistributions.
+     * @param {StipendDistributionCreateManyArgs} args - Arguments to create many StipendDistributions.
+     * @example
+     * // Create many StipendDistributions
+     * const stipendDistribution = await prisma.stipendDistribution.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StipendDistributionCreateManyArgs>(args?: SelectSubset<T, StipendDistributionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many StipendDistributions and returns the data saved in the database.
+     * @param {StipendDistributionCreateManyAndReturnArgs} args - Arguments to create many StipendDistributions.
+     * @example
+     * // Create many StipendDistributions
+     * const stipendDistribution = await prisma.stipendDistribution.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many StipendDistributions and only return the `id`
+     * const stipendDistributionWithIdOnly = await prisma.stipendDistribution.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StipendDistributionCreateManyAndReturnArgs>(args?: SelectSubset<T, StipendDistributionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StipendDistributionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a StipendDistribution.
+     * @param {StipendDistributionDeleteArgs} args - Arguments to delete one StipendDistribution.
+     * @example
+     * // Delete one StipendDistribution
+     * const StipendDistribution = await prisma.stipendDistribution.delete({
+     *   where: {
+     *     // ... filter to delete one StipendDistribution
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StipendDistributionDeleteArgs>(args: SelectSubset<T, StipendDistributionDeleteArgs<ExtArgs>>): Prisma__StipendDistributionClient<$Result.GetResult<Prisma.$StipendDistributionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one StipendDistribution.
+     * @param {StipendDistributionUpdateArgs} args - Arguments to update one StipendDistribution.
+     * @example
+     * // Update one StipendDistribution
+     * const stipendDistribution = await prisma.stipendDistribution.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StipendDistributionUpdateArgs>(args: SelectSubset<T, StipendDistributionUpdateArgs<ExtArgs>>): Prisma__StipendDistributionClient<$Result.GetResult<Prisma.$StipendDistributionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more StipendDistributions.
+     * @param {StipendDistributionDeleteManyArgs} args - Arguments to filter StipendDistributions to delete.
+     * @example
+     * // Delete a few StipendDistributions
+     * const { count } = await prisma.stipendDistribution.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StipendDistributionDeleteManyArgs>(args?: SelectSubset<T, StipendDistributionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StipendDistributions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StipendDistributionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many StipendDistributions
+     * const stipendDistribution = await prisma.stipendDistribution.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StipendDistributionUpdateManyArgs>(args: SelectSubset<T, StipendDistributionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StipendDistributions and returns the data updated in the database.
+     * @param {StipendDistributionUpdateManyAndReturnArgs} args - Arguments to update many StipendDistributions.
+     * @example
+     * // Update many StipendDistributions
+     * const stipendDistribution = await prisma.stipendDistribution.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more StipendDistributions and only return the `id`
+     * const stipendDistributionWithIdOnly = await prisma.stipendDistribution.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StipendDistributionUpdateManyAndReturnArgs>(args: SelectSubset<T, StipendDistributionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StipendDistributionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one StipendDistribution.
+     * @param {StipendDistributionUpsertArgs} args - Arguments to update or create a StipendDistribution.
+     * @example
+     * // Update or create a StipendDistribution
+     * const stipendDistribution = await prisma.stipendDistribution.upsert({
+     *   create: {
+     *     // ... data to create a StipendDistribution
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the StipendDistribution we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StipendDistributionUpsertArgs>(args: SelectSubset<T, StipendDistributionUpsertArgs<ExtArgs>>): Prisma__StipendDistributionClient<$Result.GetResult<Prisma.$StipendDistributionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of StipendDistributions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StipendDistributionCountArgs} args - Arguments to filter StipendDistributions to count.
+     * @example
+     * // Count the number of StipendDistributions
+     * const count = await prisma.stipendDistribution.count({
+     *   where: {
+     *     // ... the filter for the StipendDistributions we want to count
+     *   }
+     * })
+    **/
+    count<T extends StipendDistributionCountArgs>(
+      args?: Subset<T, StipendDistributionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StipendDistributionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a StipendDistribution.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StipendDistributionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StipendDistributionAggregateArgs>(args: Subset<T, StipendDistributionAggregateArgs>): Prisma.PrismaPromise<GetStipendDistributionAggregateType<T>>
+
+    /**
+     * Group by StipendDistribution.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StipendDistributionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StipendDistributionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StipendDistributionGroupByArgs['orderBy'] }
+        : { orderBy?: StipendDistributionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StipendDistributionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStipendDistributionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the StipendDistribution model
+   */
+  readonly fields: StipendDistributionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for StipendDistribution.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StipendDistributionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the StipendDistribution model
+   */
+  interface StipendDistributionFieldRefs {
+    readonly id: FieldRef<"StipendDistribution", 'String'>
+    readonly accountId: FieldRef<"StipendDistribution", 'String'>
+    readonly baseStipend: FieldRef<"StipendDistribution", 'Decimal'>
+    readonly engagementBonus: FieldRef<"StipendDistribution", 'Decimal'>
+    readonly newUserBonus: FieldRef<"StipendDistribution", 'Decimal'>
+    readonly totalStipend: FieldRef<"StipendDistribution", 'Decimal'>
+    readonly wasActive: FieldRef<"StipendDistribution", 'Boolean'>
+    readonly tokensEarnedLastWeek: FieldRef<"StipendDistribution", 'Decimal'>
+    readonly distributedAt: FieldRef<"StipendDistribution", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * StipendDistribution findUnique
+   */
+  export type StipendDistributionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StipendDistribution
+     */
+    select?: StipendDistributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StipendDistribution
+     */
+    omit?: StipendDistributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StipendDistributionInclude<ExtArgs> | null
+    /**
+     * Filter, which StipendDistribution to fetch.
+     */
+    where: StipendDistributionWhereUniqueInput
+  }
+
+  /**
+   * StipendDistribution findUniqueOrThrow
+   */
+  export type StipendDistributionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StipendDistribution
+     */
+    select?: StipendDistributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StipendDistribution
+     */
+    omit?: StipendDistributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StipendDistributionInclude<ExtArgs> | null
+    /**
+     * Filter, which StipendDistribution to fetch.
+     */
+    where: StipendDistributionWhereUniqueInput
+  }
+
+  /**
+   * StipendDistribution findFirst
+   */
+  export type StipendDistributionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StipendDistribution
+     */
+    select?: StipendDistributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StipendDistribution
+     */
+    omit?: StipendDistributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StipendDistributionInclude<ExtArgs> | null
+    /**
+     * Filter, which StipendDistribution to fetch.
+     */
+    where?: StipendDistributionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StipendDistributions to fetch.
+     */
+    orderBy?: StipendDistributionOrderByWithRelationInput | StipendDistributionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StipendDistributions.
+     */
+    cursor?: StipendDistributionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StipendDistributions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StipendDistributions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StipendDistributions.
+     */
+    distinct?: StipendDistributionScalarFieldEnum | StipendDistributionScalarFieldEnum[]
+  }
+
+  /**
+   * StipendDistribution findFirstOrThrow
+   */
+  export type StipendDistributionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StipendDistribution
+     */
+    select?: StipendDistributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StipendDistribution
+     */
+    omit?: StipendDistributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StipendDistributionInclude<ExtArgs> | null
+    /**
+     * Filter, which StipendDistribution to fetch.
+     */
+    where?: StipendDistributionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StipendDistributions to fetch.
+     */
+    orderBy?: StipendDistributionOrderByWithRelationInput | StipendDistributionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StipendDistributions.
+     */
+    cursor?: StipendDistributionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StipendDistributions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StipendDistributions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StipendDistributions.
+     */
+    distinct?: StipendDistributionScalarFieldEnum | StipendDistributionScalarFieldEnum[]
+  }
+
+  /**
+   * StipendDistribution findMany
+   */
+  export type StipendDistributionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StipendDistribution
+     */
+    select?: StipendDistributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StipendDistribution
+     */
+    omit?: StipendDistributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StipendDistributionInclude<ExtArgs> | null
+    /**
+     * Filter, which StipendDistributions to fetch.
+     */
+    where?: StipendDistributionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StipendDistributions to fetch.
+     */
+    orderBy?: StipendDistributionOrderByWithRelationInput | StipendDistributionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing StipendDistributions.
+     */
+    cursor?: StipendDistributionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StipendDistributions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StipendDistributions.
+     */
+    skip?: number
+    distinct?: StipendDistributionScalarFieldEnum | StipendDistributionScalarFieldEnum[]
+  }
+
+  /**
+   * StipendDistribution create
+   */
+  export type StipendDistributionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StipendDistribution
+     */
+    select?: StipendDistributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StipendDistribution
+     */
+    omit?: StipendDistributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StipendDistributionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a StipendDistribution.
+     */
+    data: XOR<StipendDistributionCreateInput, StipendDistributionUncheckedCreateInput>
+  }
+
+  /**
+   * StipendDistribution createMany
+   */
+  export type StipendDistributionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many StipendDistributions.
+     */
+    data: StipendDistributionCreateManyInput | StipendDistributionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StipendDistribution createManyAndReturn
+   */
+  export type StipendDistributionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StipendDistribution
+     */
+    select?: StipendDistributionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StipendDistribution
+     */
+    omit?: StipendDistributionOmit<ExtArgs> | null
+    /**
+     * The data used to create many StipendDistributions.
+     */
+    data: StipendDistributionCreateManyInput | StipendDistributionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StipendDistributionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StipendDistribution update
+   */
+  export type StipendDistributionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StipendDistribution
+     */
+    select?: StipendDistributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StipendDistribution
+     */
+    omit?: StipendDistributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StipendDistributionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a StipendDistribution.
+     */
+    data: XOR<StipendDistributionUpdateInput, StipendDistributionUncheckedUpdateInput>
+    /**
+     * Choose, which StipendDistribution to update.
+     */
+    where: StipendDistributionWhereUniqueInput
+  }
+
+  /**
+   * StipendDistribution updateMany
+   */
+  export type StipendDistributionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update StipendDistributions.
+     */
+    data: XOR<StipendDistributionUpdateManyMutationInput, StipendDistributionUncheckedUpdateManyInput>
+    /**
+     * Filter which StipendDistributions to update
+     */
+    where?: StipendDistributionWhereInput
+    /**
+     * Limit how many StipendDistributions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StipendDistribution updateManyAndReturn
+   */
+  export type StipendDistributionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StipendDistribution
+     */
+    select?: StipendDistributionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StipendDistribution
+     */
+    omit?: StipendDistributionOmit<ExtArgs> | null
+    /**
+     * The data used to update StipendDistributions.
+     */
+    data: XOR<StipendDistributionUpdateManyMutationInput, StipendDistributionUncheckedUpdateManyInput>
+    /**
+     * Filter which StipendDistributions to update
+     */
+    where?: StipendDistributionWhereInput
+    /**
+     * Limit how many StipendDistributions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StipendDistributionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StipendDistribution upsert
+   */
+  export type StipendDistributionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StipendDistribution
+     */
+    select?: StipendDistributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StipendDistribution
+     */
+    omit?: StipendDistributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StipendDistributionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the StipendDistribution to update in case it exists.
+     */
+    where: StipendDistributionWhereUniqueInput
+    /**
+     * In case the StipendDistribution found by the `where` argument doesn't exist, create a new StipendDistribution with this data.
+     */
+    create: XOR<StipendDistributionCreateInput, StipendDistributionUncheckedCreateInput>
+    /**
+     * In case the StipendDistribution was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StipendDistributionUpdateInput, StipendDistributionUncheckedUpdateInput>
+  }
+
+  /**
+   * StipendDistribution delete
+   */
+  export type StipendDistributionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StipendDistribution
+     */
+    select?: StipendDistributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StipendDistribution
+     */
+    omit?: StipendDistributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StipendDistributionInclude<ExtArgs> | null
+    /**
+     * Filter which StipendDistribution to delete.
+     */
+    where: StipendDistributionWhereUniqueInput
+  }
+
+  /**
+   * StipendDistribution deleteMany
+   */
+  export type StipendDistributionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StipendDistributions to delete
+     */
+    where?: StipendDistributionWhereInput
+    /**
+     * Limit how many StipendDistributions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * StipendDistribution without action
+   */
+  export type StipendDistributionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StipendDistribution
+     */
+    select?: StipendDistributionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StipendDistribution
+     */
+    omit?: StipendDistributionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StipendDistributionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DecayEvent
+   */
+
+  export type AggregateDecayEvent = {
+    _count: DecayEventCountAggregateOutputType | null
+    _avg: DecayEventAvgAggregateOutputType | null
+    _sum: DecayEventSumAggregateOutputType | null
+    _min: DecayEventMinAggregateOutputType | null
+    _max: DecayEventMaxAggregateOutputType | null
+  }
+
+  export type DecayEventAvgAggregateOutputType = {
+    balanceBefore: Decimal | null
+    decayRate: Decimal | null
+    tokensDecayed: Decimal | null
+    balanceAfter: Decimal | null
+  }
+
+  export type DecayEventSumAggregateOutputType = {
+    balanceBefore: Decimal | null
+    decayRate: Decimal | null
+    tokensDecayed: Decimal | null
+    balanceAfter: Decimal | null
+  }
+
+  export type DecayEventMinAggregateOutputType = {
+    id: string | null
+    postId: string | null
+    balanceBefore: Decimal | null
+    decayRate: Decimal | null
+    tokensDecayed: Decimal | null
+    balanceAfter: Decimal | null
+    appliedAt: Date | null
+  }
+
+  export type DecayEventMaxAggregateOutputType = {
+    id: string | null
+    postId: string | null
+    balanceBefore: Decimal | null
+    decayRate: Decimal | null
+    tokensDecayed: Decimal | null
+    balanceAfter: Decimal | null
+    appliedAt: Date | null
+  }
+
+  export type DecayEventCountAggregateOutputType = {
+    id: number
+    postId: number
+    balanceBefore: number
+    decayRate: number
+    tokensDecayed: number
+    balanceAfter: number
+    appliedAt: number
+    _all: number
+  }
+
+
+  export type DecayEventAvgAggregateInputType = {
+    balanceBefore?: true
+    decayRate?: true
+    tokensDecayed?: true
+    balanceAfter?: true
+  }
+
+  export type DecayEventSumAggregateInputType = {
+    balanceBefore?: true
+    decayRate?: true
+    tokensDecayed?: true
+    balanceAfter?: true
+  }
+
+  export type DecayEventMinAggregateInputType = {
+    id?: true
+    postId?: true
+    balanceBefore?: true
+    decayRate?: true
+    tokensDecayed?: true
+    balanceAfter?: true
+    appliedAt?: true
+  }
+
+  export type DecayEventMaxAggregateInputType = {
+    id?: true
+    postId?: true
+    balanceBefore?: true
+    decayRate?: true
+    tokensDecayed?: true
+    balanceAfter?: true
+    appliedAt?: true
+  }
+
+  export type DecayEventCountAggregateInputType = {
+    id?: true
+    postId?: true
+    balanceBefore?: true
+    decayRate?: true
+    tokensDecayed?: true
+    balanceAfter?: true
+    appliedAt?: true
+    _all?: true
+  }
+
+  export type DecayEventAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DecayEvent to aggregate.
+     */
+    where?: DecayEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DecayEvents to fetch.
+     */
+    orderBy?: DecayEventOrderByWithRelationInput | DecayEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DecayEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DecayEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DecayEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DecayEvents
+    **/
+    _count?: true | DecayEventCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: DecayEventAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: DecayEventSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DecayEventMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DecayEventMaxAggregateInputType
+  }
+
+  export type GetDecayEventAggregateType<T extends DecayEventAggregateArgs> = {
+        [P in keyof T & keyof AggregateDecayEvent]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDecayEvent[P]>
+      : GetScalarType<T[P], AggregateDecayEvent[P]>
+  }
+
+
+
+
+  export type DecayEventGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DecayEventWhereInput
+    orderBy?: DecayEventOrderByWithAggregationInput | DecayEventOrderByWithAggregationInput[]
+    by: DecayEventScalarFieldEnum[] | DecayEventScalarFieldEnum
+    having?: DecayEventScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DecayEventCountAggregateInputType | true
+    _avg?: DecayEventAvgAggregateInputType
+    _sum?: DecayEventSumAggregateInputType
+    _min?: DecayEventMinAggregateInputType
+    _max?: DecayEventMaxAggregateInputType
+  }
+
+  export type DecayEventGroupByOutputType = {
+    id: string
+    postId: string
+    balanceBefore: Decimal
+    decayRate: Decimal
+    tokensDecayed: Decimal
+    balanceAfter: Decimal
+    appliedAt: Date
+    _count: DecayEventCountAggregateOutputType | null
+    _avg: DecayEventAvgAggregateOutputType | null
+    _sum: DecayEventSumAggregateOutputType | null
+    _min: DecayEventMinAggregateOutputType | null
+    _max: DecayEventMaxAggregateOutputType | null
+  }
+
+  type GetDecayEventGroupByPayload<T extends DecayEventGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DecayEventGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DecayEventGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DecayEventGroupByOutputType[P]>
+            : GetScalarType<T[P], DecayEventGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DecayEventSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    postId?: boolean
+    balanceBefore?: boolean
+    decayRate?: boolean
+    tokensDecayed?: boolean
+    balanceAfter?: boolean
+    appliedAt?: boolean
+    post?: boolean | PostDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["decayEvent"]>
+
+  export type DecayEventSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    postId?: boolean
+    balanceBefore?: boolean
+    decayRate?: boolean
+    tokensDecayed?: boolean
+    balanceAfter?: boolean
+    appliedAt?: boolean
+    post?: boolean | PostDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["decayEvent"]>
+
+  export type DecayEventSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    postId?: boolean
+    balanceBefore?: boolean
+    decayRate?: boolean
+    tokensDecayed?: boolean
+    balanceAfter?: boolean
+    appliedAt?: boolean
+    post?: boolean | PostDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["decayEvent"]>
+
+  export type DecayEventSelectScalar = {
+    id?: boolean
+    postId?: boolean
+    balanceBefore?: boolean
+    decayRate?: boolean
+    tokensDecayed?: boolean
+    balanceAfter?: boolean
+    appliedAt?: boolean
+  }
+
+  export type DecayEventOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "postId" | "balanceBefore" | "decayRate" | "tokensDecayed" | "balanceAfter" | "appliedAt", ExtArgs["result"]["decayEvent"]>
+  export type DecayEventInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    post?: boolean | PostDefaultArgs<ExtArgs>
+  }
+  export type DecayEventIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    post?: boolean | PostDefaultArgs<ExtArgs>
+  }
+  export type DecayEventIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    post?: boolean | PostDefaultArgs<ExtArgs>
+  }
+
+  export type $DecayEventPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DecayEvent"
+    objects: {
+      post: Prisma.$PostPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      postId: string
+      balanceBefore: Prisma.Decimal
+      decayRate: Prisma.Decimal
+      tokensDecayed: Prisma.Decimal
+      balanceAfter: Prisma.Decimal
+      appliedAt: Date
+    }, ExtArgs["result"]["decayEvent"]>
+    composites: {}
+  }
+
+  type DecayEventGetPayload<S extends boolean | null | undefined | DecayEventDefaultArgs> = $Result.GetResult<Prisma.$DecayEventPayload, S>
+
+  type DecayEventCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DecayEventFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DecayEventCountAggregateInputType | true
+    }
+
+  export interface DecayEventDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DecayEvent'], meta: { name: 'DecayEvent' } }
+    /**
+     * Find zero or one DecayEvent that matches the filter.
+     * @param {DecayEventFindUniqueArgs} args - Arguments to find a DecayEvent
+     * @example
+     * // Get one DecayEvent
+     * const decayEvent = await prisma.decayEvent.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DecayEventFindUniqueArgs>(args: SelectSubset<T, DecayEventFindUniqueArgs<ExtArgs>>): Prisma__DecayEventClient<$Result.GetResult<Prisma.$DecayEventPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DecayEvent that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DecayEventFindUniqueOrThrowArgs} args - Arguments to find a DecayEvent
+     * @example
+     * // Get one DecayEvent
+     * const decayEvent = await prisma.decayEvent.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DecayEventFindUniqueOrThrowArgs>(args: SelectSubset<T, DecayEventFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DecayEventClient<$Result.GetResult<Prisma.$DecayEventPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DecayEvent that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DecayEventFindFirstArgs} args - Arguments to find a DecayEvent
+     * @example
+     * // Get one DecayEvent
+     * const decayEvent = await prisma.decayEvent.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DecayEventFindFirstArgs>(args?: SelectSubset<T, DecayEventFindFirstArgs<ExtArgs>>): Prisma__DecayEventClient<$Result.GetResult<Prisma.$DecayEventPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DecayEvent that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DecayEventFindFirstOrThrowArgs} args - Arguments to find a DecayEvent
+     * @example
+     * // Get one DecayEvent
+     * const decayEvent = await prisma.decayEvent.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DecayEventFindFirstOrThrowArgs>(args?: SelectSubset<T, DecayEventFindFirstOrThrowArgs<ExtArgs>>): Prisma__DecayEventClient<$Result.GetResult<Prisma.$DecayEventPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DecayEvents that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DecayEventFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DecayEvents
+     * const decayEvents = await prisma.decayEvent.findMany()
+     * 
+     * // Get first 10 DecayEvents
+     * const decayEvents = await prisma.decayEvent.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const decayEventWithIdOnly = await prisma.decayEvent.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DecayEventFindManyArgs>(args?: SelectSubset<T, DecayEventFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DecayEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DecayEvent.
+     * @param {DecayEventCreateArgs} args - Arguments to create a DecayEvent.
+     * @example
+     * // Create one DecayEvent
+     * const DecayEvent = await prisma.decayEvent.create({
+     *   data: {
+     *     // ... data to create a DecayEvent
+     *   }
+     * })
+     * 
+     */
+    create<T extends DecayEventCreateArgs>(args: SelectSubset<T, DecayEventCreateArgs<ExtArgs>>): Prisma__DecayEventClient<$Result.GetResult<Prisma.$DecayEventPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DecayEvents.
+     * @param {DecayEventCreateManyArgs} args - Arguments to create many DecayEvents.
+     * @example
+     * // Create many DecayEvents
+     * const decayEvent = await prisma.decayEvent.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DecayEventCreateManyArgs>(args?: SelectSubset<T, DecayEventCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DecayEvents and returns the data saved in the database.
+     * @param {DecayEventCreateManyAndReturnArgs} args - Arguments to create many DecayEvents.
+     * @example
+     * // Create many DecayEvents
+     * const decayEvent = await prisma.decayEvent.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DecayEvents and only return the `id`
+     * const decayEventWithIdOnly = await prisma.decayEvent.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DecayEventCreateManyAndReturnArgs>(args?: SelectSubset<T, DecayEventCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DecayEventPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a DecayEvent.
+     * @param {DecayEventDeleteArgs} args - Arguments to delete one DecayEvent.
+     * @example
+     * // Delete one DecayEvent
+     * const DecayEvent = await prisma.decayEvent.delete({
+     *   where: {
+     *     // ... filter to delete one DecayEvent
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DecayEventDeleteArgs>(args: SelectSubset<T, DecayEventDeleteArgs<ExtArgs>>): Prisma__DecayEventClient<$Result.GetResult<Prisma.$DecayEventPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DecayEvent.
+     * @param {DecayEventUpdateArgs} args - Arguments to update one DecayEvent.
+     * @example
+     * // Update one DecayEvent
+     * const decayEvent = await prisma.decayEvent.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DecayEventUpdateArgs>(args: SelectSubset<T, DecayEventUpdateArgs<ExtArgs>>): Prisma__DecayEventClient<$Result.GetResult<Prisma.$DecayEventPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DecayEvents.
+     * @param {DecayEventDeleteManyArgs} args - Arguments to filter DecayEvents to delete.
+     * @example
+     * // Delete a few DecayEvents
+     * const { count } = await prisma.decayEvent.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DecayEventDeleteManyArgs>(args?: SelectSubset<T, DecayEventDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DecayEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DecayEventUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DecayEvents
+     * const decayEvent = await prisma.decayEvent.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DecayEventUpdateManyArgs>(args: SelectSubset<T, DecayEventUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DecayEvents and returns the data updated in the database.
+     * @param {DecayEventUpdateManyAndReturnArgs} args - Arguments to update many DecayEvents.
+     * @example
+     * // Update many DecayEvents
+     * const decayEvent = await prisma.decayEvent.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more DecayEvents and only return the `id`
+     * const decayEventWithIdOnly = await prisma.decayEvent.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DecayEventUpdateManyAndReturnArgs>(args: SelectSubset<T, DecayEventUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DecayEventPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one DecayEvent.
+     * @param {DecayEventUpsertArgs} args - Arguments to update or create a DecayEvent.
+     * @example
+     * // Update or create a DecayEvent
+     * const decayEvent = await prisma.decayEvent.upsert({
+     *   create: {
+     *     // ... data to create a DecayEvent
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DecayEvent we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DecayEventUpsertArgs>(args: SelectSubset<T, DecayEventUpsertArgs<ExtArgs>>): Prisma__DecayEventClient<$Result.GetResult<Prisma.$DecayEventPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DecayEvents.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DecayEventCountArgs} args - Arguments to filter DecayEvents to count.
+     * @example
+     * // Count the number of DecayEvents
+     * const count = await prisma.decayEvent.count({
+     *   where: {
+     *     // ... the filter for the DecayEvents we want to count
+     *   }
+     * })
+    **/
+    count<T extends DecayEventCountArgs>(
+      args?: Subset<T, DecayEventCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DecayEventCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DecayEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DecayEventAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DecayEventAggregateArgs>(args: Subset<T, DecayEventAggregateArgs>): Prisma.PrismaPromise<GetDecayEventAggregateType<T>>
+
+    /**
+     * Group by DecayEvent.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DecayEventGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DecayEventGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DecayEventGroupByArgs['orderBy'] }
+        : { orderBy?: DecayEventGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DecayEventGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDecayEventGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DecayEvent model
+   */
+  readonly fields: DecayEventFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DecayEvent.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DecayEventClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    post<T extends PostDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PostDefaultArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DecayEvent model
+   */
+  interface DecayEventFieldRefs {
+    readonly id: FieldRef<"DecayEvent", 'String'>
+    readonly postId: FieldRef<"DecayEvent", 'String'>
+    readonly balanceBefore: FieldRef<"DecayEvent", 'Decimal'>
+    readonly decayRate: FieldRef<"DecayEvent", 'Decimal'>
+    readonly tokensDecayed: FieldRef<"DecayEvent", 'Decimal'>
+    readonly balanceAfter: FieldRef<"DecayEvent", 'Decimal'>
+    readonly appliedAt: FieldRef<"DecayEvent", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DecayEvent findUnique
+   */
+  export type DecayEventFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DecayEvent
+     */
+    select?: DecayEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DecayEvent
+     */
+    omit?: DecayEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DecayEventInclude<ExtArgs> | null
+    /**
+     * Filter, which DecayEvent to fetch.
+     */
+    where: DecayEventWhereUniqueInput
+  }
+
+  /**
+   * DecayEvent findUniqueOrThrow
+   */
+  export type DecayEventFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DecayEvent
+     */
+    select?: DecayEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DecayEvent
+     */
+    omit?: DecayEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DecayEventInclude<ExtArgs> | null
+    /**
+     * Filter, which DecayEvent to fetch.
+     */
+    where: DecayEventWhereUniqueInput
+  }
+
+  /**
+   * DecayEvent findFirst
+   */
+  export type DecayEventFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DecayEvent
+     */
+    select?: DecayEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DecayEvent
+     */
+    omit?: DecayEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DecayEventInclude<ExtArgs> | null
+    /**
+     * Filter, which DecayEvent to fetch.
+     */
+    where?: DecayEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DecayEvents to fetch.
+     */
+    orderBy?: DecayEventOrderByWithRelationInput | DecayEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DecayEvents.
+     */
+    cursor?: DecayEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DecayEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DecayEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DecayEvents.
+     */
+    distinct?: DecayEventScalarFieldEnum | DecayEventScalarFieldEnum[]
+  }
+
+  /**
+   * DecayEvent findFirstOrThrow
+   */
+  export type DecayEventFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DecayEvent
+     */
+    select?: DecayEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DecayEvent
+     */
+    omit?: DecayEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DecayEventInclude<ExtArgs> | null
+    /**
+     * Filter, which DecayEvent to fetch.
+     */
+    where?: DecayEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DecayEvents to fetch.
+     */
+    orderBy?: DecayEventOrderByWithRelationInput | DecayEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DecayEvents.
+     */
+    cursor?: DecayEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DecayEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DecayEvents.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DecayEvents.
+     */
+    distinct?: DecayEventScalarFieldEnum | DecayEventScalarFieldEnum[]
+  }
+
+  /**
+   * DecayEvent findMany
+   */
+  export type DecayEventFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DecayEvent
+     */
+    select?: DecayEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DecayEvent
+     */
+    omit?: DecayEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DecayEventInclude<ExtArgs> | null
+    /**
+     * Filter, which DecayEvents to fetch.
+     */
+    where?: DecayEventWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DecayEvents to fetch.
+     */
+    orderBy?: DecayEventOrderByWithRelationInput | DecayEventOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DecayEvents.
+     */
+    cursor?: DecayEventWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DecayEvents from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DecayEvents.
+     */
+    skip?: number
+    distinct?: DecayEventScalarFieldEnum | DecayEventScalarFieldEnum[]
+  }
+
+  /**
+   * DecayEvent create
+   */
+  export type DecayEventCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DecayEvent
+     */
+    select?: DecayEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DecayEvent
+     */
+    omit?: DecayEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DecayEventInclude<ExtArgs> | null
+    /**
+     * The data needed to create a DecayEvent.
+     */
+    data: XOR<DecayEventCreateInput, DecayEventUncheckedCreateInput>
+  }
+
+  /**
+   * DecayEvent createMany
+   */
+  export type DecayEventCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DecayEvents.
+     */
+    data: DecayEventCreateManyInput | DecayEventCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DecayEvent createManyAndReturn
+   */
+  export type DecayEventCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DecayEvent
+     */
+    select?: DecayEventSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DecayEvent
+     */
+    omit?: DecayEventOmit<ExtArgs> | null
+    /**
+     * The data used to create many DecayEvents.
+     */
+    data: DecayEventCreateManyInput | DecayEventCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DecayEventIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DecayEvent update
+   */
+  export type DecayEventUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DecayEvent
+     */
+    select?: DecayEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DecayEvent
+     */
+    omit?: DecayEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DecayEventInclude<ExtArgs> | null
+    /**
+     * The data needed to update a DecayEvent.
+     */
+    data: XOR<DecayEventUpdateInput, DecayEventUncheckedUpdateInput>
+    /**
+     * Choose, which DecayEvent to update.
+     */
+    where: DecayEventWhereUniqueInput
+  }
+
+  /**
+   * DecayEvent updateMany
+   */
+  export type DecayEventUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DecayEvents.
+     */
+    data: XOR<DecayEventUpdateManyMutationInput, DecayEventUncheckedUpdateManyInput>
+    /**
+     * Filter which DecayEvents to update
+     */
+    where?: DecayEventWhereInput
+    /**
+     * Limit how many DecayEvents to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DecayEvent updateManyAndReturn
+   */
+  export type DecayEventUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DecayEvent
+     */
+    select?: DecayEventSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DecayEvent
+     */
+    omit?: DecayEventOmit<ExtArgs> | null
+    /**
+     * The data used to update DecayEvents.
+     */
+    data: XOR<DecayEventUpdateManyMutationInput, DecayEventUncheckedUpdateManyInput>
+    /**
+     * Filter which DecayEvents to update
+     */
+    where?: DecayEventWhereInput
+    /**
+     * Limit how many DecayEvents to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DecayEventIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DecayEvent upsert
+   */
+  export type DecayEventUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DecayEvent
+     */
+    select?: DecayEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DecayEvent
+     */
+    omit?: DecayEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DecayEventInclude<ExtArgs> | null
+    /**
+     * The filter to search for the DecayEvent to update in case it exists.
+     */
+    where: DecayEventWhereUniqueInput
+    /**
+     * In case the DecayEvent found by the `where` argument doesn't exist, create a new DecayEvent with this data.
+     */
+    create: XOR<DecayEventCreateInput, DecayEventUncheckedCreateInput>
+    /**
+     * In case the DecayEvent was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DecayEventUpdateInput, DecayEventUncheckedUpdateInput>
+  }
+
+  /**
+   * DecayEvent delete
+   */
+  export type DecayEventDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DecayEvent
+     */
+    select?: DecayEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DecayEvent
+     */
+    omit?: DecayEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DecayEventInclude<ExtArgs> | null
+    /**
+     * Filter which DecayEvent to delete.
+     */
+    where: DecayEventWhereUniqueInput
+  }
+
+  /**
+   * DecayEvent deleteMany
+   */
+  export type DecayEventDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DecayEvents to delete
+     */
+    where?: DecayEventWhereInput
+    /**
+     * Limit how many DecayEvents to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DecayEvent without action
+   */
+  export type DecayEventDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DecayEvent
+     */
+    select?: DecayEventSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DecayEvent
+     */
+    omit?: DecayEventOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DecayEventInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Notification
+   */
+
+  export type AggregateNotification = {
+    _count: NotificationCountAggregateOutputType | null
+    _min: NotificationMinAggregateOutputType | null
+    _max: NotificationMaxAggregateOutputType | null
+  }
+
+  export type NotificationMinAggregateOutputType = {
+    id: string | null
+    accountId: string | null
+    type: string | null
+    title: string | null
+    message: string | null
+    referenceType: string | null
+    referenceId: string | null
+    isRead: boolean | null
+    readAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type NotificationMaxAggregateOutputType = {
+    id: string | null
+    accountId: string | null
+    type: string | null
+    title: string | null
+    message: string | null
+    referenceType: string | null
+    referenceId: string | null
+    isRead: boolean | null
+    readAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type NotificationCountAggregateOutputType = {
+    id: number
+    accountId: number
+    type: number
+    title: number
+    message: number
+    referenceType: number
+    referenceId: number
+    isRead: number
+    readAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type NotificationMinAggregateInputType = {
+    id?: true
+    accountId?: true
+    type?: true
+    title?: true
+    message?: true
+    referenceType?: true
+    referenceId?: true
+    isRead?: true
+    readAt?: true
+    createdAt?: true
+  }
+
+  export type NotificationMaxAggregateInputType = {
+    id?: true
+    accountId?: true
+    type?: true
+    title?: true
+    message?: true
+    referenceType?: true
+    referenceId?: true
+    isRead?: true
+    readAt?: true
+    createdAt?: true
+  }
+
+  export type NotificationCountAggregateInputType = {
+    id?: true
+    accountId?: true
+    type?: true
+    title?: true
+    message?: true
+    referenceType?: true
+    referenceId?: true
+    isRead?: true
+    readAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type NotificationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Notification to aggregate.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Notifications
+    **/
+    _count?: true | NotificationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: NotificationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: NotificationMaxAggregateInputType
+  }
+
+  export type GetNotificationAggregateType<T extends NotificationAggregateArgs> = {
+        [P in keyof T & keyof AggregateNotification]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateNotification[P]>
+      : GetScalarType<T[P], AggregateNotification[P]>
+  }
+
+
+
+
+  export type NotificationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: NotificationWhereInput
+    orderBy?: NotificationOrderByWithAggregationInput | NotificationOrderByWithAggregationInput[]
+    by: NotificationScalarFieldEnum[] | NotificationScalarFieldEnum
+    having?: NotificationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: NotificationCountAggregateInputType | true
+    _min?: NotificationMinAggregateInputType
+    _max?: NotificationMaxAggregateInputType
+  }
+
+  export type NotificationGroupByOutputType = {
+    id: string
+    accountId: string
+    type: string
+    title: string
+    message: string
+    referenceType: string | null
+    referenceId: string | null
+    isRead: boolean
+    readAt: Date | null
+    createdAt: Date
+    _count: NotificationCountAggregateOutputType | null
+    _min: NotificationMinAggregateOutputType | null
+    _max: NotificationMaxAggregateOutputType | null
+  }
+
+  type GetNotificationGroupByPayload<T extends NotificationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<NotificationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof NotificationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], NotificationGroupByOutputType[P]>
+            : GetScalarType<T[P], NotificationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type NotificationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    type?: boolean
+    title?: boolean
+    message?: boolean
+    referenceType?: boolean
+    referenceId?: boolean
+    isRead?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["notification"]>
+
+  export type NotificationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    type?: boolean
+    title?: boolean
+    message?: boolean
+    referenceType?: boolean
+    referenceId?: boolean
+    isRead?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["notification"]>
+
+  export type NotificationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    type?: boolean
+    title?: boolean
+    message?: boolean
+    referenceType?: boolean
+    referenceId?: boolean
+    isRead?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["notification"]>
+
+  export type NotificationSelectScalar = {
+    id?: boolean
+    accountId?: boolean
+    type?: boolean
+    title?: boolean
+    message?: boolean
+    referenceType?: boolean
+    referenceId?: boolean
+    isRead?: boolean
+    readAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type NotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "type" | "title" | "message" | "referenceType" | "referenceId" | "isRead" | "readAt" | "createdAt", ExtArgs["result"]["notification"]>
+  export type NotificationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+  export type NotificationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+  export type NotificationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AccountDefaultArgs<ExtArgs>
+  }
+
+  export type $NotificationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Notification"
+    objects: {
+      account: Prisma.$AccountPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      accountId: string
+      type: string
+      title: string
+      message: string
+      referenceType: string | null
+      referenceId: string | null
+      isRead: boolean
+      readAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["notification"]>
+    composites: {}
+  }
+
+  type NotificationGetPayload<S extends boolean | null | undefined | NotificationDefaultArgs> = $Result.GetResult<Prisma.$NotificationPayload, S>
+
+  type NotificationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<NotificationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: NotificationCountAggregateInputType | true
+    }
+
+  export interface NotificationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Notification'], meta: { name: 'Notification' } }
+    /**
+     * Find zero or one Notification that matches the filter.
+     * @param {NotificationFindUniqueArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends NotificationFindUniqueArgs>(args: SelectSubset<T, NotificationFindUniqueArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Notification that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {NotificationFindUniqueOrThrowArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends NotificationFindUniqueOrThrowArgs>(args: SelectSubset<T, NotificationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Notification that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindFirstArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends NotificationFindFirstArgs>(args?: SelectSubset<T, NotificationFindFirstArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Notification that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindFirstOrThrowArgs} args - Arguments to find a Notification
+     * @example
+     * // Get one Notification
+     * const notification = await prisma.notification.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends NotificationFindFirstOrThrowArgs>(args?: SelectSubset<T, NotificationFindFirstOrThrowArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Notifications that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Notifications
+     * const notifications = await prisma.notification.findMany()
+     * 
+     * // Get first 10 Notifications
+     * const notifications = await prisma.notification.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const notificationWithIdOnly = await prisma.notification.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends NotificationFindManyArgs>(args?: SelectSubset<T, NotificationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Notification.
+     * @param {NotificationCreateArgs} args - Arguments to create a Notification.
+     * @example
+     * // Create one Notification
+     * const Notification = await prisma.notification.create({
+     *   data: {
+     *     // ... data to create a Notification
+     *   }
+     * })
+     * 
+     */
+    create<T extends NotificationCreateArgs>(args: SelectSubset<T, NotificationCreateArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Notifications.
+     * @param {NotificationCreateManyArgs} args - Arguments to create many Notifications.
+     * @example
+     * // Create many Notifications
+     * const notification = await prisma.notification.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends NotificationCreateManyArgs>(args?: SelectSubset<T, NotificationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Notifications and returns the data saved in the database.
+     * @param {NotificationCreateManyAndReturnArgs} args - Arguments to create many Notifications.
+     * @example
+     * // Create many Notifications
+     * const notification = await prisma.notification.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Notifications and only return the `id`
+     * const notificationWithIdOnly = await prisma.notification.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends NotificationCreateManyAndReturnArgs>(args?: SelectSubset<T, NotificationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Notification.
+     * @param {NotificationDeleteArgs} args - Arguments to delete one Notification.
+     * @example
+     * // Delete one Notification
+     * const Notification = await prisma.notification.delete({
+     *   where: {
+     *     // ... filter to delete one Notification
+     *   }
+     * })
+     * 
+     */
+    delete<T extends NotificationDeleteArgs>(args: SelectSubset<T, NotificationDeleteArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Notification.
+     * @param {NotificationUpdateArgs} args - Arguments to update one Notification.
+     * @example
+     * // Update one Notification
+     * const notification = await prisma.notification.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends NotificationUpdateArgs>(args: SelectSubset<T, NotificationUpdateArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Notifications.
+     * @param {NotificationDeleteManyArgs} args - Arguments to filter Notifications to delete.
+     * @example
+     * // Delete a few Notifications
+     * const { count } = await prisma.notification.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends NotificationDeleteManyArgs>(args?: SelectSubset<T, NotificationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Notifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Notifications
+     * const notification = await prisma.notification.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends NotificationUpdateManyArgs>(args: SelectSubset<T, NotificationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Notifications and returns the data updated in the database.
+     * @param {NotificationUpdateManyAndReturnArgs} args - Arguments to update many Notifications.
+     * @example
+     * // Update many Notifications
+     * const notification = await prisma.notification.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Notifications and only return the `id`
+     * const notificationWithIdOnly = await prisma.notification.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends NotificationUpdateManyAndReturnArgs>(args: SelectSubset<T, NotificationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Notification.
+     * @param {NotificationUpsertArgs} args - Arguments to update or create a Notification.
+     * @example
+     * // Update or create a Notification
+     * const notification = await prisma.notification.upsert({
+     *   create: {
+     *     // ... data to create a Notification
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Notification we want to update
+     *   }
+     * })
+     */
+    upsert<T extends NotificationUpsertArgs>(args: SelectSubset<T, NotificationUpsertArgs<ExtArgs>>): Prisma__NotificationClient<$Result.GetResult<Prisma.$NotificationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Notifications.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationCountArgs} args - Arguments to filter Notifications to count.
+     * @example
+     * // Count the number of Notifications
+     * const count = await prisma.notification.count({
+     *   where: {
+     *     // ... the filter for the Notifications we want to count
+     *   }
+     * })
+    **/
+    count<T extends NotificationCountArgs>(
+      args?: Subset<T, NotificationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], NotificationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Notification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends NotificationAggregateArgs>(args: Subset<T, NotificationAggregateArgs>): Prisma.PrismaPromise<GetNotificationAggregateType<T>>
+
+    /**
+     * Group by Notification.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {NotificationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends NotificationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: NotificationGroupByArgs['orderBy'] }
+        : { orderBy?: NotificationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, NotificationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetNotificationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Notification model
+   */
+  readonly fields: NotificationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Notification.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__NotificationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    account<T extends AccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, AccountDefaultArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Notification model
+   */
+  interface NotificationFieldRefs {
+    readonly id: FieldRef<"Notification", 'String'>
+    readonly accountId: FieldRef<"Notification", 'String'>
+    readonly type: FieldRef<"Notification", 'String'>
+    readonly title: FieldRef<"Notification", 'String'>
+    readonly message: FieldRef<"Notification", 'String'>
+    readonly referenceType: FieldRef<"Notification", 'String'>
+    readonly referenceId: FieldRef<"Notification", 'String'>
+    readonly isRead: FieldRef<"Notification", 'Boolean'>
+    readonly readAt: FieldRef<"Notification", 'DateTime'>
+    readonly createdAt: FieldRef<"Notification", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Notification findUnique
+   */
+  export type NotificationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification findUniqueOrThrow
+   */
+  export type NotificationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification findFirst
+   */
+  export type NotificationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Notifications.
+     */
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification findFirstOrThrow
+   */
+  export type NotificationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notification to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Notifications.
+     */
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification findMany
+   */
+  export type NotificationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter, which Notifications to fetch.
+     */
+    where?: NotificationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Notifications to fetch.
+     */
+    orderBy?: NotificationOrderByWithRelationInput | NotificationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Notifications.
+     */
+    cursor?: NotificationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Notifications from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Notifications.
+     */
+    skip?: number
+    distinct?: NotificationScalarFieldEnum | NotificationScalarFieldEnum[]
+  }
+
+  /**
+   * Notification create
+   */
+  export type NotificationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Notification.
+     */
+    data: XOR<NotificationCreateInput, NotificationUncheckedCreateInput>
+  }
+
+  /**
+   * Notification createMany
+   */
+  export type NotificationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Notifications.
+     */
+    data: NotificationCreateManyInput | NotificationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Notification createManyAndReturn
+   */
+  export type NotificationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * The data used to create many Notifications.
+     */
+    data: NotificationCreateManyInput | NotificationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Notification update
+   */
+  export type NotificationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Notification.
+     */
+    data: XOR<NotificationUpdateInput, NotificationUncheckedUpdateInput>
+    /**
+     * Choose, which Notification to update.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification updateMany
+   */
+  export type NotificationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Notifications.
+     */
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyInput>
+    /**
+     * Filter which Notifications to update
+     */
+    where?: NotificationWhereInput
+    /**
+     * Limit how many Notifications to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Notification updateManyAndReturn
+   */
+  export type NotificationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * The data used to update Notifications.
+     */
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyInput>
+    /**
+     * Filter which Notifications to update
+     */
+    where?: NotificationWhereInput
+    /**
+     * Limit how many Notifications to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Notification upsert
+   */
+  export type NotificationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Notification to update in case it exists.
+     */
+    where: NotificationWhereUniqueInput
+    /**
+     * In case the Notification found by the `where` argument doesn't exist, create a new Notification with this data.
+     */
+    create: XOR<NotificationCreateInput, NotificationUncheckedCreateInput>
+    /**
+     * In case the Notification was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<NotificationUpdateInput, NotificationUncheckedUpdateInput>
+  }
+
+  /**
+   * Notification delete
+   */
+  export type NotificationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+    /**
+     * Filter which Notification to delete.
+     */
+    where: NotificationWhereUniqueInput
+  }
+
+  /**
+   * Notification deleteMany
+   */
+  export type NotificationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Notifications to delete
+     */
+    where?: NotificationWhereInput
+    /**
+     * Limit how many Notifications to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Notification without action
+   */
+  export type NotificationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Notification
+     */
+    select?: NotificationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Notification
+     */
+    omit?: NotificationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: NotificationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AuditLog
+   */
+
+  export type AggregateAuditLog = {
+    _count: AuditLogCountAggregateOutputType | null
+    _avg: AuditLogAvgAggregateOutputType | null
+    _sum: AuditLogSumAggregateOutputType | null
+    _min: AuditLogMinAggregateOutputType | null
+    _max: AuditLogMaxAggregateOutputType | null
+  }
+
+  export type AuditLogAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type AuditLogSumAggregateOutputType = {
+    id: bigint | null
+  }
+
+  export type AuditLogMinAggregateOutputType = {
+    id: bigint | null
+    accountId: string | null
+    pageId: string | null
+    action: string | null
+    entityType: string | null
+    entityId: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    createdAt: Date | null
+  }
+
+  export type AuditLogMaxAggregateOutputType = {
+    id: bigint | null
+    accountId: string | null
+    pageId: string | null
+    action: string | null
+    entityType: string | null
+    entityId: string | null
+    ipAddress: string | null
+    userAgent: string | null
+    createdAt: Date | null
+  }
+
+  export type AuditLogCountAggregateOutputType = {
+    id: number
+    accountId: number
+    pageId: number
+    action: number
+    entityType: number
+    entityId: number
+    details: number
+    ipAddress: number
+    userAgent: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type AuditLogAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type AuditLogSumAggregateInputType = {
+    id?: true
+  }
+
+  export type AuditLogMinAggregateInputType = {
+    id?: true
+    accountId?: true
+    pageId?: true
+    action?: true
+    entityType?: true
+    entityId?: true
+    ipAddress?: true
+    userAgent?: true
+    createdAt?: true
+  }
+
+  export type AuditLogMaxAggregateInputType = {
+    id?: true
+    accountId?: true
+    pageId?: true
+    action?: true
+    entityType?: true
+    entityId?: true
+    ipAddress?: true
+    userAgent?: true
+    createdAt?: true
+  }
+
+  export type AuditLogCountAggregateInputType = {
+    id?: true
+    accountId?: true
+    pageId?: true
+    action?: true
+    entityType?: true
+    entityId?: true
+    details?: true
+    ipAddress?: true
+    userAgent?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type AuditLogAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AuditLog to aggregate.
+     */
+    where?: AuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditLogs to fetch.
+     */
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AuditLogs
+    **/
+    _count?: true | AuditLogCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: AuditLogAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: AuditLogSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AuditLogMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AuditLogMaxAggregateInputType
+  }
+
+  export type GetAuditLogAggregateType<T extends AuditLogAggregateArgs> = {
+        [P in keyof T & keyof AggregateAuditLog]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAuditLog[P]>
+      : GetScalarType<T[P], AggregateAuditLog[P]>
+  }
+
+
+
+
+  export type AuditLogGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AuditLogWhereInput
+    orderBy?: AuditLogOrderByWithAggregationInput | AuditLogOrderByWithAggregationInput[]
+    by: AuditLogScalarFieldEnum[] | AuditLogScalarFieldEnum
+    having?: AuditLogScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AuditLogCountAggregateInputType | true
+    _avg?: AuditLogAvgAggregateInputType
+    _sum?: AuditLogSumAggregateInputType
+    _min?: AuditLogMinAggregateInputType
+    _max?: AuditLogMaxAggregateInputType
+  }
+
+  export type AuditLogGroupByOutputType = {
+    id: bigint
+    accountId: string | null
+    pageId: string | null
+    action: string
+    entityType: string | null
+    entityId: string | null
+    details: JsonValue | null
+    ipAddress: string | null
+    userAgent: string | null
+    createdAt: Date
+    _count: AuditLogCountAggregateOutputType | null
+    _avg: AuditLogAvgAggregateOutputType | null
+    _sum: AuditLogSumAggregateOutputType | null
+    _min: AuditLogMinAggregateOutputType | null
+    _max: AuditLogMaxAggregateOutputType | null
+  }
+
+  type GetAuditLogGroupByPayload<T extends AuditLogGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AuditLogGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AuditLogGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AuditLogGroupByOutputType[P]>
+            : GetScalarType<T[P], AuditLogGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AuditLogSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    pageId?: boolean
+    action?: boolean
+    entityType?: boolean
+    entityId?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+    account?: boolean | AuditLog$accountArgs<ExtArgs>
+    page?: boolean | AuditLog$pageArgs<ExtArgs>
+  }, ExtArgs["result"]["auditLog"]>
+
+  export type AuditLogSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    pageId?: boolean
+    action?: boolean
+    entityType?: boolean
+    entityId?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+    account?: boolean | AuditLog$accountArgs<ExtArgs>
+    page?: boolean | AuditLog$pageArgs<ExtArgs>
+  }, ExtArgs["result"]["auditLog"]>
+
+  export type AuditLogSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    accountId?: boolean
+    pageId?: boolean
+    action?: boolean
+    entityType?: boolean
+    entityId?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+    account?: boolean | AuditLog$accountArgs<ExtArgs>
+    page?: boolean | AuditLog$pageArgs<ExtArgs>
+  }, ExtArgs["result"]["auditLog"]>
+
+  export type AuditLogSelectScalar = {
+    id?: boolean
+    accountId?: boolean
+    pageId?: boolean
+    action?: boolean
+    entityType?: boolean
+    entityId?: boolean
+    details?: boolean
+    ipAddress?: boolean
+    userAgent?: boolean
+    createdAt?: boolean
+  }
+
+  export type AuditLogOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "accountId" | "pageId" | "action" | "entityType" | "entityId" | "details" | "ipAddress" | "userAgent" | "createdAt", ExtArgs["result"]["auditLog"]>
+  export type AuditLogInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AuditLog$accountArgs<ExtArgs>
+    page?: boolean | AuditLog$pageArgs<ExtArgs>
+  }
+  export type AuditLogIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AuditLog$accountArgs<ExtArgs>
+    page?: boolean | AuditLog$pageArgs<ExtArgs>
+  }
+  export type AuditLogIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    account?: boolean | AuditLog$accountArgs<ExtArgs>
+    page?: boolean | AuditLog$pageArgs<ExtArgs>
+  }
+
+  export type $AuditLogPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AuditLog"
+    objects: {
+      account: Prisma.$AccountPayload<ExtArgs> | null
+      page: Prisma.$PagePayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: bigint
+      accountId: string | null
+      pageId: string | null
+      action: string
+      entityType: string | null
+      entityId: string | null
+      details: Prisma.JsonValue | null
+      ipAddress: string | null
+      userAgent: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["auditLog"]>
+    composites: {}
+  }
+
+  type AuditLogGetPayload<S extends boolean | null | undefined | AuditLogDefaultArgs> = $Result.GetResult<Prisma.$AuditLogPayload, S>
+
+  type AuditLogCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AuditLogFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AuditLogCountAggregateInputType | true
+    }
+
+  export interface AuditLogDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AuditLog'], meta: { name: 'AuditLog' } }
+    /**
+     * Find zero or one AuditLog that matches the filter.
+     * @param {AuditLogFindUniqueArgs} args - Arguments to find a AuditLog
+     * @example
+     * // Get one AuditLog
+     * const auditLog = await prisma.auditLog.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AuditLogFindUniqueArgs>(args: SelectSubset<T, AuditLogFindUniqueArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AuditLog that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AuditLogFindUniqueOrThrowArgs} args - Arguments to find a AuditLog
+     * @example
+     * // Get one AuditLog
+     * const auditLog = await prisma.auditLog.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AuditLogFindUniqueOrThrowArgs>(args: SelectSubset<T, AuditLogFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AuditLog that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogFindFirstArgs} args - Arguments to find a AuditLog
+     * @example
+     * // Get one AuditLog
+     * const auditLog = await prisma.auditLog.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AuditLogFindFirstArgs>(args?: SelectSubset<T, AuditLogFindFirstArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AuditLog that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogFindFirstOrThrowArgs} args - Arguments to find a AuditLog
+     * @example
+     * // Get one AuditLog
+     * const auditLog = await prisma.auditLog.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AuditLogFindFirstOrThrowArgs>(args?: SelectSubset<T, AuditLogFindFirstOrThrowArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AuditLogs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AuditLogs
+     * const auditLogs = await prisma.auditLog.findMany()
+     * 
+     * // Get first 10 AuditLogs
+     * const auditLogs = await prisma.auditLog.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const auditLogWithIdOnly = await prisma.auditLog.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AuditLogFindManyArgs>(args?: SelectSubset<T, AuditLogFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AuditLog.
+     * @param {AuditLogCreateArgs} args - Arguments to create a AuditLog.
+     * @example
+     * // Create one AuditLog
+     * const AuditLog = await prisma.auditLog.create({
+     *   data: {
+     *     // ... data to create a AuditLog
+     *   }
+     * })
+     * 
+     */
+    create<T extends AuditLogCreateArgs>(args: SelectSubset<T, AuditLogCreateArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AuditLogs.
+     * @param {AuditLogCreateManyArgs} args - Arguments to create many AuditLogs.
+     * @example
+     * // Create many AuditLogs
+     * const auditLog = await prisma.auditLog.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AuditLogCreateManyArgs>(args?: SelectSubset<T, AuditLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AuditLogs and returns the data saved in the database.
+     * @param {AuditLogCreateManyAndReturnArgs} args - Arguments to create many AuditLogs.
+     * @example
+     * // Create many AuditLogs
+     * const auditLog = await prisma.auditLog.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AuditLogs and only return the `id`
+     * const auditLogWithIdOnly = await prisma.auditLog.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AuditLogCreateManyAndReturnArgs>(args?: SelectSubset<T, AuditLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AuditLog.
+     * @param {AuditLogDeleteArgs} args - Arguments to delete one AuditLog.
+     * @example
+     * // Delete one AuditLog
+     * const AuditLog = await prisma.auditLog.delete({
+     *   where: {
+     *     // ... filter to delete one AuditLog
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AuditLogDeleteArgs>(args: SelectSubset<T, AuditLogDeleteArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AuditLog.
+     * @param {AuditLogUpdateArgs} args - Arguments to update one AuditLog.
+     * @example
+     * // Update one AuditLog
+     * const auditLog = await prisma.auditLog.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AuditLogUpdateArgs>(args: SelectSubset<T, AuditLogUpdateArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AuditLogs.
+     * @param {AuditLogDeleteManyArgs} args - Arguments to filter AuditLogs to delete.
+     * @example
+     * // Delete a few AuditLogs
+     * const { count } = await prisma.auditLog.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AuditLogDeleteManyArgs>(args?: SelectSubset<T, AuditLogDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AuditLogs
+     * const auditLog = await prisma.auditLog.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AuditLogUpdateManyArgs>(args: SelectSubset<T, AuditLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AuditLogs and returns the data updated in the database.
+     * @param {AuditLogUpdateManyAndReturnArgs} args - Arguments to update many AuditLogs.
+     * @example
+     * // Update many AuditLogs
+     * const auditLog = await prisma.auditLog.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AuditLogs and only return the `id`
+     * const auditLogWithIdOnly = await prisma.auditLog.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AuditLogUpdateManyAndReturnArgs>(args: SelectSubset<T, AuditLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AuditLog.
+     * @param {AuditLogUpsertArgs} args - Arguments to update or create a AuditLog.
+     * @example
+     * // Update or create a AuditLog
+     * const auditLog = await prisma.auditLog.upsert({
+     *   create: {
+     *     // ... data to create a AuditLog
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AuditLog we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AuditLogUpsertArgs>(args: SelectSubset<T, AuditLogUpsertArgs<ExtArgs>>): Prisma__AuditLogClient<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AuditLogs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogCountArgs} args - Arguments to filter AuditLogs to count.
+     * @example
+     * // Count the number of AuditLogs
+     * const count = await prisma.auditLog.count({
+     *   where: {
+     *     // ... the filter for the AuditLogs we want to count
+     *   }
+     * })
+    **/
+    count<T extends AuditLogCountArgs>(
+      args?: Subset<T, AuditLogCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AuditLogCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AuditLogAggregateArgs>(args: Subset<T, AuditLogAggregateArgs>): Prisma.PrismaPromise<GetAuditLogAggregateType<T>>
+
+    /**
+     * Group by AuditLog.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuditLogGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AuditLogGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AuditLogGroupByArgs['orderBy'] }
+        : { orderBy?: AuditLogGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AuditLogGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAuditLogGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AuditLog model
+   */
+  readonly fields: AuditLogFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AuditLog.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AuditLogClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    account<T extends AuditLog$accountArgs<ExtArgs> = {}>(args?: Subset<T, AuditLog$accountArgs<ExtArgs>>): Prisma__AccountClient<$Result.GetResult<Prisma.$AccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    page<T extends AuditLog$pageArgs<ExtArgs> = {}>(args?: Subset<T, AuditLog$pageArgs<ExtArgs>>): Prisma__PageClient<$Result.GetResult<Prisma.$PagePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AuditLog model
+   */
+  interface AuditLogFieldRefs {
+    readonly id: FieldRef<"AuditLog", 'BigInt'>
+    readonly accountId: FieldRef<"AuditLog", 'String'>
+    readonly pageId: FieldRef<"AuditLog", 'String'>
+    readonly action: FieldRef<"AuditLog", 'String'>
+    readonly entityType: FieldRef<"AuditLog", 'String'>
+    readonly entityId: FieldRef<"AuditLog", 'String'>
+    readonly details: FieldRef<"AuditLog", 'Json'>
+    readonly ipAddress: FieldRef<"AuditLog", 'String'>
+    readonly userAgent: FieldRef<"AuditLog", 'String'>
+    readonly createdAt: FieldRef<"AuditLog", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AuditLog findUnique
+   */
+  export type AuditLogFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AuditLog to fetch.
+     */
+    where: AuditLogWhereUniqueInput
+  }
+
+  /**
+   * AuditLog findUniqueOrThrow
+   */
+  export type AuditLogFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AuditLog to fetch.
+     */
+    where: AuditLogWhereUniqueInput
+  }
+
+  /**
+   * AuditLog findFirst
+   */
+  export type AuditLogFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AuditLog to fetch.
+     */
+    where?: AuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditLogs to fetch.
+     */
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AuditLogs.
+     */
+    cursor?: AuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AuditLogs.
+     */
+    distinct?: AuditLogScalarFieldEnum | AuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * AuditLog findFirstOrThrow
+   */
+  export type AuditLogFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AuditLog to fetch.
+     */
+    where?: AuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditLogs to fetch.
+     */
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AuditLogs.
+     */
+    cursor?: AuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditLogs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AuditLogs.
+     */
+    distinct?: AuditLogScalarFieldEnum | AuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * AuditLog findMany
+   */
+  export type AuditLogFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * Filter, which AuditLogs to fetch.
+     */
+    where?: AuditLogWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuditLogs to fetch.
+     */
+    orderBy?: AuditLogOrderByWithRelationInput | AuditLogOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AuditLogs.
+     */
+    cursor?: AuditLogWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuditLogs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuditLogs.
+     */
+    skip?: number
+    distinct?: AuditLogScalarFieldEnum | AuditLogScalarFieldEnum[]
+  }
+
+  /**
+   * AuditLog create
+   */
+  export type AuditLogCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AuditLog.
+     */
+    data: XOR<AuditLogCreateInput, AuditLogUncheckedCreateInput>
+  }
+
+  /**
+   * AuditLog createMany
+   */
+  export type AuditLogCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AuditLogs.
+     */
+    data: AuditLogCreateManyInput | AuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AuditLog createManyAndReturn
+   */
+  export type AuditLogCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to create many AuditLogs.
+     */
+    data: AuditLogCreateManyInput | AuditLogCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AuditLog update
+   */
+  export type AuditLogUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AuditLog.
+     */
+    data: XOR<AuditLogUpdateInput, AuditLogUncheckedUpdateInput>
+    /**
+     * Choose, which AuditLog to update.
+     */
+    where: AuditLogWhereUniqueInput
+  }
+
+  /**
+   * AuditLog updateMany
+   */
+  export type AuditLogUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AuditLogs.
+     */
+    data: XOR<AuditLogUpdateManyMutationInput, AuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which AuditLogs to update
+     */
+    where?: AuditLogWhereInput
+    /**
+     * Limit how many AuditLogs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AuditLog updateManyAndReturn
+   */
+  export type AuditLogUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * The data used to update AuditLogs.
+     */
+    data: XOR<AuditLogUpdateManyMutationInput, AuditLogUncheckedUpdateManyInput>
+    /**
+     * Filter which AuditLogs to update
+     */
+    where?: AuditLogWhereInput
+    /**
+     * Limit how many AuditLogs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AuditLog upsert
+   */
+  export type AuditLogUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AuditLog to update in case it exists.
+     */
+    where: AuditLogWhereUniqueInput
+    /**
+     * In case the AuditLog found by the `where` argument doesn't exist, create a new AuditLog with this data.
+     */
+    create: XOR<AuditLogCreateInput, AuditLogUncheckedCreateInput>
+    /**
+     * In case the AuditLog was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AuditLogUpdateInput, AuditLogUncheckedUpdateInput>
+  }
+
+  /**
+   * AuditLog delete
+   */
+  export type AuditLogDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+    /**
+     * Filter which AuditLog to delete.
+     */
+    where: AuditLogWhereUniqueInput
+  }
+
+  /**
+   * AuditLog deleteMany
+   */
+  export type AuditLogDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AuditLogs to delete
+     */
+    where?: AuditLogWhereInput
+    /**
+     * Limit how many AuditLogs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AuditLog.account
+   */
+  export type AuditLog$accountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Account
+     */
+    select?: AccountSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Account
+     */
+    omit?: AccountOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AccountInclude<ExtArgs> | null
+    where?: AccountWhereInput
+  }
+
+  /**
+   * AuditLog.page
+   */
+  export type AuditLog$pageArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Page
+     */
+    select?: PageSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Page
+     */
+    omit?: PageOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PageInclude<ExtArgs> | null
+    where?: PageWhereInput
+  }
+
+  /**
+   * AuditLog without action
+   */
+  export type AuditLogDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuditLog
+     */
+    select?: AuditLogSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuditLog
+     */
+    omit?: AuditLogOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuditLogInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -6370,9 +15913,19 @@ export namespace Prisma {
   export const AccountScalarFieldEnum: {
     id: 'id',
     phone: 'phone',
+    phoneVerifiedAt: 'phoneVerifiedAt',
     tokenBalance: 'tokenBalance',
+    tokensEarnedLifetime: 'tokensEarnedLifetime',
+    tokensSpentLifetime: 'tokensSpentLifetime',
+    lastTaxCollectedAt: 'lastTaxCollectedAt',
+    lastStipendReceivedAt: 'lastStipendReceivedAt',
+    totalTaxPaid: 'totalTaxPaid',
+    totalStipendReceived: 'totalStipendReceived',
     dailyCommentsFreeRemaining: 'dailyCommentsFreeRemaining',
     dailyCommentsResetAt: 'dailyCommentsResetAt',
+    lastActiveAt: 'lastActiveAt',
+    isEarlyAdopter: 'isEarlyAdopter',
+    weeksSinceSignup: 'weeksSinceSignup',
     postsCreatedCount: 'postsCreatedCount',
     commentsCreatedCount: 'commentsCreatedCount',
     createdAt: 'createdAt',
@@ -6380,6 +15933,21 @@ export namespace Prisma {
   };
 
   export type AccountScalarFieldEnum = (typeof AccountScalarFieldEnum)[keyof typeof AccountScalarFieldEnum]
+
+
+  export const VerificationScalarFieldEnum: {
+    id: 'id',
+    phoneNumber: 'phoneNumber',
+    code: 'code',
+    codeHash: 'codeHash',
+    attempts: 'attempts',
+    maxAttempts: 'maxAttempts',
+    verifiedAt: 'verifiedAt',
+    expiresAt: 'expiresAt',
+    createdAt: 'createdAt'
+  };
+
+  export type VerificationScalarFieldEnum = (typeof VerificationScalarFieldEnum)[keyof typeof VerificationScalarFieldEnum]
 
 
   export const PageScalarFieldEnum: {
@@ -6391,7 +15959,9 @@ export namespace Prisma {
     avatarUrl: 'avatarUrl',
     isActive: 'isActive',
     isPrimary: 'isPrimary',
+    followersCount: 'followersCount',
     postsCount: 'postsCount',
+    totalTokensEarned: 'totalTokensEarned',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -6407,8 +15977,17 @@ export namespace Prisma {
     contentHash: 'contentHash',
     totalTokensReceived: 'totalTokensReceived',
     uniqueSpendersCount: 'uniqueSpendersCount',
+    peakTokenPercentage: 'peakTokenPercentage',
     queueLevel: 'queueLevel',
     queueEnteredAt: 'queueEnteredAt',
+    lastQueuePromotionAt: 'lastQueuePromotionAt',
+    lastQueueDemotionAt: 'lastQueueDemotionAt',
+    decayRate: 'decayRate',
+    lastDecayAppliedAt: 'lastDecayAppliedAt',
+    lastTokenReceivedAt: 'lastTokenReceivedAt',
+    tokensLostToDecay: 'tokensLostToDecay',
+    lastBoostedAt: 'lastBoostedAt',
+    boostCount: 'boostCount',
     visibilityScore: 'visibilityScore',
     engagementVelocity: 'engagementVelocity',
     commentsCount: 'commentsCount',
@@ -6416,6 +15995,7 @@ export namespace Prisma {
     isEdited: 'isEdited',
     editedAt: 'editedAt',
     deletedAt: 'deletedAt',
+    deletedBy: 'deletedBy',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -6443,12 +16023,114 @@ export namespace Prisma {
   export type CommentScalarFieldEnum = (typeof CommentScalarFieldEnum)[keyof typeof CommentScalarFieldEnum]
 
 
+  export const TokenTransactionScalarFieldEnum: {
+    id: 'id',
+    spenderAccountId: 'spenderAccountId',
+    spenderPageId: 'spenderPageId',
+    targetType: 'targetType',
+    targetId: 'targetId',
+    tokensSpent: 'tokensSpent',
+    tokensToCreator: 'tokensToCreator',
+    tokensToGovernment: 'tokensToGovernment',
+    tokensBurned: 'tokensBurned',
+    recipientAccountId: 'recipientAccountId',
+    recipientPageId: 'recipientPageId',
+    canUnlikeUntil: 'canUnlikeUntil',
+    unlikedAt: 'unlikedAt',
+    createdAt: 'createdAt'
+  };
+
+  export type TokenTransactionScalarFieldEnum = (typeof TokenTransactionScalarFieldEnum)[keyof typeof TokenTransactionScalarFieldEnum]
+
+
+  export const TaxCollectionScalarFieldEnum: {
+    id: 'id',
+    accountId: 'accountId',
+    balanceBefore: 'balanceBefore',
+    taxBracket: 'taxBracket',
+    taxRate: 'taxRate',
+    tokensTaxed: 'tokensTaxed',
+    balanceAfter: 'balanceAfter',
+    collectedAt: 'collectedAt'
+  };
+
+  export type TaxCollectionScalarFieldEnum = (typeof TaxCollectionScalarFieldEnum)[keyof typeof TaxCollectionScalarFieldEnum]
+
+
+  export const StipendDistributionScalarFieldEnum: {
+    id: 'id',
+    accountId: 'accountId',
+    baseStipend: 'baseStipend',
+    engagementBonus: 'engagementBonus',
+    newUserBonus: 'newUserBonus',
+    totalStipend: 'totalStipend',
+    wasActive: 'wasActive',
+    tokensEarnedLastWeek: 'tokensEarnedLastWeek',
+    distributedAt: 'distributedAt'
+  };
+
+  export type StipendDistributionScalarFieldEnum = (typeof StipendDistributionScalarFieldEnum)[keyof typeof StipendDistributionScalarFieldEnum]
+
+
+  export const DecayEventScalarFieldEnum: {
+    id: 'id',
+    postId: 'postId',
+    balanceBefore: 'balanceBefore',
+    decayRate: 'decayRate',
+    tokensDecayed: 'tokensDecayed',
+    balanceAfter: 'balanceAfter',
+    appliedAt: 'appliedAt'
+  };
+
+  export type DecayEventScalarFieldEnum = (typeof DecayEventScalarFieldEnum)[keyof typeof DecayEventScalarFieldEnum]
+
+
+  export const NotificationScalarFieldEnum: {
+    id: 'id',
+    accountId: 'accountId',
+    type: 'type',
+    title: 'title',
+    message: 'message',
+    referenceType: 'referenceType',
+    referenceId: 'referenceId',
+    isRead: 'isRead',
+    readAt: 'readAt',
+    createdAt: 'createdAt'
+  };
+
+  export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
+
+
+  export const AuditLogScalarFieldEnum: {
+    id: 'id',
+    accountId: 'accountId',
+    pageId: 'pageId',
+    action: 'action',
+    entityType: 'entityType',
+    entityId: 'entityId',
+    details: 'details',
+    ipAddress: 'ipAddress',
+    userAgent: 'userAgent',
+    createdAt: 'createdAt'
+  };
+
+  export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
   };
 
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+  export const NullableJsonNullValueInput: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull
+  };
+
+  export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
   export const QueryMode: {
@@ -6465,6 +16147,15 @@ export namespace Prisma {
   };
 
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+  export const JsonNullValueFilter: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull,
+    AnyNull: typeof AnyNull
+  };
+
+  export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
   /**
@@ -6487,20 +16178,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Int'
-   */
-  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-  /**
-   * Reference to a field of type 'Int[]'
-   */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -6511,13 +16188,6 @@ export namespace Prisma {
    * Reference to a field of type 'DateTime[]'
    */
   export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -6536,6 +16206,27 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Int'
+   */
+  export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+  /**
+   * Reference to a field of type 'Int[]'
+   */
+  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
    * Reference to a field of type 'BigInt'
    */
   export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
@@ -6546,6 +16237,20 @@ export namespace Prisma {
    * Reference to a field of type 'BigInt[]'
    */
   export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -6572,9 +16277,19 @@ export namespace Prisma {
     NOT?: AccountWhereInput | AccountWhereInput[]
     id?: StringFilter<"Account"> | string
     phone?: StringFilter<"Account"> | string
-    tokenBalance?: IntFilter<"Account"> | number
+    phoneVerifiedAt?: DateTimeFilter<"Account"> | Date | string
+    tokenBalance?: DecimalFilter<"Account"> | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFilter<"Account"> | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFilter<"Account"> | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: DateTimeNullableFilter<"Account"> | Date | string | null
+    lastStipendReceivedAt?: DateTimeNullableFilter<"Account"> | Date | string | null
+    totalTaxPaid?: DecimalFilter<"Account"> | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFilter<"Account"> | Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: IntFilter<"Account"> | number
     dailyCommentsResetAt?: DateTimeFilter<"Account"> | Date | string
+    lastActiveAt?: DateTimeFilter<"Account"> | Date | string
+    isEarlyAdopter?: BoolFilter<"Account"> | boolean
+    weeksSinceSignup?: IntFilter<"Account"> | number
     postsCreatedCount?: IntFilter<"Account"> | number
     commentsCreatedCount?: IntFilter<"Account"> | number
     createdAt?: DateTimeFilter<"Account"> | Date | string
@@ -6582,14 +16297,31 @@ export namespace Prisma {
     pages?: PageListRelationFilter
     posts?: PostListRelationFilter
     comments?: CommentListRelationFilter
+    spentTransactions?: TokenTransactionListRelationFilter
+    receivedTransactions?: TokenTransactionListRelationFilter
+    taxCollections?: TaxCollectionListRelationFilter
+    stipends?: StipendDistributionListRelationFilter
+    notifications?: NotificationListRelationFilter
+    auditLogs?: AuditLogListRelationFilter
+    deletedPosts?: PostListRelationFilter
   }
 
   export type AccountOrderByWithRelationInput = {
     id?: SortOrder
     phone?: SortOrder
+    phoneVerifiedAt?: SortOrder
     tokenBalance?: SortOrder
+    tokensEarnedLifetime?: SortOrder
+    tokensSpentLifetime?: SortOrder
+    lastTaxCollectedAt?: SortOrderInput | SortOrder
+    lastStipendReceivedAt?: SortOrderInput | SortOrder
+    totalTaxPaid?: SortOrder
+    totalStipendReceived?: SortOrder
     dailyCommentsFreeRemaining?: SortOrder
     dailyCommentsResetAt?: SortOrder
+    lastActiveAt?: SortOrder
+    isEarlyAdopter?: SortOrder
+    weeksSinceSignup?: SortOrder
     postsCreatedCount?: SortOrder
     commentsCreatedCount?: SortOrder
     createdAt?: SortOrder
@@ -6597,6 +16329,13 @@ export namespace Prisma {
     pages?: PageOrderByRelationAggregateInput
     posts?: PostOrderByRelationAggregateInput
     comments?: CommentOrderByRelationAggregateInput
+    spentTransactions?: TokenTransactionOrderByRelationAggregateInput
+    receivedTransactions?: TokenTransactionOrderByRelationAggregateInput
+    taxCollections?: TaxCollectionOrderByRelationAggregateInput
+    stipends?: StipendDistributionOrderByRelationAggregateInput
+    notifications?: NotificationOrderByRelationAggregateInput
+    auditLogs?: AuditLogOrderByRelationAggregateInput
+    deletedPosts?: PostOrderByRelationAggregateInput
   }
 
   export type AccountWhereUniqueInput = Prisma.AtLeast<{
@@ -6605,9 +16344,19 @@ export namespace Prisma {
     AND?: AccountWhereInput | AccountWhereInput[]
     OR?: AccountWhereInput[]
     NOT?: AccountWhereInput | AccountWhereInput[]
-    tokenBalance?: IntFilter<"Account"> | number
+    phoneVerifiedAt?: DateTimeFilter<"Account"> | Date | string
+    tokenBalance?: DecimalFilter<"Account"> | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFilter<"Account"> | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFilter<"Account"> | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: DateTimeNullableFilter<"Account"> | Date | string | null
+    lastStipendReceivedAt?: DateTimeNullableFilter<"Account"> | Date | string | null
+    totalTaxPaid?: DecimalFilter<"Account"> | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFilter<"Account"> | Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: IntFilter<"Account"> | number
     dailyCommentsResetAt?: DateTimeFilter<"Account"> | Date | string
+    lastActiveAt?: DateTimeFilter<"Account"> | Date | string
+    isEarlyAdopter?: BoolFilter<"Account"> | boolean
+    weeksSinceSignup?: IntFilter<"Account"> | number
     postsCreatedCount?: IntFilter<"Account"> | number
     commentsCreatedCount?: IntFilter<"Account"> | number
     createdAt?: DateTimeFilter<"Account"> | Date | string
@@ -6615,14 +16364,31 @@ export namespace Prisma {
     pages?: PageListRelationFilter
     posts?: PostListRelationFilter
     comments?: CommentListRelationFilter
+    spentTransactions?: TokenTransactionListRelationFilter
+    receivedTransactions?: TokenTransactionListRelationFilter
+    taxCollections?: TaxCollectionListRelationFilter
+    stipends?: StipendDistributionListRelationFilter
+    notifications?: NotificationListRelationFilter
+    auditLogs?: AuditLogListRelationFilter
+    deletedPosts?: PostListRelationFilter
   }, "id" | "phone">
 
   export type AccountOrderByWithAggregationInput = {
     id?: SortOrder
     phone?: SortOrder
+    phoneVerifiedAt?: SortOrder
     tokenBalance?: SortOrder
+    tokensEarnedLifetime?: SortOrder
+    tokensSpentLifetime?: SortOrder
+    lastTaxCollectedAt?: SortOrderInput | SortOrder
+    lastStipendReceivedAt?: SortOrderInput | SortOrder
+    totalTaxPaid?: SortOrder
+    totalStipendReceived?: SortOrder
     dailyCommentsFreeRemaining?: SortOrder
     dailyCommentsResetAt?: SortOrder
+    lastActiveAt?: SortOrder
+    isEarlyAdopter?: SortOrder
+    weeksSinceSignup?: SortOrder
     postsCreatedCount?: SortOrder
     commentsCreatedCount?: SortOrder
     createdAt?: SortOrder
@@ -6640,13 +16406,97 @@ export namespace Prisma {
     NOT?: AccountScalarWhereWithAggregatesInput | AccountScalarWhereWithAggregatesInput[]
     id?: StringWithAggregatesFilter<"Account"> | string
     phone?: StringWithAggregatesFilter<"Account"> | string
-    tokenBalance?: IntWithAggregatesFilter<"Account"> | number
+    phoneVerifiedAt?: DateTimeWithAggregatesFilter<"Account"> | Date | string
+    tokenBalance?: DecimalWithAggregatesFilter<"Account"> | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalWithAggregatesFilter<"Account"> | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalWithAggregatesFilter<"Account"> | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: DateTimeNullableWithAggregatesFilter<"Account"> | Date | string | null
+    lastStipendReceivedAt?: DateTimeNullableWithAggregatesFilter<"Account"> | Date | string | null
+    totalTaxPaid?: DecimalWithAggregatesFilter<"Account"> | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalWithAggregatesFilter<"Account"> | Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: IntWithAggregatesFilter<"Account"> | number
     dailyCommentsResetAt?: DateTimeWithAggregatesFilter<"Account"> | Date | string
+    lastActiveAt?: DateTimeWithAggregatesFilter<"Account"> | Date | string
+    isEarlyAdopter?: BoolWithAggregatesFilter<"Account"> | boolean
+    weeksSinceSignup?: IntWithAggregatesFilter<"Account"> | number
     postsCreatedCount?: IntWithAggregatesFilter<"Account"> | number
     commentsCreatedCount?: IntWithAggregatesFilter<"Account"> | number
     createdAt?: DateTimeWithAggregatesFilter<"Account"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Account"> | Date | string
+  }
+
+  export type VerificationWhereInput = {
+    AND?: VerificationWhereInput | VerificationWhereInput[]
+    OR?: VerificationWhereInput[]
+    NOT?: VerificationWhereInput | VerificationWhereInput[]
+    id?: StringFilter<"Verification"> | string
+    phoneNumber?: StringFilter<"Verification"> | string
+    code?: StringFilter<"Verification"> | string
+    codeHash?: StringFilter<"Verification"> | string
+    attempts?: IntFilter<"Verification"> | number
+    maxAttempts?: IntFilter<"Verification"> | number
+    verifiedAt?: DateTimeNullableFilter<"Verification"> | Date | string | null
+    expiresAt?: DateTimeFilter<"Verification"> | Date | string
+    createdAt?: DateTimeFilter<"Verification"> | Date | string
+  }
+
+  export type VerificationOrderByWithRelationInput = {
+    id?: SortOrder
+    phoneNumber?: SortOrder
+    code?: SortOrder
+    codeHash?: SortOrder
+    attempts?: SortOrder
+    maxAttempts?: SortOrder
+    verifiedAt?: SortOrderInput | SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type VerificationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: VerificationWhereInput | VerificationWhereInput[]
+    OR?: VerificationWhereInput[]
+    NOT?: VerificationWhereInput | VerificationWhereInput[]
+    phoneNumber?: StringFilter<"Verification"> | string
+    code?: StringFilter<"Verification"> | string
+    codeHash?: StringFilter<"Verification"> | string
+    attempts?: IntFilter<"Verification"> | number
+    maxAttempts?: IntFilter<"Verification"> | number
+    verifiedAt?: DateTimeNullableFilter<"Verification"> | Date | string | null
+    expiresAt?: DateTimeFilter<"Verification"> | Date | string
+    createdAt?: DateTimeFilter<"Verification"> | Date | string
+  }, "id">
+
+  export type VerificationOrderByWithAggregationInput = {
+    id?: SortOrder
+    phoneNumber?: SortOrder
+    code?: SortOrder
+    codeHash?: SortOrder
+    attempts?: SortOrder
+    maxAttempts?: SortOrder
+    verifiedAt?: SortOrderInput | SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+    _count?: VerificationCountOrderByAggregateInput
+    _avg?: VerificationAvgOrderByAggregateInput
+    _max?: VerificationMaxOrderByAggregateInput
+    _min?: VerificationMinOrderByAggregateInput
+    _sum?: VerificationSumOrderByAggregateInput
+  }
+
+  export type VerificationScalarWhereWithAggregatesInput = {
+    AND?: VerificationScalarWhereWithAggregatesInput | VerificationScalarWhereWithAggregatesInput[]
+    OR?: VerificationScalarWhereWithAggregatesInput[]
+    NOT?: VerificationScalarWhereWithAggregatesInput | VerificationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Verification"> | string
+    phoneNumber?: StringWithAggregatesFilter<"Verification"> | string
+    code?: StringWithAggregatesFilter<"Verification"> | string
+    codeHash?: StringWithAggregatesFilter<"Verification"> | string
+    attempts?: IntWithAggregatesFilter<"Verification"> | number
+    maxAttempts?: IntWithAggregatesFilter<"Verification"> | number
+    verifiedAt?: DateTimeNullableWithAggregatesFilter<"Verification"> | Date | string | null
+    expiresAt?: DateTimeWithAggregatesFilter<"Verification"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"Verification"> | Date | string
   }
 
   export type PageWhereInput = {
@@ -6661,12 +16511,17 @@ export namespace Prisma {
     avatarUrl?: StringNullableFilter<"Page"> | string | null
     isActive?: BoolFilter<"Page"> | boolean
     isPrimary?: BoolFilter<"Page"> | boolean
+    followersCount?: IntFilter<"Page"> | number
     postsCount?: IntFilter<"Page"> | number
+    totalTokensEarned?: DecimalFilter<"Page"> | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFilter<"Page"> | Date | string
     updatedAt?: DateTimeFilter<"Page"> | Date | string
     account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     posts?: PostListRelationFilter
     comments?: CommentListRelationFilter
+    spentTransactions?: TokenTransactionListRelationFilter
+    receivedTransactions?: TokenTransactionListRelationFilter
+    auditLogs?: AuditLogListRelationFilter
   }
 
   export type PageOrderByWithRelationInput = {
@@ -6678,12 +16533,17 @@ export namespace Prisma {
     avatarUrl?: SortOrderInput | SortOrder
     isActive?: SortOrder
     isPrimary?: SortOrder
+    followersCount?: SortOrder
     postsCount?: SortOrder
+    totalTokensEarned?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     account?: AccountOrderByWithRelationInput
     posts?: PostOrderByRelationAggregateInput
     comments?: CommentOrderByRelationAggregateInput
+    spentTransactions?: TokenTransactionOrderByRelationAggregateInput
+    receivedTransactions?: TokenTransactionOrderByRelationAggregateInput
+    auditLogs?: AuditLogOrderByRelationAggregateInput
   }
 
   export type PageWhereUniqueInput = Prisma.AtLeast<{
@@ -6698,12 +16558,17 @@ export namespace Prisma {
     avatarUrl?: StringNullableFilter<"Page"> | string | null
     isActive?: BoolFilter<"Page"> | boolean
     isPrimary?: BoolFilter<"Page"> | boolean
+    followersCount?: IntFilter<"Page"> | number
     postsCount?: IntFilter<"Page"> | number
+    totalTokensEarned?: DecimalFilter<"Page"> | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFilter<"Page"> | Date | string
     updatedAt?: DateTimeFilter<"Page"> | Date | string
     account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
     posts?: PostListRelationFilter
     comments?: CommentListRelationFilter
+    spentTransactions?: TokenTransactionListRelationFilter
+    receivedTransactions?: TokenTransactionListRelationFilter
+    auditLogs?: AuditLogListRelationFilter
   }, "id" | "username">
 
   export type PageOrderByWithAggregationInput = {
@@ -6715,7 +16580,9 @@ export namespace Prisma {
     avatarUrl?: SortOrderInput | SortOrder
     isActive?: SortOrder
     isPrimary?: SortOrder
+    followersCount?: SortOrder
     postsCount?: SortOrder
+    totalTokensEarned?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: PageCountOrderByAggregateInput
@@ -6737,7 +16604,9 @@ export namespace Prisma {
     avatarUrl?: StringNullableWithAggregatesFilter<"Page"> | string | null
     isActive?: BoolWithAggregatesFilter<"Page"> | boolean
     isPrimary?: BoolWithAggregatesFilter<"Page"> | boolean
+    followersCount?: IntWithAggregatesFilter<"Page"> | number
     postsCount?: IntWithAggregatesFilter<"Page"> | number
+    totalTokensEarned?: DecimalWithAggregatesFilter<"Page"> | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeWithAggregatesFilter<"Page"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Page"> | Date | string
   }
@@ -6753,8 +16622,17 @@ export namespace Prisma {
     contentHash?: StringNullableFilter<"Post"> | string | null
     totalTokensReceived?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntFilter<"Post"> | number
+    peakTokenPercentage?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
     queueLevel?: IntFilter<"Post"> | number
     queueEnteredAt?: DateTimeFilter<"Post"> | Date | string
+    lastQueuePromotionAt?: DateTimeNullableFilter<"Post"> | Date | string | null
+    lastQueueDemotionAt?: DateTimeNullableFilter<"Post"> | Date | string | null
+    decayRate?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFilter<"Post"> | Date | string
+    lastTokenReceivedAt?: DateTimeNullableFilter<"Post"> | Date | string | null
+    tokensLostToDecay?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: DateTimeNullableFilter<"Post"> | Date | string | null
+    boostCount?: IntFilter<"Post"> | number
     visibilityScore?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
     commentsCount?: IntFilter<"Post"> | number
@@ -6762,11 +16640,14 @@ export namespace Prisma {
     isEdited?: BoolFilter<"Post"> | boolean
     editedAt?: DateTimeNullableFilter<"Post"> | Date | string | null
     deletedAt?: DateTimeNullableFilter<"Post"> | Date | string | null
+    deletedBy?: StringNullableFilter<"Post"> | string | null
     createdAt?: DateTimeFilter<"Post"> | Date | string
     updatedAt?: DateTimeFilter<"Post"> | Date | string
     page?: XOR<PageScalarRelationFilter, PageWhereInput>
     account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+    deleter?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
     comments?: CommentListRelationFilter
+    decayEvents?: DecayEventListRelationFilter
   }
 
   export type PostOrderByWithRelationInput = {
@@ -6777,8 +16658,17 @@ export namespace Prisma {
     contentHash?: SortOrderInput | SortOrder
     totalTokensReceived?: SortOrder
     uniqueSpendersCount?: SortOrder
+    peakTokenPercentage?: SortOrder
     queueLevel?: SortOrder
     queueEnteredAt?: SortOrder
+    lastQueuePromotionAt?: SortOrderInput | SortOrder
+    lastQueueDemotionAt?: SortOrderInput | SortOrder
+    decayRate?: SortOrder
+    lastDecayAppliedAt?: SortOrder
+    lastTokenReceivedAt?: SortOrderInput | SortOrder
+    tokensLostToDecay?: SortOrder
+    lastBoostedAt?: SortOrderInput | SortOrder
+    boostCount?: SortOrder
     visibilityScore?: SortOrder
     engagementVelocity?: SortOrder
     commentsCount?: SortOrder
@@ -6786,11 +16676,14 @@ export namespace Prisma {
     isEdited?: SortOrder
     editedAt?: SortOrderInput | SortOrder
     deletedAt?: SortOrderInput | SortOrder
+    deletedBy?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     page?: PageOrderByWithRelationInput
     account?: AccountOrderByWithRelationInput
+    deleter?: AccountOrderByWithRelationInput
     comments?: CommentOrderByRelationAggregateInput
+    decayEvents?: DecayEventOrderByRelationAggregateInput
   }
 
   export type PostWhereUniqueInput = Prisma.AtLeast<{
@@ -6804,8 +16697,17 @@ export namespace Prisma {
     contentHash?: StringNullableFilter<"Post"> | string | null
     totalTokensReceived?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntFilter<"Post"> | number
+    peakTokenPercentage?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
     queueLevel?: IntFilter<"Post"> | number
     queueEnteredAt?: DateTimeFilter<"Post"> | Date | string
+    lastQueuePromotionAt?: DateTimeNullableFilter<"Post"> | Date | string | null
+    lastQueueDemotionAt?: DateTimeNullableFilter<"Post"> | Date | string | null
+    decayRate?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFilter<"Post"> | Date | string
+    lastTokenReceivedAt?: DateTimeNullableFilter<"Post"> | Date | string | null
+    tokensLostToDecay?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: DateTimeNullableFilter<"Post"> | Date | string | null
+    boostCount?: IntFilter<"Post"> | number
     visibilityScore?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
     commentsCount?: IntFilter<"Post"> | number
@@ -6813,11 +16715,14 @@ export namespace Prisma {
     isEdited?: BoolFilter<"Post"> | boolean
     editedAt?: DateTimeNullableFilter<"Post"> | Date | string | null
     deletedAt?: DateTimeNullableFilter<"Post"> | Date | string | null
+    deletedBy?: StringNullableFilter<"Post"> | string | null
     createdAt?: DateTimeFilter<"Post"> | Date | string
     updatedAt?: DateTimeFilter<"Post"> | Date | string
     page?: XOR<PageScalarRelationFilter, PageWhereInput>
     account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+    deleter?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
     comments?: CommentListRelationFilter
+    decayEvents?: DecayEventListRelationFilter
   }, "id">
 
   export type PostOrderByWithAggregationInput = {
@@ -6828,8 +16733,17 @@ export namespace Prisma {
     contentHash?: SortOrderInput | SortOrder
     totalTokensReceived?: SortOrder
     uniqueSpendersCount?: SortOrder
+    peakTokenPercentage?: SortOrder
     queueLevel?: SortOrder
     queueEnteredAt?: SortOrder
+    lastQueuePromotionAt?: SortOrderInput | SortOrder
+    lastQueueDemotionAt?: SortOrderInput | SortOrder
+    decayRate?: SortOrder
+    lastDecayAppliedAt?: SortOrder
+    lastTokenReceivedAt?: SortOrderInput | SortOrder
+    tokensLostToDecay?: SortOrder
+    lastBoostedAt?: SortOrderInput | SortOrder
+    boostCount?: SortOrder
     visibilityScore?: SortOrder
     engagementVelocity?: SortOrder
     commentsCount?: SortOrder
@@ -6837,6 +16751,7 @@ export namespace Prisma {
     isEdited?: SortOrder
     editedAt?: SortOrderInput | SortOrder
     deletedAt?: SortOrderInput | SortOrder
+    deletedBy?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: PostCountOrderByAggregateInput
@@ -6857,8 +16772,17 @@ export namespace Prisma {
     contentHash?: StringNullableWithAggregatesFilter<"Post"> | string | null
     totalTokensReceived?: DecimalWithAggregatesFilter<"Post"> | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntWithAggregatesFilter<"Post"> | number
+    peakTokenPercentage?: DecimalWithAggregatesFilter<"Post"> | Decimal | DecimalJsLike | number | string
     queueLevel?: IntWithAggregatesFilter<"Post"> | number
     queueEnteredAt?: DateTimeWithAggregatesFilter<"Post"> | Date | string
+    lastQueuePromotionAt?: DateTimeNullableWithAggregatesFilter<"Post"> | Date | string | null
+    lastQueueDemotionAt?: DateTimeNullableWithAggregatesFilter<"Post"> | Date | string | null
+    decayRate?: DecimalWithAggregatesFilter<"Post"> | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeWithAggregatesFilter<"Post"> | Date | string
+    lastTokenReceivedAt?: DateTimeNullableWithAggregatesFilter<"Post"> | Date | string | null
+    tokensLostToDecay?: DecimalWithAggregatesFilter<"Post"> | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: DateTimeNullableWithAggregatesFilter<"Post"> | Date | string | null
+    boostCount?: IntWithAggregatesFilter<"Post"> | number
     visibilityScore?: DecimalWithAggregatesFilter<"Post"> | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalWithAggregatesFilter<"Post"> | Decimal | DecimalJsLike | number | string
     commentsCount?: IntWithAggregatesFilter<"Post"> | number
@@ -6866,6 +16790,7 @@ export namespace Prisma {
     isEdited?: BoolWithAggregatesFilter<"Post"> | boolean
     editedAt?: DateTimeNullableWithAggregatesFilter<"Post"> | Date | string | null
     deletedAt?: DateTimeNullableWithAggregatesFilter<"Post"> | Date | string | null
+    deletedBy?: StringNullableWithAggregatesFilter<"Post"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Post"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Post"> | Date | string
   }
@@ -6984,12 +16909,514 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Comment"> | Date | string
   }
 
+  export type TokenTransactionWhereInput = {
+    AND?: TokenTransactionWhereInput | TokenTransactionWhereInput[]
+    OR?: TokenTransactionWhereInput[]
+    NOT?: TokenTransactionWhereInput | TokenTransactionWhereInput[]
+    id?: StringFilter<"TokenTransaction"> | string
+    spenderAccountId?: StringFilter<"TokenTransaction"> | string
+    spenderPageId?: StringNullableFilter<"TokenTransaction"> | string | null
+    targetType?: StringFilter<"TokenTransaction"> | string
+    targetId?: StringFilter<"TokenTransaction"> | string
+    tokensSpent?: DecimalFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    recipientAccountId?: StringNullableFilter<"TokenTransaction"> | string | null
+    recipientPageId?: StringNullableFilter<"TokenTransaction"> | string | null
+    canUnlikeUntil?: DateTimeFilter<"TokenTransaction"> | Date | string
+    unlikedAt?: DateTimeNullableFilter<"TokenTransaction"> | Date | string | null
+    createdAt?: DateTimeFilter<"TokenTransaction"> | Date | string
+    spenderAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+    spenderPage?: XOR<PageNullableScalarRelationFilter, PageWhereInput> | null
+    recipientAccount?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
+    recipientPage?: XOR<PageNullableScalarRelationFilter, PageWhereInput> | null
+  }
+
+  export type TokenTransactionOrderByWithRelationInput = {
+    id?: SortOrder
+    spenderAccountId?: SortOrder
+    spenderPageId?: SortOrderInput | SortOrder
+    targetType?: SortOrder
+    targetId?: SortOrder
+    tokensSpent?: SortOrder
+    tokensToCreator?: SortOrder
+    tokensToGovernment?: SortOrder
+    tokensBurned?: SortOrder
+    recipientAccountId?: SortOrderInput | SortOrder
+    recipientPageId?: SortOrderInput | SortOrder
+    canUnlikeUntil?: SortOrder
+    unlikedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    spenderAccount?: AccountOrderByWithRelationInput
+    spenderPage?: PageOrderByWithRelationInput
+    recipientAccount?: AccountOrderByWithRelationInput
+    recipientPage?: PageOrderByWithRelationInput
+  }
+
+  export type TokenTransactionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TokenTransactionWhereInput | TokenTransactionWhereInput[]
+    OR?: TokenTransactionWhereInput[]
+    NOT?: TokenTransactionWhereInput | TokenTransactionWhereInput[]
+    spenderAccountId?: StringFilter<"TokenTransaction"> | string
+    spenderPageId?: StringNullableFilter<"TokenTransaction"> | string | null
+    targetType?: StringFilter<"TokenTransaction"> | string
+    targetId?: StringFilter<"TokenTransaction"> | string
+    tokensSpent?: DecimalFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    recipientAccountId?: StringNullableFilter<"TokenTransaction"> | string | null
+    recipientPageId?: StringNullableFilter<"TokenTransaction"> | string | null
+    canUnlikeUntil?: DateTimeFilter<"TokenTransaction"> | Date | string
+    unlikedAt?: DateTimeNullableFilter<"TokenTransaction"> | Date | string | null
+    createdAt?: DateTimeFilter<"TokenTransaction"> | Date | string
+    spenderAccount?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+    spenderPage?: XOR<PageNullableScalarRelationFilter, PageWhereInput> | null
+    recipientAccount?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
+    recipientPage?: XOR<PageNullableScalarRelationFilter, PageWhereInput> | null
+  }, "id">
+
+  export type TokenTransactionOrderByWithAggregationInput = {
+    id?: SortOrder
+    spenderAccountId?: SortOrder
+    spenderPageId?: SortOrderInput | SortOrder
+    targetType?: SortOrder
+    targetId?: SortOrder
+    tokensSpent?: SortOrder
+    tokensToCreator?: SortOrder
+    tokensToGovernment?: SortOrder
+    tokensBurned?: SortOrder
+    recipientAccountId?: SortOrderInput | SortOrder
+    recipientPageId?: SortOrderInput | SortOrder
+    canUnlikeUntil?: SortOrder
+    unlikedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: TokenTransactionCountOrderByAggregateInput
+    _avg?: TokenTransactionAvgOrderByAggregateInput
+    _max?: TokenTransactionMaxOrderByAggregateInput
+    _min?: TokenTransactionMinOrderByAggregateInput
+    _sum?: TokenTransactionSumOrderByAggregateInput
+  }
+
+  export type TokenTransactionScalarWhereWithAggregatesInput = {
+    AND?: TokenTransactionScalarWhereWithAggregatesInput | TokenTransactionScalarWhereWithAggregatesInput[]
+    OR?: TokenTransactionScalarWhereWithAggregatesInput[]
+    NOT?: TokenTransactionScalarWhereWithAggregatesInput | TokenTransactionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TokenTransaction"> | string
+    spenderAccountId?: StringWithAggregatesFilter<"TokenTransaction"> | string
+    spenderPageId?: StringNullableWithAggregatesFilter<"TokenTransaction"> | string | null
+    targetType?: StringWithAggregatesFilter<"TokenTransaction"> | string
+    targetId?: StringWithAggregatesFilter<"TokenTransaction"> | string
+    tokensSpent?: DecimalWithAggregatesFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalWithAggregatesFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalWithAggregatesFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalWithAggregatesFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    recipientAccountId?: StringNullableWithAggregatesFilter<"TokenTransaction"> | string | null
+    recipientPageId?: StringNullableWithAggregatesFilter<"TokenTransaction"> | string | null
+    canUnlikeUntil?: DateTimeWithAggregatesFilter<"TokenTransaction"> | Date | string
+    unlikedAt?: DateTimeNullableWithAggregatesFilter<"TokenTransaction"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"TokenTransaction"> | Date | string
+  }
+
+  export type TaxCollectionWhereInput = {
+    AND?: TaxCollectionWhereInput | TaxCollectionWhereInput[]
+    OR?: TaxCollectionWhereInput[]
+    NOT?: TaxCollectionWhereInput | TaxCollectionWhereInput[]
+    id?: StringFilter<"TaxCollection"> | string
+    accountId?: StringFilter<"TaxCollection"> | string
+    balanceBefore?: DecimalFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    taxBracket?: StringFilter<"TaxCollection"> | string
+    taxRate?: DecimalFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    tokensTaxed?: DecimalFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    collectedAt?: DateTimeFilter<"TaxCollection"> | Date | string
+    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+  }
+
+  export type TaxCollectionOrderByWithRelationInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    balanceBefore?: SortOrder
+    taxBracket?: SortOrder
+    taxRate?: SortOrder
+    tokensTaxed?: SortOrder
+    balanceAfter?: SortOrder
+    collectedAt?: SortOrder
+    account?: AccountOrderByWithRelationInput
+  }
+
+  export type TaxCollectionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: TaxCollectionWhereInput | TaxCollectionWhereInput[]
+    OR?: TaxCollectionWhereInput[]
+    NOT?: TaxCollectionWhereInput | TaxCollectionWhereInput[]
+    accountId?: StringFilter<"TaxCollection"> | string
+    balanceBefore?: DecimalFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    taxBracket?: StringFilter<"TaxCollection"> | string
+    taxRate?: DecimalFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    tokensTaxed?: DecimalFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    collectedAt?: DateTimeFilter<"TaxCollection"> | Date | string
+    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+  }, "id">
+
+  export type TaxCollectionOrderByWithAggregationInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    balanceBefore?: SortOrder
+    taxBracket?: SortOrder
+    taxRate?: SortOrder
+    tokensTaxed?: SortOrder
+    balanceAfter?: SortOrder
+    collectedAt?: SortOrder
+    _count?: TaxCollectionCountOrderByAggregateInput
+    _avg?: TaxCollectionAvgOrderByAggregateInput
+    _max?: TaxCollectionMaxOrderByAggregateInput
+    _min?: TaxCollectionMinOrderByAggregateInput
+    _sum?: TaxCollectionSumOrderByAggregateInput
+  }
+
+  export type TaxCollectionScalarWhereWithAggregatesInput = {
+    AND?: TaxCollectionScalarWhereWithAggregatesInput | TaxCollectionScalarWhereWithAggregatesInput[]
+    OR?: TaxCollectionScalarWhereWithAggregatesInput[]
+    NOT?: TaxCollectionScalarWhereWithAggregatesInput | TaxCollectionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"TaxCollection"> | string
+    accountId?: StringWithAggregatesFilter<"TaxCollection"> | string
+    balanceBefore?: DecimalWithAggregatesFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    taxBracket?: StringWithAggregatesFilter<"TaxCollection"> | string
+    taxRate?: DecimalWithAggregatesFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    tokensTaxed?: DecimalWithAggregatesFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalWithAggregatesFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    collectedAt?: DateTimeWithAggregatesFilter<"TaxCollection"> | Date | string
+  }
+
+  export type StipendDistributionWhereInput = {
+    AND?: StipendDistributionWhereInput | StipendDistributionWhereInput[]
+    OR?: StipendDistributionWhereInput[]
+    NOT?: StipendDistributionWhereInput | StipendDistributionWhereInput[]
+    id?: StringFilter<"StipendDistribution"> | string
+    accountId?: StringFilter<"StipendDistribution"> | string
+    baseStipend?: DecimalFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    engagementBonus?: DecimalFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    newUserBonus?: DecimalFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    totalStipend?: DecimalFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    wasActive?: BoolFilter<"StipendDistribution"> | boolean
+    tokensEarnedLastWeek?: DecimalFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    distributedAt?: DateTimeFilter<"StipendDistribution"> | Date | string
+    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+  }
+
+  export type StipendDistributionOrderByWithRelationInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    baseStipend?: SortOrder
+    engagementBonus?: SortOrder
+    newUserBonus?: SortOrder
+    totalStipend?: SortOrder
+    wasActive?: SortOrder
+    tokensEarnedLastWeek?: SortOrder
+    distributedAt?: SortOrder
+    account?: AccountOrderByWithRelationInput
+  }
+
+  export type StipendDistributionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: StipendDistributionWhereInput | StipendDistributionWhereInput[]
+    OR?: StipendDistributionWhereInput[]
+    NOT?: StipendDistributionWhereInput | StipendDistributionWhereInput[]
+    accountId?: StringFilter<"StipendDistribution"> | string
+    baseStipend?: DecimalFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    engagementBonus?: DecimalFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    newUserBonus?: DecimalFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    totalStipend?: DecimalFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    wasActive?: BoolFilter<"StipendDistribution"> | boolean
+    tokensEarnedLastWeek?: DecimalFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    distributedAt?: DateTimeFilter<"StipendDistribution"> | Date | string
+    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+  }, "id">
+
+  export type StipendDistributionOrderByWithAggregationInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    baseStipend?: SortOrder
+    engagementBonus?: SortOrder
+    newUserBonus?: SortOrder
+    totalStipend?: SortOrder
+    wasActive?: SortOrder
+    tokensEarnedLastWeek?: SortOrder
+    distributedAt?: SortOrder
+    _count?: StipendDistributionCountOrderByAggregateInput
+    _avg?: StipendDistributionAvgOrderByAggregateInput
+    _max?: StipendDistributionMaxOrderByAggregateInput
+    _min?: StipendDistributionMinOrderByAggregateInput
+    _sum?: StipendDistributionSumOrderByAggregateInput
+  }
+
+  export type StipendDistributionScalarWhereWithAggregatesInput = {
+    AND?: StipendDistributionScalarWhereWithAggregatesInput | StipendDistributionScalarWhereWithAggregatesInput[]
+    OR?: StipendDistributionScalarWhereWithAggregatesInput[]
+    NOT?: StipendDistributionScalarWhereWithAggregatesInput | StipendDistributionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"StipendDistribution"> | string
+    accountId?: StringWithAggregatesFilter<"StipendDistribution"> | string
+    baseStipend?: DecimalWithAggregatesFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    engagementBonus?: DecimalWithAggregatesFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    newUserBonus?: DecimalWithAggregatesFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    totalStipend?: DecimalWithAggregatesFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    wasActive?: BoolWithAggregatesFilter<"StipendDistribution"> | boolean
+    tokensEarnedLastWeek?: DecimalWithAggregatesFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    distributedAt?: DateTimeWithAggregatesFilter<"StipendDistribution"> | Date | string
+  }
+
+  export type DecayEventWhereInput = {
+    AND?: DecayEventWhereInput | DecayEventWhereInput[]
+    OR?: DecayEventWhereInput[]
+    NOT?: DecayEventWhereInput | DecayEventWhereInput[]
+    id?: StringFilter<"DecayEvent"> | string
+    postId?: StringFilter<"DecayEvent"> | string
+    balanceBefore?: DecimalFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    decayRate?: DecimalFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    tokensDecayed?: DecimalFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    appliedAt?: DateTimeFilter<"DecayEvent"> | Date | string
+    post?: XOR<PostScalarRelationFilter, PostWhereInput>
+  }
+
+  export type DecayEventOrderByWithRelationInput = {
+    id?: SortOrder
+    postId?: SortOrder
+    balanceBefore?: SortOrder
+    decayRate?: SortOrder
+    tokensDecayed?: SortOrder
+    balanceAfter?: SortOrder
+    appliedAt?: SortOrder
+    post?: PostOrderByWithRelationInput
+  }
+
+  export type DecayEventWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: DecayEventWhereInput | DecayEventWhereInput[]
+    OR?: DecayEventWhereInput[]
+    NOT?: DecayEventWhereInput | DecayEventWhereInput[]
+    postId?: StringFilter<"DecayEvent"> | string
+    balanceBefore?: DecimalFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    decayRate?: DecimalFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    tokensDecayed?: DecimalFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    appliedAt?: DateTimeFilter<"DecayEvent"> | Date | string
+    post?: XOR<PostScalarRelationFilter, PostWhereInput>
+  }, "id">
+
+  export type DecayEventOrderByWithAggregationInput = {
+    id?: SortOrder
+    postId?: SortOrder
+    balanceBefore?: SortOrder
+    decayRate?: SortOrder
+    tokensDecayed?: SortOrder
+    balanceAfter?: SortOrder
+    appliedAt?: SortOrder
+    _count?: DecayEventCountOrderByAggregateInput
+    _avg?: DecayEventAvgOrderByAggregateInput
+    _max?: DecayEventMaxOrderByAggregateInput
+    _min?: DecayEventMinOrderByAggregateInput
+    _sum?: DecayEventSumOrderByAggregateInput
+  }
+
+  export type DecayEventScalarWhereWithAggregatesInput = {
+    AND?: DecayEventScalarWhereWithAggregatesInput | DecayEventScalarWhereWithAggregatesInput[]
+    OR?: DecayEventScalarWhereWithAggregatesInput[]
+    NOT?: DecayEventScalarWhereWithAggregatesInput | DecayEventScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DecayEvent"> | string
+    postId?: StringWithAggregatesFilter<"DecayEvent"> | string
+    balanceBefore?: DecimalWithAggregatesFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    decayRate?: DecimalWithAggregatesFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    tokensDecayed?: DecimalWithAggregatesFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalWithAggregatesFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    appliedAt?: DateTimeWithAggregatesFilter<"DecayEvent"> | Date | string
+  }
+
+  export type NotificationWhereInput = {
+    AND?: NotificationWhereInput | NotificationWhereInput[]
+    OR?: NotificationWhereInput[]
+    NOT?: NotificationWhereInput | NotificationWhereInput[]
+    id?: StringFilter<"Notification"> | string
+    accountId?: StringFilter<"Notification"> | string
+    type?: StringFilter<"Notification"> | string
+    title?: StringFilter<"Notification"> | string
+    message?: StringFilter<"Notification"> | string
+    referenceType?: StringNullableFilter<"Notification"> | string | null
+    referenceId?: StringNullableFilter<"Notification"> | string | null
+    isRead?: BoolFilter<"Notification"> | boolean
+    readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+  }
+
+  export type NotificationOrderByWithRelationInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    referenceType?: SortOrderInput | SortOrder
+    referenceId?: SortOrderInput | SortOrder
+    isRead?: SortOrder
+    readAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    account?: AccountOrderByWithRelationInput
+  }
+
+  export type NotificationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: NotificationWhereInput | NotificationWhereInput[]
+    OR?: NotificationWhereInput[]
+    NOT?: NotificationWhereInput | NotificationWhereInput[]
+    accountId?: StringFilter<"Notification"> | string
+    type?: StringFilter<"Notification"> | string
+    title?: StringFilter<"Notification"> | string
+    message?: StringFilter<"Notification"> | string
+    referenceType?: StringNullableFilter<"Notification"> | string | null
+    referenceId?: StringNullableFilter<"Notification"> | string | null
+    isRead?: BoolFilter<"Notification"> | boolean
+    readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+    account?: XOR<AccountScalarRelationFilter, AccountWhereInput>
+  }, "id">
+
+  export type NotificationOrderByWithAggregationInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    referenceType?: SortOrderInput | SortOrder
+    referenceId?: SortOrderInput | SortOrder
+    isRead?: SortOrder
+    readAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: NotificationCountOrderByAggregateInput
+    _max?: NotificationMaxOrderByAggregateInput
+    _min?: NotificationMinOrderByAggregateInput
+  }
+
+  export type NotificationScalarWhereWithAggregatesInput = {
+    AND?: NotificationScalarWhereWithAggregatesInput | NotificationScalarWhereWithAggregatesInput[]
+    OR?: NotificationScalarWhereWithAggregatesInput[]
+    NOT?: NotificationScalarWhereWithAggregatesInput | NotificationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Notification"> | string
+    accountId?: StringWithAggregatesFilter<"Notification"> | string
+    type?: StringWithAggregatesFilter<"Notification"> | string
+    title?: StringWithAggregatesFilter<"Notification"> | string
+    message?: StringWithAggregatesFilter<"Notification"> | string
+    referenceType?: StringNullableWithAggregatesFilter<"Notification"> | string | null
+    referenceId?: StringNullableWithAggregatesFilter<"Notification"> | string | null
+    isRead?: BoolWithAggregatesFilter<"Notification"> | boolean
+    readAt?: DateTimeNullableWithAggregatesFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"Notification"> | Date | string
+  }
+
+  export type AuditLogWhereInput = {
+    AND?: AuditLogWhereInput | AuditLogWhereInput[]
+    OR?: AuditLogWhereInput[]
+    NOT?: AuditLogWhereInput | AuditLogWhereInput[]
+    id?: BigIntFilter<"AuditLog"> | bigint | number
+    accountId?: StringNullableFilter<"AuditLog"> | string | null
+    pageId?: StringNullableFilter<"AuditLog"> | string | null
+    action?: StringFilter<"AuditLog"> | string
+    entityType?: StringNullableFilter<"AuditLog"> | string | null
+    entityId?: StringNullableFilter<"AuditLog"> | string | null
+    details?: JsonNullableFilter<"AuditLog">
+    ipAddress?: StringNullableFilter<"AuditLog"> | string | null
+    userAgent?: StringNullableFilter<"AuditLog"> | string | null
+    createdAt?: DateTimeFilter<"AuditLog"> | Date | string
+    account?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
+    page?: XOR<PageNullableScalarRelationFilter, PageWhereInput> | null
+  }
+
+  export type AuditLogOrderByWithRelationInput = {
+    id?: SortOrder
+    accountId?: SortOrderInput | SortOrder
+    pageId?: SortOrderInput | SortOrder
+    action?: SortOrder
+    entityType?: SortOrderInput | SortOrder
+    entityId?: SortOrderInput | SortOrder
+    details?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    account?: AccountOrderByWithRelationInput
+    page?: PageOrderByWithRelationInput
+  }
+
+  export type AuditLogWhereUniqueInput = Prisma.AtLeast<{
+    id?: bigint | number
+    AND?: AuditLogWhereInput | AuditLogWhereInput[]
+    OR?: AuditLogWhereInput[]
+    NOT?: AuditLogWhereInput | AuditLogWhereInput[]
+    accountId?: StringNullableFilter<"AuditLog"> | string | null
+    pageId?: StringNullableFilter<"AuditLog"> | string | null
+    action?: StringFilter<"AuditLog"> | string
+    entityType?: StringNullableFilter<"AuditLog"> | string | null
+    entityId?: StringNullableFilter<"AuditLog"> | string | null
+    details?: JsonNullableFilter<"AuditLog">
+    ipAddress?: StringNullableFilter<"AuditLog"> | string | null
+    userAgent?: StringNullableFilter<"AuditLog"> | string | null
+    createdAt?: DateTimeFilter<"AuditLog"> | Date | string
+    account?: XOR<AccountNullableScalarRelationFilter, AccountWhereInput> | null
+    page?: XOR<PageNullableScalarRelationFilter, PageWhereInput> | null
+  }, "id">
+
+  export type AuditLogOrderByWithAggregationInput = {
+    id?: SortOrder
+    accountId?: SortOrderInput | SortOrder
+    pageId?: SortOrderInput | SortOrder
+    action?: SortOrder
+    entityType?: SortOrderInput | SortOrder
+    entityId?: SortOrderInput | SortOrder
+    details?: SortOrderInput | SortOrder
+    ipAddress?: SortOrderInput | SortOrder
+    userAgent?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: AuditLogCountOrderByAggregateInput
+    _avg?: AuditLogAvgOrderByAggregateInput
+    _max?: AuditLogMaxOrderByAggregateInput
+    _min?: AuditLogMinOrderByAggregateInput
+    _sum?: AuditLogSumOrderByAggregateInput
+  }
+
+  export type AuditLogScalarWhereWithAggregatesInput = {
+    AND?: AuditLogScalarWhereWithAggregatesInput | AuditLogScalarWhereWithAggregatesInput[]
+    OR?: AuditLogScalarWhereWithAggregatesInput[]
+    NOT?: AuditLogScalarWhereWithAggregatesInput | AuditLogScalarWhereWithAggregatesInput[]
+    id?: BigIntWithAggregatesFilter<"AuditLog"> | bigint | number
+    accountId?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    pageId?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    action?: StringWithAggregatesFilter<"AuditLog"> | string
+    entityType?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    entityId?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    details?: JsonNullableWithAggregatesFilter<"AuditLog">
+    ipAddress?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    userAgent?: StringNullableWithAggregatesFilter<"AuditLog"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"AuditLog"> | Date | string
+  }
+
   export type AccountCreateInput = {
     id?: string
     phone: string
-    tokenBalance?: number
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: number
     dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
     postsCreatedCount?: number
     commentsCreatedCount?: number
     createdAt?: Date | string
@@ -6997,14 +17424,31 @@ export namespace Prisma {
     pages?: PageCreateNestedManyWithoutAccountInput
     posts?: PostCreateNestedManyWithoutAccountInput
     comments?: CommentCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionCreateNestedManyWithoutAccountInput
+    notifications?: NotificationCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostCreateNestedManyWithoutDeleterInput
   }
 
   export type AccountUncheckedCreateInput = {
     id?: string
     phone: string
-    tokenBalance?: number
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: number
     dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
     postsCreatedCount?: number
     commentsCreatedCount?: number
     createdAt?: Date | string
@@ -7012,14 +17456,31 @@ export namespace Prisma {
     pages?: PageUncheckedCreateNestedManyWithoutAccountInput
     posts?: PostUncheckedCreateNestedManyWithoutAccountInput
     comments?: CommentUncheckedCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionUncheckedCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionUncheckedCreateNestedManyWithoutAccountInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostUncheckedCreateNestedManyWithoutDeleterInput
   }
 
   export type AccountUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
-    tokenBalance?: IntFieldUpdateOperationsInput | number
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
     dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
     postsCreatedCount?: IntFieldUpdateOperationsInput | number
     commentsCreatedCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -7027,14 +17488,31 @@ export namespace Prisma {
     pages?: PageUpdateManyWithoutAccountNestedInput
     posts?: PostUpdateManyWithoutAccountNestedInput
     comments?: CommentUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUpdateManyWithoutDeleterNestedInput
   }
 
   export type AccountUncheckedUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
-    tokenBalance?: IntFieldUpdateOperationsInput | number
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
     dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
     postsCreatedCount?: IntFieldUpdateOperationsInput | number
     commentsCreatedCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -7042,14 +17520,31 @@ export namespace Prisma {
     pages?: PageUncheckedUpdateManyWithoutAccountNestedInput
     posts?: PostUncheckedUpdateManyWithoutAccountNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUncheckedUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUncheckedUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUncheckedUpdateManyWithoutDeleterNestedInput
   }
 
   export type AccountCreateManyInput = {
     id?: string
     phone: string
-    tokenBalance?: number
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: number
     dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
     postsCreatedCount?: number
     commentsCreatedCount?: number
     createdAt?: Date | string
@@ -7059,9 +17554,19 @@ export namespace Prisma {
   export type AccountUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
-    tokenBalance?: IntFieldUpdateOperationsInput | number
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
     dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
     postsCreatedCount?: IntFieldUpdateOperationsInput | number
     commentsCreatedCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -7071,13 +17576,107 @@ export namespace Prisma {
   export type AccountUncheckedUpdateManyInput = {
     id?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
-    tokenBalance?: IntFieldUpdateOperationsInput | number
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
     dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
     postsCreatedCount?: IntFieldUpdateOperationsInput | number
     commentsCreatedCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VerificationCreateInput = {
+    id?: string
+    phoneNumber: string
+    code: string
+    codeHash: string
+    attempts?: number
+    maxAttempts?: number
+    verifiedAt?: Date | string | null
+    expiresAt: Date | string
+    createdAt?: Date | string
+  }
+
+  export type VerificationUncheckedCreateInput = {
+    id?: string
+    phoneNumber: string
+    code: string
+    codeHash: string
+    attempts?: number
+    maxAttempts?: number
+    verifiedAt?: Date | string | null
+    expiresAt: Date | string
+    createdAt?: Date | string
+  }
+
+  export type VerificationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phoneNumber?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    maxAttempts?: IntFieldUpdateOperationsInput | number
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VerificationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phoneNumber?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    maxAttempts?: IntFieldUpdateOperationsInput | number
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VerificationCreateManyInput = {
+    id?: string
+    phoneNumber: string
+    code: string
+    codeHash: string
+    attempts?: number
+    maxAttempts?: number
+    verifiedAt?: Date | string | null
+    expiresAt: Date | string
+    createdAt?: Date | string
+  }
+
+  export type VerificationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phoneNumber?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    maxAttempts?: IntFieldUpdateOperationsInput | number
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type VerificationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phoneNumber?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    codeHash?: StringFieldUpdateOperationsInput | string
+    attempts?: IntFieldUpdateOperationsInput | number
+    maxAttempts?: IntFieldUpdateOperationsInput | number
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type PageCreateInput = {
@@ -7088,12 +17687,17 @@ export namespace Prisma {
     avatarUrl?: string | null
     isActive?: boolean
     isPrimary?: boolean
+    followersCount?: number
     postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
     account: AccountCreateNestedOneWithoutPagesInput
     posts?: PostCreateNestedManyWithoutPageInput
     comments?: CommentCreateNestedManyWithoutPageInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderPageInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientPageInput
+    auditLogs?: AuditLogCreateNestedManyWithoutPageInput
   }
 
   export type PageUncheckedCreateInput = {
@@ -7105,11 +17709,16 @@ export namespace Prisma {
     avatarUrl?: string | null
     isActive?: boolean
     isPrimary?: boolean
+    followersCount?: number
     postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
     posts?: PostUncheckedCreateNestedManyWithoutPageInput
     comments?: CommentUncheckedCreateNestedManyWithoutPageInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderPageInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientPageInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPageInput
   }
 
   export type PageUpdateInput = {
@@ -7120,12 +17729,17 @@ export namespace Prisma {
     avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
     postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     account?: AccountUpdateOneRequiredWithoutPagesNestedInput
     posts?: PostUpdateManyWithoutPageNestedInput
     comments?: CommentUpdateManyWithoutPageNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderPageNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientPageNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutPageNestedInput
   }
 
   export type PageUncheckedUpdateInput = {
@@ -7137,11 +17751,16 @@ export namespace Prisma {
     avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
     postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     posts?: PostUncheckedUpdateManyWithoutPageNestedInput
     comments?: CommentUncheckedUpdateManyWithoutPageNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderPageNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientPageNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutPageNestedInput
   }
 
   export type PageCreateManyInput = {
@@ -7153,7 +17772,9 @@ export namespace Prisma {
     avatarUrl?: string | null
     isActive?: boolean
     isPrimary?: boolean
+    followersCount?: number
     postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -7166,7 +17787,9 @@ export namespace Prisma {
     avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
     postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -7180,7 +17803,9 @@ export namespace Prisma {
     avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
     postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -7191,8 +17816,17 @@ export namespace Prisma {
     contentHash?: string | null
     totalTokensReceived?: Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
     queueLevel?: number
     queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
     visibilityScore?: Decimal | DecimalJsLike | number | string
     engagementVelocity?: Decimal | DecimalJsLike | number | string
     commentsCount?: number
@@ -7204,7 +17838,9 @@ export namespace Prisma {
     updatedAt?: Date | string
     page: PageCreateNestedOneWithoutPostsInput
     account: AccountCreateNestedOneWithoutPostsInput
+    deleter?: AccountCreateNestedOneWithoutDeletedPostsInput
     comments?: CommentCreateNestedManyWithoutPostInput
+    decayEvents?: DecayEventCreateNestedManyWithoutPostInput
   }
 
   export type PostUncheckedCreateInput = {
@@ -7215,8 +17851,17 @@ export namespace Prisma {
     contentHash?: string | null
     totalTokensReceived?: Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
     queueLevel?: number
     queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
     visibilityScore?: Decimal | DecimalJsLike | number | string
     engagementVelocity?: Decimal | DecimalJsLike | number | string
     commentsCount?: number
@@ -7224,9 +17869,11 @@ export namespace Prisma {
     isEdited?: boolean
     editedAt?: Date | string | null
     deletedAt?: Date | string | null
+    deletedBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     comments?: CommentUncheckedCreateNestedManyWithoutPostInput
+    decayEvents?: DecayEventUncheckedCreateNestedManyWithoutPostInput
   }
 
   export type PostUpdateInput = {
@@ -7235,8 +17882,17 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     queueLevel?: IntFieldUpdateOperationsInput | number
     queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
     visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commentsCount?: IntFieldUpdateOperationsInput | number
@@ -7248,7 +17904,9 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     page?: PageUpdateOneRequiredWithoutPostsNestedInput
     account?: AccountUpdateOneRequiredWithoutPostsNestedInput
+    deleter?: AccountUpdateOneWithoutDeletedPostsNestedInput
     comments?: CommentUpdateManyWithoutPostNestedInput
+    decayEvents?: DecayEventUpdateManyWithoutPostNestedInput
   }
 
   export type PostUncheckedUpdateInput = {
@@ -7259,8 +17917,17 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     queueLevel?: IntFieldUpdateOperationsInput | number
     queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
     visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commentsCount?: IntFieldUpdateOperationsInput | number
@@ -7268,9 +17935,11 @@ export namespace Prisma {
     isEdited?: BoolFieldUpdateOperationsInput | boolean
     editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     comments?: CommentUncheckedUpdateManyWithoutPostNestedInput
+    decayEvents?: DecayEventUncheckedUpdateManyWithoutPostNestedInput
   }
 
   export type PostCreateManyInput = {
@@ -7281,8 +17950,17 @@ export namespace Prisma {
     contentHash?: string | null
     totalTokensReceived?: Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
     queueLevel?: number
     queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
     visibilityScore?: Decimal | DecimalJsLike | number | string
     engagementVelocity?: Decimal | DecimalJsLike | number | string
     commentsCount?: number
@@ -7290,6 +17968,7 @@ export namespace Prisma {
     isEdited?: boolean
     editedAt?: Date | string | null
     deletedAt?: Date | string | null
+    deletedBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -7300,8 +17979,17 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     queueLevel?: IntFieldUpdateOperationsInput | number
     queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
     visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commentsCount?: IntFieldUpdateOperationsInput | number
@@ -7321,8 +18009,17 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     queueLevel?: IntFieldUpdateOperationsInput | number
     queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
     visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commentsCount?: IntFieldUpdateOperationsInput | number
@@ -7330,6 +18027,7 @@ export namespace Prisma {
     isEdited?: BoolFieldUpdateOperationsInput | boolean
     editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -7453,6 +18151,528 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type TokenTransactionCreateInput = {
+    id?: string
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal | DecimalJsLike | number | string
+    tokensToCreator: Decimal | DecimalJsLike | number | string
+    tokensToGovernment: Decimal | DecimalJsLike | number | string
+    tokensBurned: Decimal | DecimalJsLike | number | string
+    canUnlikeUntil: Date | string
+    unlikedAt?: Date | string | null
+    createdAt?: Date | string
+    spenderAccount: AccountCreateNestedOneWithoutSpentTransactionsInput
+    spenderPage?: PageCreateNestedOneWithoutSpentTransactionsInput
+    recipientAccount?: AccountCreateNestedOneWithoutReceivedTransactionsInput
+    recipientPage?: PageCreateNestedOneWithoutReceivedTransactionsInput
+  }
+
+  export type TokenTransactionUncheckedCreateInput = {
+    id?: string
+    spenderAccountId: string
+    spenderPageId?: string | null
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal | DecimalJsLike | number | string
+    tokensToCreator: Decimal | DecimalJsLike | number | string
+    tokensToGovernment: Decimal | DecimalJsLike | number | string
+    tokensBurned: Decimal | DecimalJsLike | number | string
+    recipientAccountId?: string | null
+    recipientPageId?: string | null
+    canUnlikeUntil: Date | string
+    unlikedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type TokenTransactionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    spenderAccount?: AccountUpdateOneRequiredWithoutSpentTransactionsNestedInput
+    spenderPage?: PageUpdateOneWithoutSpentTransactionsNestedInput
+    recipientAccount?: AccountUpdateOneWithoutReceivedTransactionsNestedInput
+    recipientPage?: PageUpdateOneWithoutReceivedTransactionsNestedInput
+  }
+
+  export type TokenTransactionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    spenderAccountId?: StringFieldUpdateOperationsInput | string
+    spenderPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    recipientAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TokenTransactionCreateManyInput = {
+    id?: string
+    spenderAccountId: string
+    spenderPageId?: string | null
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal | DecimalJsLike | number | string
+    tokensToCreator: Decimal | DecimalJsLike | number | string
+    tokensToGovernment: Decimal | DecimalJsLike | number | string
+    tokensBurned: Decimal | DecimalJsLike | number | string
+    recipientAccountId?: string | null
+    recipientPageId?: string | null
+    canUnlikeUntil: Date | string
+    unlikedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type TokenTransactionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TokenTransactionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    spenderAccountId?: StringFieldUpdateOperationsInput | string
+    spenderPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    recipientAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaxCollectionCreateInput = {
+    id?: string
+    balanceBefore: Decimal | DecimalJsLike | number | string
+    taxBracket: string
+    taxRate: Decimal | DecimalJsLike | number | string
+    tokensTaxed: Decimal | DecimalJsLike | number | string
+    balanceAfter: Decimal | DecimalJsLike | number | string
+    collectedAt?: Date | string
+    account: AccountCreateNestedOneWithoutTaxCollectionsInput
+  }
+
+  export type TaxCollectionUncheckedCreateInput = {
+    id?: string
+    accountId: string
+    balanceBefore: Decimal | DecimalJsLike | number | string
+    taxBracket: string
+    taxRate: Decimal | DecimalJsLike | number | string
+    tokensTaxed: Decimal | DecimalJsLike | number | string
+    balanceAfter: Decimal | DecimalJsLike | number | string
+    collectedAt?: Date | string
+  }
+
+  export type TaxCollectionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    balanceBefore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxBracket?: StringFieldUpdateOperationsInput | string
+    taxRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensTaxed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    collectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    account?: AccountUpdateOneRequiredWithoutTaxCollectionsNestedInput
+  }
+
+  export type TaxCollectionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    balanceBefore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxBracket?: StringFieldUpdateOperationsInput | string
+    taxRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensTaxed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    collectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaxCollectionCreateManyInput = {
+    id?: string
+    accountId: string
+    balanceBefore: Decimal | DecimalJsLike | number | string
+    taxBracket: string
+    taxRate: Decimal | DecimalJsLike | number | string
+    tokensTaxed: Decimal | DecimalJsLike | number | string
+    balanceAfter: Decimal | DecimalJsLike | number | string
+    collectedAt?: Date | string
+  }
+
+  export type TaxCollectionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    balanceBefore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxBracket?: StringFieldUpdateOperationsInput | string
+    taxRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensTaxed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    collectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaxCollectionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    balanceBefore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxBracket?: StringFieldUpdateOperationsInput | string
+    taxRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensTaxed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    collectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StipendDistributionCreateInput = {
+    id?: string
+    baseStipend: Decimal | DecimalJsLike | number | string
+    engagementBonus?: Decimal | DecimalJsLike | number | string
+    newUserBonus?: Decimal | DecimalJsLike | number | string
+    totalStipend: Decimal | DecimalJsLike | number | string
+    wasActive: boolean
+    tokensEarnedLastWeek?: Decimal | DecimalJsLike | number | string
+    distributedAt?: Date | string
+    account: AccountCreateNestedOneWithoutStipendsInput
+  }
+
+  export type StipendDistributionUncheckedCreateInput = {
+    id?: string
+    accountId: string
+    baseStipend: Decimal | DecimalJsLike | number | string
+    engagementBonus?: Decimal | DecimalJsLike | number | string
+    newUserBonus?: Decimal | DecimalJsLike | number | string
+    totalStipend: Decimal | DecimalJsLike | number | string
+    wasActive: boolean
+    tokensEarnedLastWeek?: Decimal | DecimalJsLike | number | string
+    distributedAt?: Date | string
+  }
+
+  export type StipendDistributionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    baseStipend?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    engagementBonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newUserBonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipend?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    wasActive?: BoolFieldUpdateOperationsInput | boolean
+    tokensEarnedLastWeek?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    account?: AccountUpdateOneRequiredWithoutStipendsNestedInput
+  }
+
+  export type StipendDistributionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    baseStipend?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    engagementBonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newUserBonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipend?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    wasActive?: BoolFieldUpdateOperationsInput | boolean
+    tokensEarnedLastWeek?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StipendDistributionCreateManyInput = {
+    id?: string
+    accountId: string
+    baseStipend: Decimal | DecimalJsLike | number | string
+    engagementBonus?: Decimal | DecimalJsLike | number | string
+    newUserBonus?: Decimal | DecimalJsLike | number | string
+    totalStipend: Decimal | DecimalJsLike | number | string
+    wasActive: boolean
+    tokensEarnedLastWeek?: Decimal | DecimalJsLike | number | string
+    distributedAt?: Date | string
+  }
+
+  export type StipendDistributionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    baseStipend?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    engagementBonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newUserBonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipend?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    wasActive?: BoolFieldUpdateOperationsInput | boolean
+    tokensEarnedLastWeek?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StipendDistributionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    baseStipend?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    engagementBonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newUserBonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipend?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    wasActive?: BoolFieldUpdateOperationsInput | boolean
+    tokensEarnedLastWeek?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DecayEventCreateInput = {
+    id?: string
+    balanceBefore: Decimal | DecimalJsLike | number | string
+    decayRate: Decimal | DecimalJsLike | number | string
+    tokensDecayed: Decimal | DecimalJsLike | number | string
+    balanceAfter: Decimal | DecimalJsLike | number | string
+    appliedAt?: Date | string
+    post: PostCreateNestedOneWithoutDecayEventsInput
+  }
+
+  export type DecayEventUncheckedCreateInput = {
+    id?: string
+    postId: string
+    balanceBefore: Decimal | DecimalJsLike | number | string
+    decayRate: Decimal | DecimalJsLike | number | string
+    tokensDecayed: Decimal | DecimalJsLike | number | string
+    balanceAfter: Decimal | DecimalJsLike | number | string
+    appliedAt?: Date | string
+  }
+
+  export type DecayEventUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    balanceBefore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensDecayed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    appliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    post?: PostUpdateOneRequiredWithoutDecayEventsNestedInput
+  }
+
+  export type DecayEventUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    postId?: StringFieldUpdateOperationsInput | string
+    balanceBefore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensDecayed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    appliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DecayEventCreateManyInput = {
+    id?: string
+    postId: string
+    balanceBefore: Decimal | DecimalJsLike | number | string
+    decayRate: Decimal | DecimalJsLike | number | string
+    tokensDecayed: Decimal | DecimalJsLike | number | string
+    balanceAfter: Decimal | DecimalJsLike | number | string
+    appliedAt?: Date | string
+  }
+
+  export type DecayEventUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    balanceBefore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensDecayed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    appliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DecayEventUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    postId?: StringFieldUpdateOperationsInput | string
+    balanceBefore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensDecayed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    appliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationCreateInput = {
+    id?: string
+    type: string
+    title: string
+    message: string
+    referenceType?: string | null
+    referenceId?: string | null
+    isRead?: boolean
+    readAt?: Date | string | null
+    createdAt?: Date | string
+    account: AccountCreateNestedOneWithoutNotificationsInput
+  }
+
+  export type NotificationUncheckedCreateInput = {
+    id?: string
+    accountId: string
+    type: string
+    title: string
+    message: string
+    referenceType?: string | null
+    referenceId?: string | null
+    isRead?: boolean
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    referenceType?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    account?: AccountUpdateOneRequiredWithoutNotificationsNestedInput
+  }
+
+  export type NotificationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    referenceType?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationCreateManyInput = {
+    id?: string
+    accountId: string
+    type: string
+    title: string
+    message: string
+    referenceType?: string | null
+    referenceId?: string | null
+    isRead?: boolean
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    referenceType?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    referenceType?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuditLogCreateInput = {
+    id?: bigint | number
+    action: string
+    entityType?: string | null
+    entityId?: string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+    account?: AccountCreateNestedOneWithoutAuditLogsInput
+    page?: PageCreateNestedOneWithoutAuditLogsInput
+  }
+
+  export type AuditLogUncheckedCreateInput = {
+    id?: bigint | number
+    accountId?: string | null
+    pageId?: string | null
+    action: string
+    entityType?: string | null
+    entityId?: string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AuditLogUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    action?: StringFieldUpdateOperationsInput | string
+    entityType?: NullableStringFieldUpdateOperationsInput | string | null
+    entityId?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    account?: AccountUpdateOneWithoutAuditLogsNestedInput
+    page?: PageUpdateOneWithoutAuditLogsNestedInput
+  }
+
+  export type AuditLogUncheckedUpdateInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    pageId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    entityType?: NullableStringFieldUpdateOperationsInput | string | null
+    entityId?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuditLogCreateManyInput = {
+    id?: bigint | number
+    accountId?: string | null
+    pageId?: string | null
+    action: string
+    entityType?: string | null
+    entityId?: string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AuditLogUpdateManyMutationInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    action?: StringFieldUpdateOperationsInput | string
+    entityType?: NullableStringFieldUpdateOperationsInput | string | null
+    entityId?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuditLogUncheckedUpdateManyInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    pageId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    entityType?: NullableStringFieldUpdateOperationsInput | string | null
+    entityId?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -7468,6 +18688,39 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
+  export type DateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type DecimalFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -7479,15 +18732,9 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
-  export type DateTimeFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
   export type PageListRelationFilter = {
@@ -7508,6 +18755,41 @@ export namespace Prisma {
     none?: CommentWhereInput
   }
 
+  export type TokenTransactionListRelationFilter = {
+    every?: TokenTransactionWhereInput
+    some?: TokenTransactionWhereInput
+    none?: TokenTransactionWhereInput
+  }
+
+  export type TaxCollectionListRelationFilter = {
+    every?: TaxCollectionWhereInput
+    some?: TaxCollectionWhereInput
+    none?: TaxCollectionWhereInput
+  }
+
+  export type StipendDistributionListRelationFilter = {
+    every?: StipendDistributionWhereInput
+    some?: StipendDistributionWhereInput
+    none?: StipendDistributionWhereInput
+  }
+
+  export type NotificationListRelationFilter = {
+    every?: NotificationWhereInput
+    some?: NotificationWhereInput
+    none?: NotificationWhereInput
+  }
+
+  export type AuditLogListRelationFilter = {
+    every?: AuditLogWhereInput
+    some?: AuditLogWhereInput
+    none?: AuditLogWhereInput
+  }
+
+  export type SortOrderInput = {
+    sort: SortOrder
+    nulls?: NullsOrder
+  }
+
   export type PageOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -7520,12 +18802,42 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type TokenTransactionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type TaxCollectionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type StipendDistributionOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type NotificationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type AuditLogOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type AccountCountOrderByAggregateInput = {
     id?: SortOrder
     phone?: SortOrder
+    phoneVerifiedAt?: SortOrder
     tokenBalance?: SortOrder
+    tokensEarnedLifetime?: SortOrder
+    tokensSpentLifetime?: SortOrder
+    lastTaxCollectedAt?: SortOrder
+    lastStipendReceivedAt?: SortOrder
+    totalTaxPaid?: SortOrder
+    totalStipendReceived?: SortOrder
     dailyCommentsFreeRemaining?: SortOrder
     dailyCommentsResetAt?: SortOrder
+    lastActiveAt?: SortOrder
+    isEarlyAdopter?: SortOrder
+    weeksSinceSignup?: SortOrder
     postsCreatedCount?: SortOrder
     commentsCreatedCount?: SortOrder
     createdAt?: SortOrder
@@ -7534,7 +18846,12 @@ export namespace Prisma {
 
   export type AccountAvgOrderByAggregateInput = {
     tokenBalance?: SortOrder
+    tokensEarnedLifetime?: SortOrder
+    tokensSpentLifetime?: SortOrder
+    totalTaxPaid?: SortOrder
+    totalStipendReceived?: SortOrder
     dailyCommentsFreeRemaining?: SortOrder
+    weeksSinceSignup?: SortOrder
     postsCreatedCount?: SortOrder
     commentsCreatedCount?: SortOrder
   }
@@ -7542,9 +18859,19 @@ export namespace Prisma {
   export type AccountMaxOrderByAggregateInput = {
     id?: SortOrder
     phone?: SortOrder
+    phoneVerifiedAt?: SortOrder
     tokenBalance?: SortOrder
+    tokensEarnedLifetime?: SortOrder
+    tokensSpentLifetime?: SortOrder
+    lastTaxCollectedAt?: SortOrder
+    lastStipendReceivedAt?: SortOrder
+    totalTaxPaid?: SortOrder
+    totalStipendReceived?: SortOrder
     dailyCommentsFreeRemaining?: SortOrder
     dailyCommentsResetAt?: SortOrder
+    lastActiveAt?: SortOrder
+    isEarlyAdopter?: SortOrder
+    weeksSinceSignup?: SortOrder
     postsCreatedCount?: SortOrder
     commentsCreatedCount?: SortOrder
     createdAt?: SortOrder
@@ -7554,9 +18881,19 @@ export namespace Prisma {
   export type AccountMinOrderByAggregateInput = {
     id?: SortOrder
     phone?: SortOrder
+    phoneVerifiedAt?: SortOrder
     tokenBalance?: SortOrder
+    tokensEarnedLifetime?: SortOrder
+    tokensSpentLifetime?: SortOrder
+    lastTaxCollectedAt?: SortOrder
+    lastStipendReceivedAt?: SortOrder
+    totalTaxPaid?: SortOrder
+    totalStipendReceived?: SortOrder
     dailyCommentsFreeRemaining?: SortOrder
     dailyCommentsResetAt?: SortOrder
+    lastActiveAt?: SortOrder
+    isEarlyAdopter?: SortOrder
+    weeksSinceSignup?: SortOrder
     postsCreatedCount?: SortOrder
     commentsCreatedCount?: SortOrder
     createdAt?: SortOrder
@@ -7565,7 +18902,12 @@ export namespace Prisma {
 
   export type AccountSumOrderByAggregateInput = {
     tokenBalance?: SortOrder
+    tokensEarnedLifetime?: SortOrder
+    tokensSpentLifetime?: SortOrder
+    totalTaxPaid?: SortOrder
+    totalStipendReceived?: SortOrder
     dailyCommentsFreeRemaining?: SortOrder
+    weeksSinceSignup?: SortOrder
     postsCreatedCount?: SortOrder
     commentsCreatedCount?: SortOrder
   }
@@ -7588,6 +18930,50 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
+  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedDecimalFilter<$PrismaModel>
+    _sum?: NestedDecimalFilter<$PrismaModel>
+    _min?: NestedDecimalFilter<$PrismaModel>
+    _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -7604,18 +18990,58 @@ export namespace Prisma {
     _max?: NestedIntFilter<$PrismaModel>
   }
 
-  export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
+  export type VerificationCountOrderByAggregateInput = {
+    id?: SortOrder
+    phoneNumber?: SortOrder
+    code?: SortOrder
+    codeHash?: SortOrder
+    attempts?: SortOrder
+    maxAttempts?: SortOrder
+    verifiedAt?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type VerificationAvgOrderByAggregateInput = {
+    attempts?: SortOrder
+    maxAttempts?: SortOrder
+  }
+
+  export type VerificationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    phoneNumber?: SortOrder
+    code?: SortOrder
+    codeHash?: SortOrder
+    attempts?: SortOrder
+    maxAttempts?: SortOrder
+    verifiedAt?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type VerificationMinOrderByAggregateInput = {
+    id?: SortOrder
+    phoneNumber?: SortOrder
+    code?: SortOrder
+    codeHash?: SortOrder
+    attempts?: SortOrder
+    maxAttempts?: SortOrder
+    verifiedAt?: SortOrder
+    expiresAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type VerificationSumOrderByAggregateInput = {
+    attempts?: SortOrder
+    maxAttempts?: SortOrder
   }
 
   export type StringNullableFilter<$PrismaModel = never> = {
@@ -7633,19 +19059,9 @@ export namespace Prisma {
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
   export type AccountScalarRelationFilter = {
     is?: AccountWhereInput
     isNot?: AccountWhereInput
-  }
-
-  export type SortOrderInput = {
-    sort: SortOrder
-    nulls?: NullsOrder
   }
 
   export type PageCountOrderByAggregateInput = {
@@ -7657,13 +19073,17 @@ export namespace Prisma {
     avatarUrl?: SortOrder
     isActive?: SortOrder
     isPrimary?: SortOrder
+    followersCount?: SortOrder
     postsCount?: SortOrder
+    totalTokensEarned?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type PageAvgOrderByAggregateInput = {
+    followersCount?: SortOrder
     postsCount?: SortOrder
+    totalTokensEarned?: SortOrder
   }
 
   export type PageMaxOrderByAggregateInput = {
@@ -7675,7 +19095,9 @@ export namespace Prisma {
     avatarUrl?: SortOrder
     isActive?: SortOrder
     isPrimary?: SortOrder
+    followersCount?: SortOrder
     postsCount?: SortOrder
+    totalTokensEarned?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -7689,13 +19111,17 @@ export namespace Prisma {
     avatarUrl?: SortOrder
     isActive?: SortOrder
     isPrimary?: SortOrder
+    followersCount?: SortOrder
     postsCount?: SortOrder
+    totalTokensEarned?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
 
   export type PageSumOrderByAggregateInput = {
+    followersCount?: SortOrder
     postsCount?: SortOrder
+    totalTokensEarned?: SortOrder
   }
 
   export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -7716,25 +19142,6 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
-  }
-
-  export type DecimalFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
-  }
-
   export type BigIntFilter<$PrismaModel = never> = {
     equals?: bigint | number | BigIntFieldRefInput<$PrismaModel>
     in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
@@ -7746,20 +19153,24 @@ export namespace Prisma {
     not?: NestedBigIntFilter<$PrismaModel> | bigint | number
   }
 
-  export type DateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
   export type PageScalarRelationFilter = {
     is?: PageWhereInput
     isNot?: PageWhereInput
+  }
+
+  export type AccountNullableScalarRelationFilter = {
+    is?: AccountWhereInput | null
+    isNot?: AccountWhereInput | null
+  }
+
+  export type DecayEventListRelationFilter = {
+    every?: DecayEventWhereInput
+    some?: DecayEventWhereInput
+    none?: DecayEventWhereInput
+  }
+
+  export type DecayEventOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type PostCountOrderByAggregateInput = {
@@ -7770,8 +19181,17 @@ export namespace Prisma {
     contentHash?: SortOrder
     totalTokensReceived?: SortOrder
     uniqueSpendersCount?: SortOrder
+    peakTokenPercentage?: SortOrder
     queueLevel?: SortOrder
     queueEnteredAt?: SortOrder
+    lastQueuePromotionAt?: SortOrder
+    lastQueueDemotionAt?: SortOrder
+    decayRate?: SortOrder
+    lastDecayAppliedAt?: SortOrder
+    lastTokenReceivedAt?: SortOrder
+    tokensLostToDecay?: SortOrder
+    lastBoostedAt?: SortOrder
+    boostCount?: SortOrder
     visibilityScore?: SortOrder
     engagementVelocity?: SortOrder
     commentsCount?: SortOrder
@@ -7779,6 +19199,7 @@ export namespace Prisma {
     isEdited?: SortOrder
     editedAt?: SortOrder
     deletedAt?: SortOrder
+    deletedBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -7786,7 +19207,11 @@ export namespace Prisma {
   export type PostAvgOrderByAggregateInput = {
     totalTokensReceived?: SortOrder
     uniqueSpendersCount?: SortOrder
+    peakTokenPercentage?: SortOrder
     queueLevel?: SortOrder
+    decayRate?: SortOrder
+    tokensLostToDecay?: SortOrder
+    boostCount?: SortOrder
     visibilityScore?: SortOrder
     engagementVelocity?: SortOrder
     commentsCount?: SortOrder
@@ -7801,8 +19226,17 @@ export namespace Prisma {
     contentHash?: SortOrder
     totalTokensReceived?: SortOrder
     uniqueSpendersCount?: SortOrder
+    peakTokenPercentage?: SortOrder
     queueLevel?: SortOrder
     queueEnteredAt?: SortOrder
+    lastQueuePromotionAt?: SortOrder
+    lastQueueDemotionAt?: SortOrder
+    decayRate?: SortOrder
+    lastDecayAppliedAt?: SortOrder
+    lastTokenReceivedAt?: SortOrder
+    tokensLostToDecay?: SortOrder
+    lastBoostedAt?: SortOrder
+    boostCount?: SortOrder
     visibilityScore?: SortOrder
     engagementVelocity?: SortOrder
     commentsCount?: SortOrder
@@ -7810,6 +19244,7 @@ export namespace Prisma {
     isEdited?: SortOrder
     editedAt?: SortOrder
     deletedAt?: SortOrder
+    deletedBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -7822,8 +19257,17 @@ export namespace Prisma {
     contentHash?: SortOrder
     totalTokensReceived?: SortOrder
     uniqueSpendersCount?: SortOrder
+    peakTokenPercentage?: SortOrder
     queueLevel?: SortOrder
     queueEnteredAt?: SortOrder
+    lastQueuePromotionAt?: SortOrder
+    lastQueueDemotionAt?: SortOrder
+    decayRate?: SortOrder
+    lastDecayAppliedAt?: SortOrder
+    lastTokenReceivedAt?: SortOrder
+    tokensLostToDecay?: SortOrder
+    lastBoostedAt?: SortOrder
+    boostCount?: SortOrder
     visibilityScore?: SortOrder
     engagementVelocity?: SortOrder
     commentsCount?: SortOrder
@@ -7831,6 +19275,7 @@ export namespace Prisma {
     isEdited?: SortOrder
     editedAt?: SortOrder
     deletedAt?: SortOrder
+    deletedBy?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -7838,27 +19283,15 @@ export namespace Prisma {
   export type PostSumOrderByAggregateInput = {
     totalTokensReceived?: SortOrder
     uniqueSpendersCount?: SortOrder
+    peakTokenPercentage?: SortOrder
     queueLevel?: SortOrder
+    decayRate?: SortOrder
+    tokensLostToDecay?: SortOrder
+    boostCount?: SortOrder
     visibilityScore?: SortOrder
     engagementVelocity?: SortOrder
     commentsCount?: SortOrder
     viewsCount?: SortOrder
-  }
-
-  export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedDecimalFilter<$PrismaModel>
-    _sum?: NestedDecimalFilter<$PrismaModel>
-    _min?: NestedDecimalFilter<$PrismaModel>
-    _max?: NestedDecimalFilter<$PrismaModel>
   }
 
   export type BigIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -7875,20 +19308,6 @@ export namespace Prisma {
     _sum?: NestedBigIntFilter<$PrismaModel>
     _min?: NestedBigIntFilter<$PrismaModel>
     _max?: NestedBigIntFilter<$PrismaModel>
-  }
-
-  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type PostScalarRelationFilter = {
@@ -7966,6 +19385,352 @@ export namespace Prisma {
     tokenCost?: SortOrder
   }
 
+  export type PageNullableScalarRelationFilter = {
+    is?: PageWhereInput | null
+    isNot?: PageWhereInput | null
+  }
+
+  export type TokenTransactionCountOrderByAggregateInput = {
+    id?: SortOrder
+    spenderAccountId?: SortOrder
+    spenderPageId?: SortOrder
+    targetType?: SortOrder
+    targetId?: SortOrder
+    tokensSpent?: SortOrder
+    tokensToCreator?: SortOrder
+    tokensToGovernment?: SortOrder
+    tokensBurned?: SortOrder
+    recipientAccountId?: SortOrder
+    recipientPageId?: SortOrder
+    canUnlikeUntil?: SortOrder
+    unlikedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type TokenTransactionAvgOrderByAggregateInput = {
+    tokensSpent?: SortOrder
+    tokensToCreator?: SortOrder
+    tokensToGovernment?: SortOrder
+    tokensBurned?: SortOrder
+  }
+
+  export type TokenTransactionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    spenderAccountId?: SortOrder
+    spenderPageId?: SortOrder
+    targetType?: SortOrder
+    targetId?: SortOrder
+    tokensSpent?: SortOrder
+    tokensToCreator?: SortOrder
+    tokensToGovernment?: SortOrder
+    tokensBurned?: SortOrder
+    recipientAccountId?: SortOrder
+    recipientPageId?: SortOrder
+    canUnlikeUntil?: SortOrder
+    unlikedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type TokenTransactionMinOrderByAggregateInput = {
+    id?: SortOrder
+    spenderAccountId?: SortOrder
+    spenderPageId?: SortOrder
+    targetType?: SortOrder
+    targetId?: SortOrder
+    tokensSpent?: SortOrder
+    tokensToCreator?: SortOrder
+    tokensToGovernment?: SortOrder
+    tokensBurned?: SortOrder
+    recipientAccountId?: SortOrder
+    recipientPageId?: SortOrder
+    canUnlikeUntil?: SortOrder
+    unlikedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type TokenTransactionSumOrderByAggregateInput = {
+    tokensSpent?: SortOrder
+    tokensToCreator?: SortOrder
+    tokensToGovernment?: SortOrder
+    tokensBurned?: SortOrder
+  }
+
+  export type TaxCollectionCountOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    balanceBefore?: SortOrder
+    taxBracket?: SortOrder
+    taxRate?: SortOrder
+    tokensTaxed?: SortOrder
+    balanceAfter?: SortOrder
+    collectedAt?: SortOrder
+  }
+
+  export type TaxCollectionAvgOrderByAggregateInput = {
+    balanceBefore?: SortOrder
+    taxRate?: SortOrder
+    tokensTaxed?: SortOrder
+    balanceAfter?: SortOrder
+  }
+
+  export type TaxCollectionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    balanceBefore?: SortOrder
+    taxBracket?: SortOrder
+    taxRate?: SortOrder
+    tokensTaxed?: SortOrder
+    balanceAfter?: SortOrder
+    collectedAt?: SortOrder
+  }
+
+  export type TaxCollectionMinOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    balanceBefore?: SortOrder
+    taxBracket?: SortOrder
+    taxRate?: SortOrder
+    tokensTaxed?: SortOrder
+    balanceAfter?: SortOrder
+    collectedAt?: SortOrder
+  }
+
+  export type TaxCollectionSumOrderByAggregateInput = {
+    balanceBefore?: SortOrder
+    taxRate?: SortOrder
+    tokensTaxed?: SortOrder
+    balanceAfter?: SortOrder
+  }
+
+  export type StipendDistributionCountOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    baseStipend?: SortOrder
+    engagementBonus?: SortOrder
+    newUserBonus?: SortOrder
+    totalStipend?: SortOrder
+    wasActive?: SortOrder
+    tokensEarnedLastWeek?: SortOrder
+    distributedAt?: SortOrder
+  }
+
+  export type StipendDistributionAvgOrderByAggregateInput = {
+    baseStipend?: SortOrder
+    engagementBonus?: SortOrder
+    newUserBonus?: SortOrder
+    totalStipend?: SortOrder
+    tokensEarnedLastWeek?: SortOrder
+  }
+
+  export type StipendDistributionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    baseStipend?: SortOrder
+    engagementBonus?: SortOrder
+    newUserBonus?: SortOrder
+    totalStipend?: SortOrder
+    wasActive?: SortOrder
+    tokensEarnedLastWeek?: SortOrder
+    distributedAt?: SortOrder
+  }
+
+  export type StipendDistributionMinOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    baseStipend?: SortOrder
+    engagementBonus?: SortOrder
+    newUserBonus?: SortOrder
+    totalStipend?: SortOrder
+    wasActive?: SortOrder
+    tokensEarnedLastWeek?: SortOrder
+    distributedAt?: SortOrder
+  }
+
+  export type StipendDistributionSumOrderByAggregateInput = {
+    baseStipend?: SortOrder
+    engagementBonus?: SortOrder
+    newUserBonus?: SortOrder
+    totalStipend?: SortOrder
+    tokensEarnedLastWeek?: SortOrder
+  }
+
+  export type DecayEventCountOrderByAggregateInput = {
+    id?: SortOrder
+    postId?: SortOrder
+    balanceBefore?: SortOrder
+    decayRate?: SortOrder
+    tokensDecayed?: SortOrder
+    balanceAfter?: SortOrder
+    appliedAt?: SortOrder
+  }
+
+  export type DecayEventAvgOrderByAggregateInput = {
+    balanceBefore?: SortOrder
+    decayRate?: SortOrder
+    tokensDecayed?: SortOrder
+    balanceAfter?: SortOrder
+  }
+
+  export type DecayEventMaxOrderByAggregateInput = {
+    id?: SortOrder
+    postId?: SortOrder
+    balanceBefore?: SortOrder
+    decayRate?: SortOrder
+    tokensDecayed?: SortOrder
+    balanceAfter?: SortOrder
+    appliedAt?: SortOrder
+  }
+
+  export type DecayEventMinOrderByAggregateInput = {
+    id?: SortOrder
+    postId?: SortOrder
+    balanceBefore?: SortOrder
+    decayRate?: SortOrder
+    tokensDecayed?: SortOrder
+    balanceAfter?: SortOrder
+    appliedAt?: SortOrder
+  }
+
+  export type DecayEventSumOrderByAggregateInput = {
+    balanceBefore?: SortOrder
+    decayRate?: SortOrder
+    tokensDecayed?: SortOrder
+    balanceAfter?: SortOrder
+  }
+
+  export type NotificationCountOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    referenceType?: SortOrder
+    referenceId?: SortOrder
+    isRead?: SortOrder
+    readAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type NotificationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    referenceType?: SortOrder
+    referenceId?: SortOrder
+    isRead?: SortOrder
+    readAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type NotificationMinOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    type?: SortOrder
+    title?: SortOrder
+    message?: SortOrder
+    referenceType?: SortOrder
+    referenceId?: SortOrder
+    isRead?: SortOrder
+    readAt?: SortOrder
+    createdAt?: SortOrder
+  }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type AuditLogCountOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    pageId?: SortOrder
+    action?: SortOrder
+    entityType?: SortOrder
+    entityId?: SortOrder
+    details?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AuditLogAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type AuditLogMaxOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    pageId?: SortOrder
+    action?: SortOrder
+    entityType?: SortOrder
+    entityId?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AuditLogMinOrderByAggregateInput = {
+    id?: SortOrder
+    accountId?: SortOrder
+    pageId?: SortOrder
+    action?: SortOrder
+    entityType?: SortOrder
+    entityId?: SortOrder
+    ipAddress?: SortOrder
+    userAgent?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type AuditLogSumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
+  }
+
   export type PageCreateNestedManyWithoutAccountInput = {
     create?: XOR<PageCreateWithoutAccountInput, PageUncheckedCreateWithoutAccountInput> | PageCreateWithoutAccountInput[] | PageUncheckedCreateWithoutAccountInput[]
     connectOrCreate?: PageCreateOrConnectWithoutAccountInput | PageCreateOrConnectWithoutAccountInput[]
@@ -7985,6 +19750,55 @@ export namespace Prisma {
     connectOrCreate?: CommentCreateOrConnectWithoutAccountInput | CommentCreateOrConnectWithoutAccountInput[]
     createMany?: CommentCreateManyAccountInputEnvelope
     connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+  }
+
+  export type TokenTransactionCreateNestedManyWithoutSpenderAccountInput = {
+    create?: XOR<TokenTransactionCreateWithoutSpenderAccountInput, TokenTransactionUncheckedCreateWithoutSpenderAccountInput> | TokenTransactionCreateWithoutSpenderAccountInput[] | TokenTransactionUncheckedCreateWithoutSpenderAccountInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutSpenderAccountInput | TokenTransactionCreateOrConnectWithoutSpenderAccountInput[]
+    createMany?: TokenTransactionCreateManySpenderAccountInputEnvelope
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+  }
+
+  export type TokenTransactionCreateNestedManyWithoutRecipientAccountInput = {
+    create?: XOR<TokenTransactionCreateWithoutRecipientAccountInput, TokenTransactionUncheckedCreateWithoutRecipientAccountInput> | TokenTransactionCreateWithoutRecipientAccountInput[] | TokenTransactionUncheckedCreateWithoutRecipientAccountInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutRecipientAccountInput | TokenTransactionCreateOrConnectWithoutRecipientAccountInput[]
+    createMany?: TokenTransactionCreateManyRecipientAccountInputEnvelope
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+  }
+
+  export type TaxCollectionCreateNestedManyWithoutAccountInput = {
+    create?: XOR<TaxCollectionCreateWithoutAccountInput, TaxCollectionUncheckedCreateWithoutAccountInput> | TaxCollectionCreateWithoutAccountInput[] | TaxCollectionUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: TaxCollectionCreateOrConnectWithoutAccountInput | TaxCollectionCreateOrConnectWithoutAccountInput[]
+    createMany?: TaxCollectionCreateManyAccountInputEnvelope
+    connect?: TaxCollectionWhereUniqueInput | TaxCollectionWhereUniqueInput[]
+  }
+
+  export type StipendDistributionCreateNestedManyWithoutAccountInput = {
+    create?: XOR<StipendDistributionCreateWithoutAccountInput, StipendDistributionUncheckedCreateWithoutAccountInput> | StipendDistributionCreateWithoutAccountInput[] | StipendDistributionUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: StipendDistributionCreateOrConnectWithoutAccountInput | StipendDistributionCreateOrConnectWithoutAccountInput[]
+    createMany?: StipendDistributionCreateManyAccountInputEnvelope
+    connect?: StipendDistributionWhereUniqueInput | StipendDistributionWhereUniqueInput[]
+  }
+
+  export type NotificationCreateNestedManyWithoutAccountInput = {
+    create?: XOR<NotificationCreateWithoutAccountInput, NotificationUncheckedCreateWithoutAccountInput> | NotificationCreateWithoutAccountInput[] | NotificationUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutAccountInput | NotificationCreateOrConnectWithoutAccountInput[]
+    createMany?: NotificationCreateManyAccountInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type AuditLogCreateNestedManyWithoutAccountInput = {
+    create?: XOR<AuditLogCreateWithoutAccountInput, AuditLogUncheckedCreateWithoutAccountInput> | AuditLogCreateWithoutAccountInput[] | AuditLogUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutAccountInput | AuditLogCreateOrConnectWithoutAccountInput[]
+    createMany?: AuditLogCreateManyAccountInputEnvelope
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+  }
+
+  export type PostCreateNestedManyWithoutDeleterInput = {
+    create?: XOR<PostCreateWithoutDeleterInput, PostUncheckedCreateWithoutDeleterInput> | PostCreateWithoutDeleterInput[] | PostUncheckedCreateWithoutDeleterInput[]
+    connectOrCreate?: PostCreateOrConnectWithoutDeleterInput | PostCreateOrConnectWithoutDeleterInput[]
+    createMany?: PostCreateManyDeleterInputEnvelope
+    connect?: PostWhereUniqueInput | PostWhereUniqueInput[]
   }
 
   export type PageUncheckedCreateNestedManyWithoutAccountInput = {
@@ -8008,8 +19822,73 @@ export namespace Prisma {
     connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
   }
 
+  export type TokenTransactionUncheckedCreateNestedManyWithoutSpenderAccountInput = {
+    create?: XOR<TokenTransactionCreateWithoutSpenderAccountInput, TokenTransactionUncheckedCreateWithoutSpenderAccountInput> | TokenTransactionCreateWithoutSpenderAccountInput[] | TokenTransactionUncheckedCreateWithoutSpenderAccountInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutSpenderAccountInput | TokenTransactionCreateOrConnectWithoutSpenderAccountInput[]
+    createMany?: TokenTransactionCreateManySpenderAccountInputEnvelope
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+  }
+
+  export type TokenTransactionUncheckedCreateNestedManyWithoutRecipientAccountInput = {
+    create?: XOR<TokenTransactionCreateWithoutRecipientAccountInput, TokenTransactionUncheckedCreateWithoutRecipientAccountInput> | TokenTransactionCreateWithoutRecipientAccountInput[] | TokenTransactionUncheckedCreateWithoutRecipientAccountInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutRecipientAccountInput | TokenTransactionCreateOrConnectWithoutRecipientAccountInput[]
+    createMany?: TokenTransactionCreateManyRecipientAccountInputEnvelope
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+  }
+
+  export type TaxCollectionUncheckedCreateNestedManyWithoutAccountInput = {
+    create?: XOR<TaxCollectionCreateWithoutAccountInput, TaxCollectionUncheckedCreateWithoutAccountInput> | TaxCollectionCreateWithoutAccountInput[] | TaxCollectionUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: TaxCollectionCreateOrConnectWithoutAccountInput | TaxCollectionCreateOrConnectWithoutAccountInput[]
+    createMany?: TaxCollectionCreateManyAccountInputEnvelope
+    connect?: TaxCollectionWhereUniqueInput | TaxCollectionWhereUniqueInput[]
+  }
+
+  export type StipendDistributionUncheckedCreateNestedManyWithoutAccountInput = {
+    create?: XOR<StipendDistributionCreateWithoutAccountInput, StipendDistributionUncheckedCreateWithoutAccountInput> | StipendDistributionCreateWithoutAccountInput[] | StipendDistributionUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: StipendDistributionCreateOrConnectWithoutAccountInput | StipendDistributionCreateOrConnectWithoutAccountInput[]
+    createMany?: StipendDistributionCreateManyAccountInputEnvelope
+    connect?: StipendDistributionWhereUniqueInput | StipendDistributionWhereUniqueInput[]
+  }
+
+  export type NotificationUncheckedCreateNestedManyWithoutAccountInput = {
+    create?: XOR<NotificationCreateWithoutAccountInput, NotificationUncheckedCreateWithoutAccountInput> | NotificationCreateWithoutAccountInput[] | NotificationUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutAccountInput | NotificationCreateOrConnectWithoutAccountInput[]
+    createMany?: NotificationCreateManyAccountInputEnvelope
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+  }
+
+  export type AuditLogUncheckedCreateNestedManyWithoutAccountInput = {
+    create?: XOR<AuditLogCreateWithoutAccountInput, AuditLogUncheckedCreateWithoutAccountInput> | AuditLogCreateWithoutAccountInput[] | AuditLogUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutAccountInput | AuditLogCreateOrConnectWithoutAccountInput[]
+    createMany?: AuditLogCreateManyAccountInputEnvelope
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+  }
+
+  export type PostUncheckedCreateNestedManyWithoutDeleterInput = {
+    create?: XOR<PostCreateWithoutDeleterInput, PostUncheckedCreateWithoutDeleterInput> | PostCreateWithoutDeleterInput[] | PostUncheckedCreateWithoutDeleterInput[]
+    connectOrCreate?: PostCreateOrConnectWithoutDeleterInput | PostCreateOrConnectWithoutDeleterInput[]
+    createMany?: PostCreateManyDeleterInputEnvelope
+    connect?: PostWhereUniqueInput | PostWhereUniqueInput[]
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
+  }
+
+  export type DateTimeFieldUpdateOperationsInput = {
+    set?: Date | string
+  }
+
+  export type DecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
   }
 
   export type IntFieldUpdateOperationsInput = {
@@ -8020,8 +19899,8 @@ export namespace Prisma {
     divide?: number
   }
 
-  export type DateTimeFieldUpdateOperationsInput = {
-    set?: Date | string
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
   }
 
   export type PageUpdateManyWithoutAccountNestedInput = {
@@ -8066,6 +19945,104 @@ export namespace Prisma {
     deleteMany?: CommentScalarWhereInput | CommentScalarWhereInput[]
   }
 
+  export type TokenTransactionUpdateManyWithoutSpenderAccountNestedInput = {
+    create?: XOR<TokenTransactionCreateWithoutSpenderAccountInput, TokenTransactionUncheckedCreateWithoutSpenderAccountInput> | TokenTransactionCreateWithoutSpenderAccountInput[] | TokenTransactionUncheckedCreateWithoutSpenderAccountInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutSpenderAccountInput | TokenTransactionCreateOrConnectWithoutSpenderAccountInput[]
+    upsert?: TokenTransactionUpsertWithWhereUniqueWithoutSpenderAccountInput | TokenTransactionUpsertWithWhereUniqueWithoutSpenderAccountInput[]
+    createMany?: TokenTransactionCreateManySpenderAccountInputEnvelope
+    set?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    disconnect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    delete?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    update?: TokenTransactionUpdateWithWhereUniqueWithoutSpenderAccountInput | TokenTransactionUpdateWithWhereUniqueWithoutSpenderAccountInput[]
+    updateMany?: TokenTransactionUpdateManyWithWhereWithoutSpenderAccountInput | TokenTransactionUpdateManyWithWhereWithoutSpenderAccountInput[]
+    deleteMany?: TokenTransactionScalarWhereInput | TokenTransactionScalarWhereInput[]
+  }
+
+  export type TokenTransactionUpdateManyWithoutRecipientAccountNestedInput = {
+    create?: XOR<TokenTransactionCreateWithoutRecipientAccountInput, TokenTransactionUncheckedCreateWithoutRecipientAccountInput> | TokenTransactionCreateWithoutRecipientAccountInput[] | TokenTransactionUncheckedCreateWithoutRecipientAccountInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutRecipientAccountInput | TokenTransactionCreateOrConnectWithoutRecipientAccountInput[]
+    upsert?: TokenTransactionUpsertWithWhereUniqueWithoutRecipientAccountInput | TokenTransactionUpsertWithWhereUniqueWithoutRecipientAccountInput[]
+    createMany?: TokenTransactionCreateManyRecipientAccountInputEnvelope
+    set?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    disconnect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    delete?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    update?: TokenTransactionUpdateWithWhereUniqueWithoutRecipientAccountInput | TokenTransactionUpdateWithWhereUniqueWithoutRecipientAccountInput[]
+    updateMany?: TokenTransactionUpdateManyWithWhereWithoutRecipientAccountInput | TokenTransactionUpdateManyWithWhereWithoutRecipientAccountInput[]
+    deleteMany?: TokenTransactionScalarWhereInput | TokenTransactionScalarWhereInput[]
+  }
+
+  export type TaxCollectionUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<TaxCollectionCreateWithoutAccountInput, TaxCollectionUncheckedCreateWithoutAccountInput> | TaxCollectionCreateWithoutAccountInput[] | TaxCollectionUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: TaxCollectionCreateOrConnectWithoutAccountInput | TaxCollectionCreateOrConnectWithoutAccountInput[]
+    upsert?: TaxCollectionUpsertWithWhereUniqueWithoutAccountInput | TaxCollectionUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: TaxCollectionCreateManyAccountInputEnvelope
+    set?: TaxCollectionWhereUniqueInput | TaxCollectionWhereUniqueInput[]
+    disconnect?: TaxCollectionWhereUniqueInput | TaxCollectionWhereUniqueInput[]
+    delete?: TaxCollectionWhereUniqueInput | TaxCollectionWhereUniqueInput[]
+    connect?: TaxCollectionWhereUniqueInput | TaxCollectionWhereUniqueInput[]
+    update?: TaxCollectionUpdateWithWhereUniqueWithoutAccountInput | TaxCollectionUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: TaxCollectionUpdateManyWithWhereWithoutAccountInput | TaxCollectionUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: TaxCollectionScalarWhereInput | TaxCollectionScalarWhereInput[]
+  }
+
+  export type StipendDistributionUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<StipendDistributionCreateWithoutAccountInput, StipendDistributionUncheckedCreateWithoutAccountInput> | StipendDistributionCreateWithoutAccountInput[] | StipendDistributionUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: StipendDistributionCreateOrConnectWithoutAccountInput | StipendDistributionCreateOrConnectWithoutAccountInput[]
+    upsert?: StipendDistributionUpsertWithWhereUniqueWithoutAccountInput | StipendDistributionUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: StipendDistributionCreateManyAccountInputEnvelope
+    set?: StipendDistributionWhereUniqueInput | StipendDistributionWhereUniqueInput[]
+    disconnect?: StipendDistributionWhereUniqueInput | StipendDistributionWhereUniqueInput[]
+    delete?: StipendDistributionWhereUniqueInput | StipendDistributionWhereUniqueInput[]
+    connect?: StipendDistributionWhereUniqueInput | StipendDistributionWhereUniqueInput[]
+    update?: StipendDistributionUpdateWithWhereUniqueWithoutAccountInput | StipendDistributionUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: StipendDistributionUpdateManyWithWhereWithoutAccountInput | StipendDistributionUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: StipendDistributionScalarWhereInput | StipendDistributionScalarWhereInput[]
+  }
+
+  export type NotificationUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<NotificationCreateWithoutAccountInput, NotificationUncheckedCreateWithoutAccountInput> | NotificationCreateWithoutAccountInput[] | NotificationUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutAccountInput | NotificationCreateOrConnectWithoutAccountInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutAccountInput | NotificationUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: NotificationCreateManyAccountInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutAccountInput | NotificationUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutAccountInput | NotificationUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
+  export type AuditLogUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<AuditLogCreateWithoutAccountInput, AuditLogUncheckedCreateWithoutAccountInput> | AuditLogCreateWithoutAccountInput[] | AuditLogUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutAccountInput | AuditLogCreateOrConnectWithoutAccountInput[]
+    upsert?: AuditLogUpsertWithWhereUniqueWithoutAccountInput | AuditLogUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: AuditLogCreateManyAccountInputEnvelope
+    set?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    disconnect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    delete?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    update?: AuditLogUpdateWithWhereUniqueWithoutAccountInput | AuditLogUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: AuditLogUpdateManyWithWhereWithoutAccountInput | AuditLogUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: AuditLogScalarWhereInput | AuditLogScalarWhereInput[]
+  }
+
+  export type PostUpdateManyWithoutDeleterNestedInput = {
+    create?: XOR<PostCreateWithoutDeleterInput, PostUncheckedCreateWithoutDeleterInput> | PostCreateWithoutDeleterInput[] | PostUncheckedCreateWithoutDeleterInput[]
+    connectOrCreate?: PostCreateOrConnectWithoutDeleterInput | PostCreateOrConnectWithoutDeleterInput[]
+    upsert?: PostUpsertWithWhereUniqueWithoutDeleterInput | PostUpsertWithWhereUniqueWithoutDeleterInput[]
+    createMany?: PostCreateManyDeleterInputEnvelope
+    set?: PostWhereUniqueInput | PostWhereUniqueInput[]
+    disconnect?: PostWhereUniqueInput | PostWhereUniqueInput[]
+    delete?: PostWhereUniqueInput | PostWhereUniqueInput[]
+    connect?: PostWhereUniqueInput | PostWhereUniqueInput[]
+    update?: PostUpdateWithWhereUniqueWithoutDeleterInput | PostUpdateWithWhereUniqueWithoutDeleterInput[]
+    updateMany?: PostUpdateManyWithWhereWithoutDeleterInput | PostUpdateManyWithWhereWithoutDeleterInput[]
+    deleteMany?: PostScalarWhereInput | PostScalarWhereInput[]
+  }
+
   export type PageUncheckedUpdateManyWithoutAccountNestedInput = {
     create?: XOR<PageCreateWithoutAccountInput, PageUncheckedCreateWithoutAccountInput> | PageCreateWithoutAccountInput[] | PageUncheckedCreateWithoutAccountInput[]
     connectOrCreate?: PageCreateOrConnectWithoutAccountInput | PageCreateOrConnectWithoutAccountInput[]
@@ -8108,6 +20085,104 @@ export namespace Prisma {
     deleteMany?: CommentScalarWhereInput | CommentScalarWhereInput[]
   }
 
+  export type TokenTransactionUncheckedUpdateManyWithoutSpenderAccountNestedInput = {
+    create?: XOR<TokenTransactionCreateWithoutSpenderAccountInput, TokenTransactionUncheckedCreateWithoutSpenderAccountInput> | TokenTransactionCreateWithoutSpenderAccountInput[] | TokenTransactionUncheckedCreateWithoutSpenderAccountInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutSpenderAccountInput | TokenTransactionCreateOrConnectWithoutSpenderAccountInput[]
+    upsert?: TokenTransactionUpsertWithWhereUniqueWithoutSpenderAccountInput | TokenTransactionUpsertWithWhereUniqueWithoutSpenderAccountInput[]
+    createMany?: TokenTransactionCreateManySpenderAccountInputEnvelope
+    set?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    disconnect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    delete?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    update?: TokenTransactionUpdateWithWhereUniqueWithoutSpenderAccountInput | TokenTransactionUpdateWithWhereUniqueWithoutSpenderAccountInput[]
+    updateMany?: TokenTransactionUpdateManyWithWhereWithoutSpenderAccountInput | TokenTransactionUpdateManyWithWhereWithoutSpenderAccountInput[]
+    deleteMany?: TokenTransactionScalarWhereInput | TokenTransactionScalarWhereInput[]
+  }
+
+  export type TokenTransactionUncheckedUpdateManyWithoutRecipientAccountNestedInput = {
+    create?: XOR<TokenTransactionCreateWithoutRecipientAccountInput, TokenTransactionUncheckedCreateWithoutRecipientAccountInput> | TokenTransactionCreateWithoutRecipientAccountInput[] | TokenTransactionUncheckedCreateWithoutRecipientAccountInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutRecipientAccountInput | TokenTransactionCreateOrConnectWithoutRecipientAccountInput[]
+    upsert?: TokenTransactionUpsertWithWhereUniqueWithoutRecipientAccountInput | TokenTransactionUpsertWithWhereUniqueWithoutRecipientAccountInput[]
+    createMany?: TokenTransactionCreateManyRecipientAccountInputEnvelope
+    set?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    disconnect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    delete?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    update?: TokenTransactionUpdateWithWhereUniqueWithoutRecipientAccountInput | TokenTransactionUpdateWithWhereUniqueWithoutRecipientAccountInput[]
+    updateMany?: TokenTransactionUpdateManyWithWhereWithoutRecipientAccountInput | TokenTransactionUpdateManyWithWhereWithoutRecipientAccountInput[]
+    deleteMany?: TokenTransactionScalarWhereInput | TokenTransactionScalarWhereInput[]
+  }
+
+  export type TaxCollectionUncheckedUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<TaxCollectionCreateWithoutAccountInput, TaxCollectionUncheckedCreateWithoutAccountInput> | TaxCollectionCreateWithoutAccountInput[] | TaxCollectionUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: TaxCollectionCreateOrConnectWithoutAccountInput | TaxCollectionCreateOrConnectWithoutAccountInput[]
+    upsert?: TaxCollectionUpsertWithWhereUniqueWithoutAccountInput | TaxCollectionUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: TaxCollectionCreateManyAccountInputEnvelope
+    set?: TaxCollectionWhereUniqueInput | TaxCollectionWhereUniqueInput[]
+    disconnect?: TaxCollectionWhereUniqueInput | TaxCollectionWhereUniqueInput[]
+    delete?: TaxCollectionWhereUniqueInput | TaxCollectionWhereUniqueInput[]
+    connect?: TaxCollectionWhereUniqueInput | TaxCollectionWhereUniqueInput[]
+    update?: TaxCollectionUpdateWithWhereUniqueWithoutAccountInput | TaxCollectionUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: TaxCollectionUpdateManyWithWhereWithoutAccountInput | TaxCollectionUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: TaxCollectionScalarWhereInput | TaxCollectionScalarWhereInput[]
+  }
+
+  export type StipendDistributionUncheckedUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<StipendDistributionCreateWithoutAccountInput, StipendDistributionUncheckedCreateWithoutAccountInput> | StipendDistributionCreateWithoutAccountInput[] | StipendDistributionUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: StipendDistributionCreateOrConnectWithoutAccountInput | StipendDistributionCreateOrConnectWithoutAccountInput[]
+    upsert?: StipendDistributionUpsertWithWhereUniqueWithoutAccountInput | StipendDistributionUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: StipendDistributionCreateManyAccountInputEnvelope
+    set?: StipendDistributionWhereUniqueInput | StipendDistributionWhereUniqueInput[]
+    disconnect?: StipendDistributionWhereUniqueInput | StipendDistributionWhereUniqueInput[]
+    delete?: StipendDistributionWhereUniqueInput | StipendDistributionWhereUniqueInput[]
+    connect?: StipendDistributionWhereUniqueInput | StipendDistributionWhereUniqueInput[]
+    update?: StipendDistributionUpdateWithWhereUniqueWithoutAccountInput | StipendDistributionUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: StipendDistributionUpdateManyWithWhereWithoutAccountInput | StipendDistributionUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: StipendDistributionScalarWhereInput | StipendDistributionScalarWhereInput[]
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<NotificationCreateWithoutAccountInput, NotificationUncheckedCreateWithoutAccountInput> | NotificationCreateWithoutAccountInput[] | NotificationUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: NotificationCreateOrConnectWithoutAccountInput | NotificationCreateOrConnectWithoutAccountInput[]
+    upsert?: NotificationUpsertWithWhereUniqueWithoutAccountInput | NotificationUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: NotificationCreateManyAccountInputEnvelope
+    set?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    disconnect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    delete?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    connect?: NotificationWhereUniqueInput | NotificationWhereUniqueInput[]
+    update?: NotificationUpdateWithWhereUniqueWithoutAccountInput | NotificationUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: NotificationUpdateManyWithWhereWithoutAccountInput | NotificationUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+  }
+
+  export type AuditLogUncheckedUpdateManyWithoutAccountNestedInput = {
+    create?: XOR<AuditLogCreateWithoutAccountInput, AuditLogUncheckedCreateWithoutAccountInput> | AuditLogCreateWithoutAccountInput[] | AuditLogUncheckedCreateWithoutAccountInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutAccountInput | AuditLogCreateOrConnectWithoutAccountInput[]
+    upsert?: AuditLogUpsertWithWhereUniqueWithoutAccountInput | AuditLogUpsertWithWhereUniqueWithoutAccountInput[]
+    createMany?: AuditLogCreateManyAccountInputEnvelope
+    set?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    disconnect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    delete?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    update?: AuditLogUpdateWithWhereUniqueWithoutAccountInput | AuditLogUpdateWithWhereUniqueWithoutAccountInput[]
+    updateMany?: AuditLogUpdateManyWithWhereWithoutAccountInput | AuditLogUpdateManyWithWhereWithoutAccountInput[]
+    deleteMany?: AuditLogScalarWhereInput | AuditLogScalarWhereInput[]
+  }
+
+  export type PostUncheckedUpdateManyWithoutDeleterNestedInput = {
+    create?: XOR<PostCreateWithoutDeleterInput, PostUncheckedCreateWithoutDeleterInput> | PostCreateWithoutDeleterInput[] | PostUncheckedCreateWithoutDeleterInput[]
+    connectOrCreate?: PostCreateOrConnectWithoutDeleterInput | PostCreateOrConnectWithoutDeleterInput[]
+    upsert?: PostUpsertWithWhereUniqueWithoutDeleterInput | PostUpsertWithWhereUniqueWithoutDeleterInput[]
+    createMany?: PostCreateManyDeleterInputEnvelope
+    set?: PostWhereUniqueInput | PostWhereUniqueInput[]
+    disconnect?: PostWhereUniqueInput | PostWhereUniqueInput[]
+    delete?: PostWhereUniqueInput | PostWhereUniqueInput[]
+    connect?: PostWhereUniqueInput | PostWhereUniqueInput[]
+    update?: PostUpdateWithWhereUniqueWithoutDeleterInput | PostUpdateWithWhereUniqueWithoutDeleterInput[]
+    updateMany?: PostUpdateManyWithWhereWithoutDeleterInput | PostUpdateManyWithWhereWithoutDeleterInput[]
+    deleteMany?: PostScalarWhereInput | PostScalarWhereInput[]
+  }
+
   export type AccountCreateNestedOneWithoutPagesInput = {
     create?: XOR<AccountCreateWithoutPagesInput, AccountUncheckedCreateWithoutPagesInput>
     connectOrCreate?: AccountCreateOrConnectWithoutPagesInput
@@ -8128,6 +20203,27 @@ export namespace Prisma {
     connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
   }
 
+  export type TokenTransactionCreateNestedManyWithoutSpenderPageInput = {
+    create?: XOR<TokenTransactionCreateWithoutSpenderPageInput, TokenTransactionUncheckedCreateWithoutSpenderPageInput> | TokenTransactionCreateWithoutSpenderPageInput[] | TokenTransactionUncheckedCreateWithoutSpenderPageInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutSpenderPageInput | TokenTransactionCreateOrConnectWithoutSpenderPageInput[]
+    createMany?: TokenTransactionCreateManySpenderPageInputEnvelope
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+  }
+
+  export type TokenTransactionCreateNestedManyWithoutRecipientPageInput = {
+    create?: XOR<TokenTransactionCreateWithoutRecipientPageInput, TokenTransactionUncheckedCreateWithoutRecipientPageInput> | TokenTransactionCreateWithoutRecipientPageInput[] | TokenTransactionUncheckedCreateWithoutRecipientPageInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutRecipientPageInput | TokenTransactionCreateOrConnectWithoutRecipientPageInput[]
+    createMany?: TokenTransactionCreateManyRecipientPageInputEnvelope
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+  }
+
+  export type AuditLogCreateNestedManyWithoutPageInput = {
+    create?: XOR<AuditLogCreateWithoutPageInput, AuditLogUncheckedCreateWithoutPageInput> | AuditLogCreateWithoutPageInput[] | AuditLogUncheckedCreateWithoutPageInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutPageInput | AuditLogCreateOrConnectWithoutPageInput[]
+    createMany?: AuditLogCreateManyPageInputEnvelope
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+  }
+
   export type PostUncheckedCreateNestedManyWithoutPageInput = {
     create?: XOR<PostCreateWithoutPageInput, PostUncheckedCreateWithoutPageInput> | PostCreateWithoutPageInput[] | PostUncheckedCreateWithoutPageInput[]
     connectOrCreate?: PostCreateOrConnectWithoutPageInput | PostCreateOrConnectWithoutPageInput[]
@@ -8142,12 +20238,29 @@ export namespace Prisma {
     connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
   }
 
-  export type NullableStringFieldUpdateOperationsInput = {
-    set?: string | null
+  export type TokenTransactionUncheckedCreateNestedManyWithoutSpenderPageInput = {
+    create?: XOR<TokenTransactionCreateWithoutSpenderPageInput, TokenTransactionUncheckedCreateWithoutSpenderPageInput> | TokenTransactionCreateWithoutSpenderPageInput[] | TokenTransactionUncheckedCreateWithoutSpenderPageInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutSpenderPageInput | TokenTransactionCreateOrConnectWithoutSpenderPageInput[]
+    createMany?: TokenTransactionCreateManySpenderPageInputEnvelope
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
   }
 
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
+  export type TokenTransactionUncheckedCreateNestedManyWithoutRecipientPageInput = {
+    create?: XOR<TokenTransactionCreateWithoutRecipientPageInput, TokenTransactionUncheckedCreateWithoutRecipientPageInput> | TokenTransactionCreateWithoutRecipientPageInput[] | TokenTransactionUncheckedCreateWithoutRecipientPageInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutRecipientPageInput | TokenTransactionCreateOrConnectWithoutRecipientPageInput[]
+    createMany?: TokenTransactionCreateManyRecipientPageInputEnvelope
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+  }
+
+  export type AuditLogUncheckedCreateNestedManyWithoutPageInput = {
+    create?: XOR<AuditLogCreateWithoutPageInput, AuditLogUncheckedCreateWithoutPageInput> | AuditLogCreateWithoutPageInput[] | AuditLogUncheckedCreateWithoutPageInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutPageInput | AuditLogCreateOrConnectWithoutPageInput[]
+    createMany?: AuditLogCreateManyPageInputEnvelope
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+  }
+
+  export type NullableStringFieldUpdateOperationsInput = {
+    set?: string | null
   }
 
   export type AccountUpdateOneRequiredWithoutPagesNestedInput = {
@@ -8186,6 +20299,48 @@ export namespace Prisma {
     deleteMany?: CommentScalarWhereInput | CommentScalarWhereInput[]
   }
 
+  export type TokenTransactionUpdateManyWithoutSpenderPageNestedInput = {
+    create?: XOR<TokenTransactionCreateWithoutSpenderPageInput, TokenTransactionUncheckedCreateWithoutSpenderPageInput> | TokenTransactionCreateWithoutSpenderPageInput[] | TokenTransactionUncheckedCreateWithoutSpenderPageInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutSpenderPageInput | TokenTransactionCreateOrConnectWithoutSpenderPageInput[]
+    upsert?: TokenTransactionUpsertWithWhereUniqueWithoutSpenderPageInput | TokenTransactionUpsertWithWhereUniqueWithoutSpenderPageInput[]
+    createMany?: TokenTransactionCreateManySpenderPageInputEnvelope
+    set?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    disconnect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    delete?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    update?: TokenTransactionUpdateWithWhereUniqueWithoutSpenderPageInput | TokenTransactionUpdateWithWhereUniqueWithoutSpenderPageInput[]
+    updateMany?: TokenTransactionUpdateManyWithWhereWithoutSpenderPageInput | TokenTransactionUpdateManyWithWhereWithoutSpenderPageInput[]
+    deleteMany?: TokenTransactionScalarWhereInput | TokenTransactionScalarWhereInput[]
+  }
+
+  export type TokenTransactionUpdateManyWithoutRecipientPageNestedInput = {
+    create?: XOR<TokenTransactionCreateWithoutRecipientPageInput, TokenTransactionUncheckedCreateWithoutRecipientPageInput> | TokenTransactionCreateWithoutRecipientPageInput[] | TokenTransactionUncheckedCreateWithoutRecipientPageInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutRecipientPageInput | TokenTransactionCreateOrConnectWithoutRecipientPageInput[]
+    upsert?: TokenTransactionUpsertWithWhereUniqueWithoutRecipientPageInput | TokenTransactionUpsertWithWhereUniqueWithoutRecipientPageInput[]
+    createMany?: TokenTransactionCreateManyRecipientPageInputEnvelope
+    set?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    disconnect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    delete?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    update?: TokenTransactionUpdateWithWhereUniqueWithoutRecipientPageInput | TokenTransactionUpdateWithWhereUniqueWithoutRecipientPageInput[]
+    updateMany?: TokenTransactionUpdateManyWithWhereWithoutRecipientPageInput | TokenTransactionUpdateManyWithWhereWithoutRecipientPageInput[]
+    deleteMany?: TokenTransactionScalarWhereInput | TokenTransactionScalarWhereInput[]
+  }
+
+  export type AuditLogUpdateManyWithoutPageNestedInput = {
+    create?: XOR<AuditLogCreateWithoutPageInput, AuditLogUncheckedCreateWithoutPageInput> | AuditLogCreateWithoutPageInput[] | AuditLogUncheckedCreateWithoutPageInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutPageInput | AuditLogCreateOrConnectWithoutPageInput[]
+    upsert?: AuditLogUpsertWithWhereUniqueWithoutPageInput | AuditLogUpsertWithWhereUniqueWithoutPageInput[]
+    createMany?: AuditLogCreateManyPageInputEnvelope
+    set?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    disconnect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    delete?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    update?: AuditLogUpdateWithWhereUniqueWithoutPageInput | AuditLogUpdateWithWhereUniqueWithoutPageInput[]
+    updateMany?: AuditLogUpdateManyWithWhereWithoutPageInput | AuditLogUpdateManyWithWhereWithoutPageInput[]
+    deleteMany?: AuditLogScalarWhereInput | AuditLogScalarWhereInput[]
+  }
+
   export type PostUncheckedUpdateManyWithoutPageNestedInput = {
     create?: XOR<PostCreateWithoutPageInput, PostUncheckedCreateWithoutPageInput> | PostCreateWithoutPageInput[] | PostUncheckedCreateWithoutPageInput[]
     connectOrCreate?: PostCreateOrConnectWithoutPageInput | PostCreateOrConnectWithoutPageInput[]
@@ -8214,6 +20369,48 @@ export namespace Prisma {
     deleteMany?: CommentScalarWhereInput | CommentScalarWhereInput[]
   }
 
+  export type TokenTransactionUncheckedUpdateManyWithoutSpenderPageNestedInput = {
+    create?: XOR<TokenTransactionCreateWithoutSpenderPageInput, TokenTransactionUncheckedCreateWithoutSpenderPageInput> | TokenTransactionCreateWithoutSpenderPageInput[] | TokenTransactionUncheckedCreateWithoutSpenderPageInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutSpenderPageInput | TokenTransactionCreateOrConnectWithoutSpenderPageInput[]
+    upsert?: TokenTransactionUpsertWithWhereUniqueWithoutSpenderPageInput | TokenTransactionUpsertWithWhereUniqueWithoutSpenderPageInput[]
+    createMany?: TokenTransactionCreateManySpenderPageInputEnvelope
+    set?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    disconnect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    delete?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    update?: TokenTransactionUpdateWithWhereUniqueWithoutSpenderPageInput | TokenTransactionUpdateWithWhereUniqueWithoutSpenderPageInput[]
+    updateMany?: TokenTransactionUpdateManyWithWhereWithoutSpenderPageInput | TokenTransactionUpdateManyWithWhereWithoutSpenderPageInput[]
+    deleteMany?: TokenTransactionScalarWhereInput | TokenTransactionScalarWhereInput[]
+  }
+
+  export type TokenTransactionUncheckedUpdateManyWithoutRecipientPageNestedInput = {
+    create?: XOR<TokenTransactionCreateWithoutRecipientPageInput, TokenTransactionUncheckedCreateWithoutRecipientPageInput> | TokenTransactionCreateWithoutRecipientPageInput[] | TokenTransactionUncheckedCreateWithoutRecipientPageInput[]
+    connectOrCreate?: TokenTransactionCreateOrConnectWithoutRecipientPageInput | TokenTransactionCreateOrConnectWithoutRecipientPageInput[]
+    upsert?: TokenTransactionUpsertWithWhereUniqueWithoutRecipientPageInput | TokenTransactionUpsertWithWhereUniqueWithoutRecipientPageInput[]
+    createMany?: TokenTransactionCreateManyRecipientPageInputEnvelope
+    set?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    disconnect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    delete?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    connect?: TokenTransactionWhereUniqueInput | TokenTransactionWhereUniqueInput[]
+    update?: TokenTransactionUpdateWithWhereUniqueWithoutRecipientPageInput | TokenTransactionUpdateWithWhereUniqueWithoutRecipientPageInput[]
+    updateMany?: TokenTransactionUpdateManyWithWhereWithoutRecipientPageInput | TokenTransactionUpdateManyWithWhereWithoutRecipientPageInput[]
+    deleteMany?: TokenTransactionScalarWhereInput | TokenTransactionScalarWhereInput[]
+  }
+
+  export type AuditLogUncheckedUpdateManyWithoutPageNestedInput = {
+    create?: XOR<AuditLogCreateWithoutPageInput, AuditLogUncheckedCreateWithoutPageInput> | AuditLogCreateWithoutPageInput[] | AuditLogUncheckedCreateWithoutPageInput[]
+    connectOrCreate?: AuditLogCreateOrConnectWithoutPageInput | AuditLogCreateOrConnectWithoutPageInput[]
+    upsert?: AuditLogUpsertWithWhereUniqueWithoutPageInput | AuditLogUpsertWithWhereUniqueWithoutPageInput[]
+    createMany?: AuditLogCreateManyPageInputEnvelope
+    set?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    disconnect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    delete?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    connect?: AuditLogWhereUniqueInput | AuditLogWhereUniqueInput[]
+    update?: AuditLogUpdateWithWhereUniqueWithoutPageInput | AuditLogUpdateWithWhereUniqueWithoutPageInput[]
+    updateMany?: AuditLogUpdateManyWithWhereWithoutPageInput | AuditLogUpdateManyWithWhereWithoutPageInput[]
+    deleteMany?: AuditLogScalarWhereInput | AuditLogScalarWhereInput[]
+  }
+
   export type PageCreateNestedOneWithoutPostsInput = {
     create?: XOR<PageCreateWithoutPostsInput, PageUncheckedCreateWithoutPostsInput>
     connectOrCreate?: PageCreateOrConnectWithoutPostsInput
@@ -8226,11 +20423,24 @@ export namespace Prisma {
     connect?: AccountWhereUniqueInput
   }
 
+  export type AccountCreateNestedOneWithoutDeletedPostsInput = {
+    create?: XOR<AccountCreateWithoutDeletedPostsInput, AccountUncheckedCreateWithoutDeletedPostsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutDeletedPostsInput
+    connect?: AccountWhereUniqueInput
+  }
+
   export type CommentCreateNestedManyWithoutPostInput = {
     create?: XOR<CommentCreateWithoutPostInput, CommentUncheckedCreateWithoutPostInput> | CommentCreateWithoutPostInput[] | CommentUncheckedCreateWithoutPostInput[]
     connectOrCreate?: CommentCreateOrConnectWithoutPostInput | CommentCreateOrConnectWithoutPostInput[]
     createMany?: CommentCreateManyPostInputEnvelope
     connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
+  }
+
+  export type DecayEventCreateNestedManyWithoutPostInput = {
+    create?: XOR<DecayEventCreateWithoutPostInput, DecayEventUncheckedCreateWithoutPostInput> | DecayEventCreateWithoutPostInput[] | DecayEventUncheckedCreateWithoutPostInput[]
+    connectOrCreate?: DecayEventCreateOrConnectWithoutPostInput | DecayEventCreateOrConnectWithoutPostInput[]
+    createMany?: DecayEventCreateManyPostInputEnvelope
+    connect?: DecayEventWhereUniqueInput | DecayEventWhereUniqueInput[]
   }
 
   export type CommentUncheckedCreateNestedManyWithoutPostInput = {
@@ -8240,12 +20450,11 @@ export namespace Prisma {
     connect?: CommentWhereUniqueInput | CommentWhereUniqueInput[]
   }
 
-  export type DecimalFieldUpdateOperationsInput = {
-    set?: Decimal | DecimalJsLike | number | string
-    increment?: Decimal | DecimalJsLike | number | string
-    decrement?: Decimal | DecimalJsLike | number | string
-    multiply?: Decimal | DecimalJsLike | number | string
-    divide?: Decimal | DecimalJsLike | number | string
+  export type DecayEventUncheckedCreateNestedManyWithoutPostInput = {
+    create?: XOR<DecayEventCreateWithoutPostInput, DecayEventUncheckedCreateWithoutPostInput> | DecayEventCreateWithoutPostInput[] | DecayEventUncheckedCreateWithoutPostInput[]
+    connectOrCreate?: DecayEventCreateOrConnectWithoutPostInput | DecayEventCreateOrConnectWithoutPostInput[]
+    createMany?: DecayEventCreateManyPostInputEnvelope
+    connect?: DecayEventWhereUniqueInput | DecayEventWhereUniqueInput[]
   }
 
   export type BigIntFieldUpdateOperationsInput = {
@@ -8254,10 +20463,6 @@ export namespace Prisma {
     decrement?: bigint | number
     multiply?: bigint | number
     divide?: bigint | number
-  }
-
-  export type NullableDateTimeFieldUpdateOperationsInput = {
-    set?: Date | string | null
   }
 
   export type PageUpdateOneRequiredWithoutPostsNestedInput = {
@@ -8276,6 +20481,16 @@ export namespace Prisma {
     update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutPostsInput, AccountUpdateWithoutPostsInput>, AccountUncheckedUpdateWithoutPostsInput>
   }
 
+  export type AccountUpdateOneWithoutDeletedPostsNestedInput = {
+    create?: XOR<AccountCreateWithoutDeletedPostsInput, AccountUncheckedCreateWithoutDeletedPostsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutDeletedPostsInput
+    upsert?: AccountUpsertWithoutDeletedPostsInput
+    disconnect?: AccountWhereInput | boolean
+    delete?: AccountWhereInput | boolean
+    connect?: AccountWhereUniqueInput
+    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutDeletedPostsInput, AccountUpdateWithoutDeletedPostsInput>, AccountUncheckedUpdateWithoutDeletedPostsInput>
+  }
+
   export type CommentUpdateManyWithoutPostNestedInput = {
     create?: XOR<CommentCreateWithoutPostInput, CommentUncheckedCreateWithoutPostInput> | CommentCreateWithoutPostInput[] | CommentUncheckedCreateWithoutPostInput[]
     connectOrCreate?: CommentCreateOrConnectWithoutPostInput | CommentCreateOrConnectWithoutPostInput[]
@@ -8290,6 +20505,20 @@ export namespace Prisma {
     deleteMany?: CommentScalarWhereInput | CommentScalarWhereInput[]
   }
 
+  export type DecayEventUpdateManyWithoutPostNestedInput = {
+    create?: XOR<DecayEventCreateWithoutPostInput, DecayEventUncheckedCreateWithoutPostInput> | DecayEventCreateWithoutPostInput[] | DecayEventUncheckedCreateWithoutPostInput[]
+    connectOrCreate?: DecayEventCreateOrConnectWithoutPostInput | DecayEventCreateOrConnectWithoutPostInput[]
+    upsert?: DecayEventUpsertWithWhereUniqueWithoutPostInput | DecayEventUpsertWithWhereUniqueWithoutPostInput[]
+    createMany?: DecayEventCreateManyPostInputEnvelope
+    set?: DecayEventWhereUniqueInput | DecayEventWhereUniqueInput[]
+    disconnect?: DecayEventWhereUniqueInput | DecayEventWhereUniqueInput[]
+    delete?: DecayEventWhereUniqueInput | DecayEventWhereUniqueInput[]
+    connect?: DecayEventWhereUniqueInput | DecayEventWhereUniqueInput[]
+    update?: DecayEventUpdateWithWhereUniqueWithoutPostInput | DecayEventUpdateWithWhereUniqueWithoutPostInput[]
+    updateMany?: DecayEventUpdateManyWithWhereWithoutPostInput | DecayEventUpdateManyWithWhereWithoutPostInput[]
+    deleteMany?: DecayEventScalarWhereInput | DecayEventScalarWhereInput[]
+  }
+
   export type CommentUncheckedUpdateManyWithoutPostNestedInput = {
     create?: XOR<CommentCreateWithoutPostInput, CommentUncheckedCreateWithoutPostInput> | CommentCreateWithoutPostInput[] | CommentUncheckedCreateWithoutPostInput[]
     connectOrCreate?: CommentCreateOrConnectWithoutPostInput | CommentCreateOrConnectWithoutPostInput[]
@@ -8302,6 +20531,20 @@ export namespace Prisma {
     update?: CommentUpdateWithWhereUniqueWithoutPostInput | CommentUpdateWithWhereUniqueWithoutPostInput[]
     updateMany?: CommentUpdateManyWithWhereWithoutPostInput | CommentUpdateManyWithWhereWithoutPostInput[]
     deleteMany?: CommentScalarWhereInput | CommentScalarWhereInput[]
+  }
+
+  export type DecayEventUncheckedUpdateManyWithoutPostNestedInput = {
+    create?: XOR<DecayEventCreateWithoutPostInput, DecayEventUncheckedCreateWithoutPostInput> | DecayEventCreateWithoutPostInput[] | DecayEventUncheckedCreateWithoutPostInput[]
+    connectOrCreate?: DecayEventCreateOrConnectWithoutPostInput | DecayEventCreateOrConnectWithoutPostInput[]
+    upsert?: DecayEventUpsertWithWhereUniqueWithoutPostInput | DecayEventUpsertWithWhereUniqueWithoutPostInput[]
+    createMany?: DecayEventCreateManyPostInputEnvelope
+    set?: DecayEventWhereUniqueInput | DecayEventWhereUniqueInput[]
+    disconnect?: DecayEventWhereUniqueInput | DecayEventWhereUniqueInput[]
+    delete?: DecayEventWhereUniqueInput | DecayEventWhereUniqueInput[]
+    connect?: DecayEventWhereUniqueInput | DecayEventWhereUniqueInput[]
+    update?: DecayEventUpdateWithWhereUniqueWithoutPostInput | DecayEventUpdateWithWhereUniqueWithoutPostInput[]
+    updateMany?: DecayEventUpdateManyWithWhereWithoutPostInput | DecayEventUpdateManyWithWhereWithoutPostInput[]
+    deleteMany?: DecayEventScalarWhereInput | DecayEventScalarWhereInput[]
   }
 
   export type PostCreateNestedOneWithoutCommentsInput = {
@@ -8404,6 +20647,156 @@ export namespace Prisma {
     deleteMany?: CommentScalarWhereInput | CommentScalarWhereInput[]
   }
 
+  export type AccountCreateNestedOneWithoutSpentTransactionsInput = {
+    create?: XOR<AccountCreateWithoutSpentTransactionsInput, AccountUncheckedCreateWithoutSpentTransactionsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutSpentTransactionsInput
+    connect?: AccountWhereUniqueInput
+  }
+
+  export type PageCreateNestedOneWithoutSpentTransactionsInput = {
+    create?: XOR<PageCreateWithoutSpentTransactionsInput, PageUncheckedCreateWithoutSpentTransactionsInput>
+    connectOrCreate?: PageCreateOrConnectWithoutSpentTransactionsInput
+    connect?: PageWhereUniqueInput
+  }
+
+  export type AccountCreateNestedOneWithoutReceivedTransactionsInput = {
+    create?: XOR<AccountCreateWithoutReceivedTransactionsInput, AccountUncheckedCreateWithoutReceivedTransactionsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutReceivedTransactionsInput
+    connect?: AccountWhereUniqueInput
+  }
+
+  export type PageCreateNestedOneWithoutReceivedTransactionsInput = {
+    create?: XOR<PageCreateWithoutReceivedTransactionsInput, PageUncheckedCreateWithoutReceivedTransactionsInput>
+    connectOrCreate?: PageCreateOrConnectWithoutReceivedTransactionsInput
+    connect?: PageWhereUniqueInput
+  }
+
+  export type AccountUpdateOneRequiredWithoutSpentTransactionsNestedInput = {
+    create?: XOR<AccountCreateWithoutSpentTransactionsInput, AccountUncheckedCreateWithoutSpentTransactionsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutSpentTransactionsInput
+    upsert?: AccountUpsertWithoutSpentTransactionsInput
+    connect?: AccountWhereUniqueInput
+    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutSpentTransactionsInput, AccountUpdateWithoutSpentTransactionsInput>, AccountUncheckedUpdateWithoutSpentTransactionsInput>
+  }
+
+  export type PageUpdateOneWithoutSpentTransactionsNestedInput = {
+    create?: XOR<PageCreateWithoutSpentTransactionsInput, PageUncheckedCreateWithoutSpentTransactionsInput>
+    connectOrCreate?: PageCreateOrConnectWithoutSpentTransactionsInput
+    upsert?: PageUpsertWithoutSpentTransactionsInput
+    disconnect?: PageWhereInput | boolean
+    delete?: PageWhereInput | boolean
+    connect?: PageWhereUniqueInput
+    update?: XOR<XOR<PageUpdateToOneWithWhereWithoutSpentTransactionsInput, PageUpdateWithoutSpentTransactionsInput>, PageUncheckedUpdateWithoutSpentTransactionsInput>
+  }
+
+  export type AccountUpdateOneWithoutReceivedTransactionsNestedInput = {
+    create?: XOR<AccountCreateWithoutReceivedTransactionsInput, AccountUncheckedCreateWithoutReceivedTransactionsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutReceivedTransactionsInput
+    upsert?: AccountUpsertWithoutReceivedTransactionsInput
+    disconnect?: AccountWhereInput | boolean
+    delete?: AccountWhereInput | boolean
+    connect?: AccountWhereUniqueInput
+    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutReceivedTransactionsInput, AccountUpdateWithoutReceivedTransactionsInput>, AccountUncheckedUpdateWithoutReceivedTransactionsInput>
+  }
+
+  export type PageUpdateOneWithoutReceivedTransactionsNestedInput = {
+    create?: XOR<PageCreateWithoutReceivedTransactionsInput, PageUncheckedCreateWithoutReceivedTransactionsInput>
+    connectOrCreate?: PageCreateOrConnectWithoutReceivedTransactionsInput
+    upsert?: PageUpsertWithoutReceivedTransactionsInput
+    disconnect?: PageWhereInput | boolean
+    delete?: PageWhereInput | boolean
+    connect?: PageWhereUniqueInput
+    update?: XOR<XOR<PageUpdateToOneWithWhereWithoutReceivedTransactionsInput, PageUpdateWithoutReceivedTransactionsInput>, PageUncheckedUpdateWithoutReceivedTransactionsInput>
+  }
+
+  export type AccountCreateNestedOneWithoutTaxCollectionsInput = {
+    create?: XOR<AccountCreateWithoutTaxCollectionsInput, AccountUncheckedCreateWithoutTaxCollectionsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutTaxCollectionsInput
+    connect?: AccountWhereUniqueInput
+  }
+
+  export type AccountUpdateOneRequiredWithoutTaxCollectionsNestedInput = {
+    create?: XOR<AccountCreateWithoutTaxCollectionsInput, AccountUncheckedCreateWithoutTaxCollectionsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutTaxCollectionsInput
+    upsert?: AccountUpsertWithoutTaxCollectionsInput
+    connect?: AccountWhereUniqueInput
+    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutTaxCollectionsInput, AccountUpdateWithoutTaxCollectionsInput>, AccountUncheckedUpdateWithoutTaxCollectionsInput>
+  }
+
+  export type AccountCreateNestedOneWithoutStipendsInput = {
+    create?: XOR<AccountCreateWithoutStipendsInput, AccountUncheckedCreateWithoutStipendsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutStipendsInput
+    connect?: AccountWhereUniqueInput
+  }
+
+  export type AccountUpdateOneRequiredWithoutStipendsNestedInput = {
+    create?: XOR<AccountCreateWithoutStipendsInput, AccountUncheckedCreateWithoutStipendsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutStipendsInput
+    upsert?: AccountUpsertWithoutStipendsInput
+    connect?: AccountWhereUniqueInput
+    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutStipendsInput, AccountUpdateWithoutStipendsInput>, AccountUncheckedUpdateWithoutStipendsInput>
+  }
+
+  export type PostCreateNestedOneWithoutDecayEventsInput = {
+    create?: XOR<PostCreateWithoutDecayEventsInput, PostUncheckedCreateWithoutDecayEventsInput>
+    connectOrCreate?: PostCreateOrConnectWithoutDecayEventsInput
+    connect?: PostWhereUniqueInput
+  }
+
+  export type PostUpdateOneRequiredWithoutDecayEventsNestedInput = {
+    create?: XOR<PostCreateWithoutDecayEventsInput, PostUncheckedCreateWithoutDecayEventsInput>
+    connectOrCreate?: PostCreateOrConnectWithoutDecayEventsInput
+    upsert?: PostUpsertWithoutDecayEventsInput
+    connect?: PostWhereUniqueInput
+    update?: XOR<XOR<PostUpdateToOneWithWhereWithoutDecayEventsInput, PostUpdateWithoutDecayEventsInput>, PostUncheckedUpdateWithoutDecayEventsInput>
+  }
+
+  export type AccountCreateNestedOneWithoutNotificationsInput = {
+    create?: XOR<AccountCreateWithoutNotificationsInput, AccountUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutNotificationsInput
+    connect?: AccountWhereUniqueInput
+  }
+
+  export type AccountUpdateOneRequiredWithoutNotificationsNestedInput = {
+    create?: XOR<AccountCreateWithoutNotificationsInput, AccountUncheckedCreateWithoutNotificationsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutNotificationsInput
+    upsert?: AccountUpsertWithoutNotificationsInput
+    connect?: AccountWhereUniqueInput
+    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutNotificationsInput, AccountUpdateWithoutNotificationsInput>, AccountUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type AccountCreateNestedOneWithoutAuditLogsInput = {
+    create?: XOR<AccountCreateWithoutAuditLogsInput, AccountUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutAuditLogsInput
+    connect?: AccountWhereUniqueInput
+  }
+
+  export type PageCreateNestedOneWithoutAuditLogsInput = {
+    create?: XOR<PageCreateWithoutAuditLogsInput, PageUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: PageCreateOrConnectWithoutAuditLogsInput
+    connect?: PageWhereUniqueInput
+  }
+
+  export type AccountUpdateOneWithoutAuditLogsNestedInput = {
+    create?: XOR<AccountCreateWithoutAuditLogsInput, AccountUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: AccountCreateOrConnectWithoutAuditLogsInput
+    upsert?: AccountUpsertWithoutAuditLogsInput
+    disconnect?: AccountWhereInput | boolean
+    delete?: AccountWhereInput | boolean
+    connect?: AccountWhereUniqueInput
+    update?: XOR<XOR<AccountUpdateToOneWithWhereWithoutAuditLogsInput, AccountUpdateWithoutAuditLogsInput>, AccountUncheckedUpdateWithoutAuditLogsInput>
+  }
+
+  export type PageUpdateOneWithoutAuditLogsNestedInput = {
+    create?: XOR<PageCreateWithoutAuditLogsInput, PageUncheckedCreateWithoutAuditLogsInput>
+    connectOrCreate?: PageCreateOrConnectWithoutAuditLogsInput
+    upsert?: PageUpsertWithoutAuditLogsInput
+    disconnect?: PageWhereInput | boolean
+    delete?: PageWhereInput | boolean
+    connect?: PageWhereUniqueInput
+    update?: XOR<XOR<PageUpdateToOneWithWhereWithoutAuditLogsInput, PageUpdateWithoutAuditLogsInput>, PageUncheckedUpdateWithoutAuditLogsInput>
+  }
+
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -8418,6 +20811,39 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
+  export type NestedDateTimeFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  }
+
+  export type NestedDecimalFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -8429,15 +20855,9 @@ export namespace Prisma {
     not?: NestedIntFilter<$PrismaModel> | number
   }
 
-  export type NestedDateTimeFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeFilter<$PrismaModel> | Date | string
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
@@ -8455,6 +20875,61 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
     _max?: NestedStringFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedDateTimeFilter<$PrismaModel>
+    _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedDecimalFilter<$PrismaModel>
+    _sum?: NestedDecimalFilter<$PrismaModel>
+    _min?: NestedDecimalFilter<$PrismaModel>
+    _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -8484,18 +20959,12 @@ export namespace Prisma {
     not?: NestedFloatFilter<$PrismaModel> | number
   }
 
-  export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeWithAggregatesFilter<$PrismaModel> | Date | string
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
     _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedDateTimeFilter<$PrismaModel>
-    _max?: NestedDateTimeFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedStringNullableFilter<$PrismaModel = never> = {
@@ -8510,11 +20979,6 @@ export namespace Prisma {
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
-  }
-
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
   }
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -8534,36 +20998,6 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
-  }
-
-  export type NestedDecimalFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
-  }
-
   export type NestedBigIntFilter<$PrismaModel = never> = {
     equals?: bigint | number | BigIntFieldRefInput<$PrismaModel>
     in?: bigint[] | number[] | ListBigIntFieldRefInput<$PrismaModel>
@@ -8573,33 +21007,6 @@ export namespace Prisma {
     gt?: bigint | number | BigIntFieldRefInput<$PrismaModel>
     gte?: bigint | number | BigIntFieldRefInput<$PrismaModel>
     not?: NestedBigIntFilter<$PrismaModel> | bigint | number
-  }
-
-  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
-  }
-
-  export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
-    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
-    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _avg?: NestedDecimalFilter<$PrismaModel>
-    _sum?: NestedDecimalFilter<$PrismaModel>
-    _min?: NestedDecimalFilter<$PrismaModel>
-    _max?: NestedDecimalFilter<$PrismaModel>
   }
 
   export type NestedBigIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -8617,19 +21024,28 @@ export namespace Prisma {
     _min?: NestedBigIntFilter<$PrismaModel>
     _max?: NestedBigIntFilter<$PrismaModel>
   }
+  export type NestedJsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonNullableFilterBase<$PrismaModel>>, 'path'>>
 
-  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
-    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedDateTimeNullableFilter<$PrismaModel>
-    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  export type NestedJsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
   export type PageCreateWithoutAccountInput = {
@@ -8640,11 +21056,16 @@ export namespace Prisma {
     avatarUrl?: string | null
     isActive?: boolean
     isPrimary?: boolean
+    followersCount?: number
     postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
     posts?: PostCreateNestedManyWithoutPageInput
     comments?: CommentCreateNestedManyWithoutPageInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderPageInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientPageInput
+    auditLogs?: AuditLogCreateNestedManyWithoutPageInput
   }
 
   export type PageUncheckedCreateWithoutAccountInput = {
@@ -8655,11 +21076,16 @@ export namespace Prisma {
     avatarUrl?: string | null
     isActive?: boolean
     isPrimary?: boolean
+    followersCount?: number
     postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
     posts?: PostUncheckedCreateNestedManyWithoutPageInput
     comments?: CommentUncheckedCreateNestedManyWithoutPageInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderPageInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientPageInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPageInput
   }
 
   export type PageCreateOrConnectWithoutAccountInput = {
@@ -8678,8 +21104,17 @@ export namespace Prisma {
     contentHash?: string | null
     totalTokensReceived?: Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
     queueLevel?: number
     queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
     visibilityScore?: Decimal | DecimalJsLike | number | string
     engagementVelocity?: Decimal | DecimalJsLike | number | string
     commentsCount?: number
@@ -8690,7 +21125,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     page: PageCreateNestedOneWithoutPostsInput
+    deleter?: AccountCreateNestedOneWithoutDeletedPostsInput
     comments?: CommentCreateNestedManyWithoutPostInput
+    decayEvents?: DecayEventCreateNestedManyWithoutPostInput
   }
 
   export type PostUncheckedCreateWithoutAccountInput = {
@@ -8700,8 +21137,17 @@ export namespace Prisma {
     contentHash?: string | null
     totalTokensReceived?: Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
     queueLevel?: number
     queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
     visibilityScore?: Decimal | DecimalJsLike | number | string
     engagementVelocity?: Decimal | DecimalJsLike | number | string
     commentsCount?: number
@@ -8709,9 +21155,11 @@ export namespace Prisma {
     isEdited?: boolean
     editedAt?: Date | string | null
     deletedAt?: Date | string | null
+    deletedBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     comments?: CommentUncheckedCreateNestedManyWithoutPostInput
+    decayEvents?: DecayEventUncheckedCreateNestedManyWithoutPostInput
   }
 
   export type PostCreateOrConnectWithoutAccountInput = {
@@ -8768,6 +21216,294 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type TokenTransactionCreateWithoutSpenderAccountInput = {
+    id?: string
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal | DecimalJsLike | number | string
+    tokensToCreator: Decimal | DecimalJsLike | number | string
+    tokensToGovernment: Decimal | DecimalJsLike | number | string
+    tokensBurned: Decimal | DecimalJsLike | number | string
+    canUnlikeUntil: Date | string
+    unlikedAt?: Date | string | null
+    createdAt?: Date | string
+    spenderPage?: PageCreateNestedOneWithoutSpentTransactionsInput
+    recipientAccount?: AccountCreateNestedOneWithoutReceivedTransactionsInput
+    recipientPage?: PageCreateNestedOneWithoutReceivedTransactionsInput
+  }
+
+  export type TokenTransactionUncheckedCreateWithoutSpenderAccountInput = {
+    id?: string
+    spenderPageId?: string | null
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal | DecimalJsLike | number | string
+    tokensToCreator: Decimal | DecimalJsLike | number | string
+    tokensToGovernment: Decimal | DecimalJsLike | number | string
+    tokensBurned: Decimal | DecimalJsLike | number | string
+    recipientAccountId?: string | null
+    recipientPageId?: string | null
+    canUnlikeUntil: Date | string
+    unlikedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type TokenTransactionCreateOrConnectWithoutSpenderAccountInput = {
+    where: TokenTransactionWhereUniqueInput
+    create: XOR<TokenTransactionCreateWithoutSpenderAccountInput, TokenTransactionUncheckedCreateWithoutSpenderAccountInput>
+  }
+
+  export type TokenTransactionCreateManySpenderAccountInputEnvelope = {
+    data: TokenTransactionCreateManySpenderAccountInput | TokenTransactionCreateManySpenderAccountInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TokenTransactionCreateWithoutRecipientAccountInput = {
+    id?: string
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal | DecimalJsLike | number | string
+    tokensToCreator: Decimal | DecimalJsLike | number | string
+    tokensToGovernment: Decimal | DecimalJsLike | number | string
+    tokensBurned: Decimal | DecimalJsLike | number | string
+    canUnlikeUntil: Date | string
+    unlikedAt?: Date | string | null
+    createdAt?: Date | string
+    spenderAccount: AccountCreateNestedOneWithoutSpentTransactionsInput
+    spenderPage?: PageCreateNestedOneWithoutSpentTransactionsInput
+    recipientPage?: PageCreateNestedOneWithoutReceivedTransactionsInput
+  }
+
+  export type TokenTransactionUncheckedCreateWithoutRecipientAccountInput = {
+    id?: string
+    spenderAccountId: string
+    spenderPageId?: string | null
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal | DecimalJsLike | number | string
+    tokensToCreator: Decimal | DecimalJsLike | number | string
+    tokensToGovernment: Decimal | DecimalJsLike | number | string
+    tokensBurned: Decimal | DecimalJsLike | number | string
+    recipientPageId?: string | null
+    canUnlikeUntil: Date | string
+    unlikedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type TokenTransactionCreateOrConnectWithoutRecipientAccountInput = {
+    where: TokenTransactionWhereUniqueInput
+    create: XOR<TokenTransactionCreateWithoutRecipientAccountInput, TokenTransactionUncheckedCreateWithoutRecipientAccountInput>
+  }
+
+  export type TokenTransactionCreateManyRecipientAccountInputEnvelope = {
+    data: TokenTransactionCreateManyRecipientAccountInput | TokenTransactionCreateManyRecipientAccountInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TaxCollectionCreateWithoutAccountInput = {
+    id?: string
+    balanceBefore: Decimal | DecimalJsLike | number | string
+    taxBracket: string
+    taxRate: Decimal | DecimalJsLike | number | string
+    tokensTaxed: Decimal | DecimalJsLike | number | string
+    balanceAfter: Decimal | DecimalJsLike | number | string
+    collectedAt?: Date | string
+  }
+
+  export type TaxCollectionUncheckedCreateWithoutAccountInput = {
+    id?: string
+    balanceBefore: Decimal | DecimalJsLike | number | string
+    taxBracket: string
+    taxRate: Decimal | DecimalJsLike | number | string
+    tokensTaxed: Decimal | DecimalJsLike | number | string
+    balanceAfter: Decimal | DecimalJsLike | number | string
+    collectedAt?: Date | string
+  }
+
+  export type TaxCollectionCreateOrConnectWithoutAccountInput = {
+    where: TaxCollectionWhereUniqueInput
+    create: XOR<TaxCollectionCreateWithoutAccountInput, TaxCollectionUncheckedCreateWithoutAccountInput>
+  }
+
+  export type TaxCollectionCreateManyAccountInputEnvelope = {
+    data: TaxCollectionCreateManyAccountInput | TaxCollectionCreateManyAccountInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type StipendDistributionCreateWithoutAccountInput = {
+    id?: string
+    baseStipend: Decimal | DecimalJsLike | number | string
+    engagementBonus?: Decimal | DecimalJsLike | number | string
+    newUserBonus?: Decimal | DecimalJsLike | number | string
+    totalStipend: Decimal | DecimalJsLike | number | string
+    wasActive: boolean
+    tokensEarnedLastWeek?: Decimal | DecimalJsLike | number | string
+    distributedAt?: Date | string
+  }
+
+  export type StipendDistributionUncheckedCreateWithoutAccountInput = {
+    id?: string
+    baseStipend: Decimal | DecimalJsLike | number | string
+    engagementBonus?: Decimal | DecimalJsLike | number | string
+    newUserBonus?: Decimal | DecimalJsLike | number | string
+    totalStipend: Decimal | DecimalJsLike | number | string
+    wasActive: boolean
+    tokensEarnedLastWeek?: Decimal | DecimalJsLike | number | string
+    distributedAt?: Date | string
+  }
+
+  export type StipendDistributionCreateOrConnectWithoutAccountInput = {
+    where: StipendDistributionWhereUniqueInput
+    create: XOR<StipendDistributionCreateWithoutAccountInput, StipendDistributionUncheckedCreateWithoutAccountInput>
+  }
+
+  export type StipendDistributionCreateManyAccountInputEnvelope = {
+    data: StipendDistributionCreateManyAccountInput | StipendDistributionCreateManyAccountInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type NotificationCreateWithoutAccountInput = {
+    id?: string
+    type: string
+    title: string
+    message: string
+    referenceType?: string | null
+    referenceId?: string | null
+    isRead?: boolean
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationUncheckedCreateWithoutAccountInput = {
+    id?: string
+    type: string
+    title: string
+    message: string
+    referenceType?: string | null
+    referenceId?: string | null
+    isRead?: boolean
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type NotificationCreateOrConnectWithoutAccountInput = {
+    where: NotificationWhereUniqueInput
+    create: XOR<NotificationCreateWithoutAccountInput, NotificationUncheckedCreateWithoutAccountInput>
+  }
+
+  export type NotificationCreateManyAccountInputEnvelope = {
+    data: NotificationCreateManyAccountInput | NotificationCreateManyAccountInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AuditLogCreateWithoutAccountInput = {
+    id?: bigint | number
+    action: string
+    entityType?: string | null
+    entityId?: string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+    page?: PageCreateNestedOneWithoutAuditLogsInput
+  }
+
+  export type AuditLogUncheckedCreateWithoutAccountInput = {
+    id?: bigint | number
+    pageId?: string | null
+    action: string
+    entityType?: string | null
+    entityId?: string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AuditLogCreateOrConnectWithoutAccountInput = {
+    where: AuditLogWhereUniqueInput
+    create: XOR<AuditLogCreateWithoutAccountInput, AuditLogUncheckedCreateWithoutAccountInput>
+  }
+
+  export type AuditLogCreateManyAccountInputEnvelope = {
+    data: AuditLogCreateManyAccountInput | AuditLogCreateManyAccountInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PostCreateWithoutDeleterInput = {
+    id?: string
+    content: string
+    contentHash?: string | null
+    totalTokensReceived?: Decimal | DecimalJsLike | number | string
+    uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
+    queueLevel?: number
+    queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
+    visibilityScore?: Decimal | DecimalJsLike | number | string
+    engagementVelocity?: Decimal | DecimalJsLike | number | string
+    commentsCount?: number
+    viewsCount?: bigint | number
+    isEdited?: boolean
+    editedAt?: Date | string | null
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    page: PageCreateNestedOneWithoutPostsInput
+    account: AccountCreateNestedOneWithoutPostsInput
+    comments?: CommentCreateNestedManyWithoutPostInput
+    decayEvents?: DecayEventCreateNestedManyWithoutPostInput
+  }
+
+  export type PostUncheckedCreateWithoutDeleterInput = {
+    id?: string
+    pageId: string
+    accountId: string
+    content: string
+    contentHash?: string | null
+    totalTokensReceived?: Decimal | DecimalJsLike | number | string
+    uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
+    queueLevel?: number
+    queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
+    visibilityScore?: Decimal | DecimalJsLike | number | string
+    engagementVelocity?: Decimal | DecimalJsLike | number | string
+    commentsCount?: number
+    viewsCount?: bigint | number
+    isEdited?: boolean
+    editedAt?: Date | string | null
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    comments?: CommentUncheckedCreateNestedManyWithoutPostInput
+    decayEvents?: DecayEventUncheckedCreateNestedManyWithoutPostInput
+  }
+
+  export type PostCreateOrConnectWithoutDeleterInput = {
+    where: PostWhereUniqueInput
+    create: XOR<PostCreateWithoutDeleterInput, PostUncheckedCreateWithoutDeleterInput>
+  }
+
+  export type PostCreateManyDeleterInputEnvelope = {
+    data: PostCreateManyDeleterInput | PostCreateManyDeleterInput[]
+    skipDuplicates?: boolean
+  }
+
   export type PageUpsertWithWhereUniqueWithoutAccountInput = {
     where: PageWhereUniqueInput
     update: XOR<PageUpdateWithoutAccountInput, PageUncheckedUpdateWithoutAccountInput>
@@ -8796,7 +21532,9 @@ export namespace Prisma {
     avatarUrl?: StringNullableFilter<"Page"> | string | null
     isActive?: BoolFilter<"Page"> | boolean
     isPrimary?: BoolFilter<"Page"> | boolean
+    followersCount?: IntFilter<"Page"> | number
     postsCount?: IntFilter<"Page"> | number
+    totalTokensEarned?: DecimalFilter<"Page"> | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFilter<"Page"> | Date | string
     updatedAt?: DateTimeFilter<"Page"> | Date | string
   }
@@ -8828,8 +21566,17 @@ export namespace Prisma {
     contentHash?: StringNullableFilter<"Post"> | string | null
     totalTokensReceived?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntFilter<"Post"> | number
+    peakTokenPercentage?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
     queueLevel?: IntFilter<"Post"> | number
     queueEnteredAt?: DateTimeFilter<"Post"> | Date | string
+    lastQueuePromotionAt?: DateTimeNullableFilter<"Post"> | Date | string | null
+    lastQueueDemotionAt?: DateTimeNullableFilter<"Post"> | Date | string | null
+    decayRate?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFilter<"Post"> | Date | string
+    lastTokenReceivedAt?: DateTimeNullableFilter<"Post"> | Date | string | null
+    tokensLostToDecay?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: DateTimeNullableFilter<"Post"> | Date | string | null
+    boostCount?: IntFilter<"Post"> | number
     visibilityScore?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalFilter<"Post"> | Decimal | DecimalJsLike | number | string
     commentsCount?: IntFilter<"Post"> | number
@@ -8837,6 +21584,7 @@ export namespace Prisma {
     isEdited?: BoolFilter<"Post"> | boolean
     editedAt?: DateTimeNullableFilter<"Post"> | Date | string | null
     deletedAt?: DateTimeNullableFilter<"Post"> | Date | string | null
+    deletedBy?: StringNullableFilter<"Post"> | string | null
     createdAt?: DateTimeFilter<"Post"> | Date | string
     updatedAt?: DateTimeFilter<"Post"> | Date | string
   }
@@ -8877,32 +21625,259 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Comment"> | Date | string
   }
 
+  export type TokenTransactionUpsertWithWhereUniqueWithoutSpenderAccountInput = {
+    where: TokenTransactionWhereUniqueInput
+    update: XOR<TokenTransactionUpdateWithoutSpenderAccountInput, TokenTransactionUncheckedUpdateWithoutSpenderAccountInput>
+    create: XOR<TokenTransactionCreateWithoutSpenderAccountInput, TokenTransactionUncheckedCreateWithoutSpenderAccountInput>
+  }
+
+  export type TokenTransactionUpdateWithWhereUniqueWithoutSpenderAccountInput = {
+    where: TokenTransactionWhereUniqueInput
+    data: XOR<TokenTransactionUpdateWithoutSpenderAccountInput, TokenTransactionUncheckedUpdateWithoutSpenderAccountInput>
+  }
+
+  export type TokenTransactionUpdateManyWithWhereWithoutSpenderAccountInput = {
+    where: TokenTransactionScalarWhereInput
+    data: XOR<TokenTransactionUpdateManyMutationInput, TokenTransactionUncheckedUpdateManyWithoutSpenderAccountInput>
+  }
+
+  export type TokenTransactionScalarWhereInput = {
+    AND?: TokenTransactionScalarWhereInput | TokenTransactionScalarWhereInput[]
+    OR?: TokenTransactionScalarWhereInput[]
+    NOT?: TokenTransactionScalarWhereInput | TokenTransactionScalarWhereInput[]
+    id?: StringFilter<"TokenTransaction"> | string
+    spenderAccountId?: StringFilter<"TokenTransaction"> | string
+    spenderPageId?: StringNullableFilter<"TokenTransaction"> | string | null
+    targetType?: StringFilter<"TokenTransaction"> | string
+    targetId?: StringFilter<"TokenTransaction"> | string
+    tokensSpent?: DecimalFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFilter<"TokenTransaction"> | Decimal | DecimalJsLike | number | string
+    recipientAccountId?: StringNullableFilter<"TokenTransaction"> | string | null
+    recipientPageId?: StringNullableFilter<"TokenTransaction"> | string | null
+    canUnlikeUntil?: DateTimeFilter<"TokenTransaction"> | Date | string
+    unlikedAt?: DateTimeNullableFilter<"TokenTransaction"> | Date | string | null
+    createdAt?: DateTimeFilter<"TokenTransaction"> | Date | string
+  }
+
+  export type TokenTransactionUpsertWithWhereUniqueWithoutRecipientAccountInput = {
+    where: TokenTransactionWhereUniqueInput
+    update: XOR<TokenTransactionUpdateWithoutRecipientAccountInput, TokenTransactionUncheckedUpdateWithoutRecipientAccountInput>
+    create: XOR<TokenTransactionCreateWithoutRecipientAccountInput, TokenTransactionUncheckedCreateWithoutRecipientAccountInput>
+  }
+
+  export type TokenTransactionUpdateWithWhereUniqueWithoutRecipientAccountInput = {
+    where: TokenTransactionWhereUniqueInput
+    data: XOR<TokenTransactionUpdateWithoutRecipientAccountInput, TokenTransactionUncheckedUpdateWithoutRecipientAccountInput>
+  }
+
+  export type TokenTransactionUpdateManyWithWhereWithoutRecipientAccountInput = {
+    where: TokenTransactionScalarWhereInput
+    data: XOR<TokenTransactionUpdateManyMutationInput, TokenTransactionUncheckedUpdateManyWithoutRecipientAccountInput>
+  }
+
+  export type TaxCollectionUpsertWithWhereUniqueWithoutAccountInput = {
+    where: TaxCollectionWhereUniqueInput
+    update: XOR<TaxCollectionUpdateWithoutAccountInput, TaxCollectionUncheckedUpdateWithoutAccountInput>
+    create: XOR<TaxCollectionCreateWithoutAccountInput, TaxCollectionUncheckedCreateWithoutAccountInput>
+  }
+
+  export type TaxCollectionUpdateWithWhereUniqueWithoutAccountInput = {
+    where: TaxCollectionWhereUniqueInput
+    data: XOR<TaxCollectionUpdateWithoutAccountInput, TaxCollectionUncheckedUpdateWithoutAccountInput>
+  }
+
+  export type TaxCollectionUpdateManyWithWhereWithoutAccountInput = {
+    where: TaxCollectionScalarWhereInput
+    data: XOR<TaxCollectionUpdateManyMutationInput, TaxCollectionUncheckedUpdateManyWithoutAccountInput>
+  }
+
+  export type TaxCollectionScalarWhereInput = {
+    AND?: TaxCollectionScalarWhereInput | TaxCollectionScalarWhereInput[]
+    OR?: TaxCollectionScalarWhereInput[]
+    NOT?: TaxCollectionScalarWhereInput | TaxCollectionScalarWhereInput[]
+    id?: StringFilter<"TaxCollection"> | string
+    accountId?: StringFilter<"TaxCollection"> | string
+    balanceBefore?: DecimalFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    taxBracket?: StringFilter<"TaxCollection"> | string
+    taxRate?: DecimalFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    tokensTaxed?: DecimalFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFilter<"TaxCollection"> | Decimal | DecimalJsLike | number | string
+    collectedAt?: DateTimeFilter<"TaxCollection"> | Date | string
+  }
+
+  export type StipendDistributionUpsertWithWhereUniqueWithoutAccountInput = {
+    where: StipendDistributionWhereUniqueInput
+    update: XOR<StipendDistributionUpdateWithoutAccountInput, StipendDistributionUncheckedUpdateWithoutAccountInput>
+    create: XOR<StipendDistributionCreateWithoutAccountInput, StipendDistributionUncheckedCreateWithoutAccountInput>
+  }
+
+  export type StipendDistributionUpdateWithWhereUniqueWithoutAccountInput = {
+    where: StipendDistributionWhereUniqueInput
+    data: XOR<StipendDistributionUpdateWithoutAccountInput, StipendDistributionUncheckedUpdateWithoutAccountInput>
+  }
+
+  export type StipendDistributionUpdateManyWithWhereWithoutAccountInput = {
+    where: StipendDistributionScalarWhereInput
+    data: XOR<StipendDistributionUpdateManyMutationInput, StipendDistributionUncheckedUpdateManyWithoutAccountInput>
+  }
+
+  export type StipendDistributionScalarWhereInput = {
+    AND?: StipendDistributionScalarWhereInput | StipendDistributionScalarWhereInput[]
+    OR?: StipendDistributionScalarWhereInput[]
+    NOT?: StipendDistributionScalarWhereInput | StipendDistributionScalarWhereInput[]
+    id?: StringFilter<"StipendDistribution"> | string
+    accountId?: StringFilter<"StipendDistribution"> | string
+    baseStipend?: DecimalFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    engagementBonus?: DecimalFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    newUserBonus?: DecimalFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    totalStipend?: DecimalFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    wasActive?: BoolFilter<"StipendDistribution"> | boolean
+    tokensEarnedLastWeek?: DecimalFilter<"StipendDistribution"> | Decimal | DecimalJsLike | number | string
+    distributedAt?: DateTimeFilter<"StipendDistribution"> | Date | string
+  }
+
+  export type NotificationUpsertWithWhereUniqueWithoutAccountInput = {
+    where: NotificationWhereUniqueInput
+    update: XOR<NotificationUpdateWithoutAccountInput, NotificationUncheckedUpdateWithoutAccountInput>
+    create: XOR<NotificationCreateWithoutAccountInput, NotificationUncheckedCreateWithoutAccountInput>
+  }
+
+  export type NotificationUpdateWithWhereUniqueWithoutAccountInput = {
+    where: NotificationWhereUniqueInput
+    data: XOR<NotificationUpdateWithoutAccountInput, NotificationUncheckedUpdateWithoutAccountInput>
+  }
+
+  export type NotificationUpdateManyWithWhereWithoutAccountInput = {
+    where: NotificationScalarWhereInput
+    data: XOR<NotificationUpdateManyMutationInput, NotificationUncheckedUpdateManyWithoutAccountInput>
+  }
+
+  export type NotificationScalarWhereInput = {
+    AND?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+    OR?: NotificationScalarWhereInput[]
+    NOT?: NotificationScalarWhereInput | NotificationScalarWhereInput[]
+    id?: StringFilter<"Notification"> | string
+    accountId?: StringFilter<"Notification"> | string
+    type?: StringFilter<"Notification"> | string
+    title?: StringFilter<"Notification"> | string
+    message?: StringFilter<"Notification"> | string
+    referenceType?: StringNullableFilter<"Notification"> | string | null
+    referenceId?: StringNullableFilter<"Notification"> | string | null
+    isRead?: BoolFilter<"Notification"> | boolean
+    readAt?: DateTimeNullableFilter<"Notification"> | Date | string | null
+    createdAt?: DateTimeFilter<"Notification"> | Date | string
+  }
+
+  export type AuditLogUpsertWithWhereUniqueWithoutAccountInput = {
+    where: AuditLogWhereUniqueInput
+    update: XOR<AuditLogUpdateWithoutAccountInput, AuditLogUncheckedUpdateWithoutAccountInput>
+    create: XOR<AuditLogCreateWithoutAccountInput, AuditLogUncheckedCreateWithoutAccountInput>
+  }
+
+  export type AuditLogUpdateWithWhereUniqueWithoutAccountInput = {
+    where: AuditLogWhereUniqueInput
+    data: XOR<AuditLogUpdateWithoutAccountInput, AuditLogUncheckedUpdateWithoutAccountInput>
+  }
+
+  export type AuditLogUpdateManyWithWhereWithoutAccountInput = {
+    where: AuditLogScalarWhereInput
+    data: XOR<AuditLogUpdateManyMutationInput, AuditLogUncheckedUpdateManyWithoutAccountInput>
+  }
+
+  export type AuditLogScalarWhereInput = {
+    AND?: AuditLogScalarWhereInput | AuditLogScalarWhereInput[]
+    OR?: AuditLogScalarWhereInput[]
+    NOT?: AuditLogScalarWhereInput | AuditLogScalarWhereInput[]
+    id?: BigIntFilter<"AuditLog"> | bigint | number
+    accountId?: StringNullableFilter<"AuditLog"> | string | null
+    pageId?: StringNullableFilter<"AuditLog"> | string | null
+    action?: StringFilter<"AuditLog"> | string
+    entityType?: StringNullableFilter<"AuditLog"> | string | null
+    entityId?: StringNullableFilter<"AuditLog"> | string | null
+    details?: JsonNullableFilter<"AuditLog">
+    ipAddress?: StringNullableFilter<"AuditLog"> | string | null
+    userAgent?: StringNullableFilter<"AuditLog"> | string | null
+    createdAt?: DateTimeFilter<"AuditLog"> | Date | string
+  }
+
+  export type PostUpsertWithWhereUniqueWithoutDeleterInput = {
+    where: PostWhereUniqueInput
+    update: XOR<PostUpdateWithoutDeleterInput, PostUncheckedUpdateWithoutDeleterInput>
+    create: XOR<PostCreateWithoutDeleterInput, PostUncheckedCreateWithoutDeleterInput>
+  }
+
+  export type PostUpdateWithWhereUniqueWithoutDeleterInput = {
+    where: PostWhereUniqueInput
+    data: XOR<PostUpdateWithoutDeleterInput, PostUncheckedUpdateWithoutDeleterInput>
+  }
+
+  export type PostUpdateManyWithWhereWithoutDeleterInput = {
+    where: PostScalarWhereInput
+    data: XOR<PostUpdateManyMutationInput, PostUncheckedUpdateManyWithoutDeleterInput>
+  }
+
   export type AccountCreateWithoutPagesInput = {
     id?: string
     phone: string
-    tokenBalance?: number
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: number
     dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
     postsCreatedCount?: number
     commentsCreatedCount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     posts?: PostCreateNestedManyWithoutAccountInput
     comments?: CommentCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionCreateNestedManyWithoutAccountInput
+    notifications?: NotificationCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostCreateNestedManyWithoutDeleterInput
   }
 
   export type AccountUncheckedCreateWithoutPagesInput = {
     id?: string
     phone: string
-    tokenBalance?: number
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: number
     dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
     postsCreatedCount?: number
     commentsCreatedCount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     posts?: PostUncheckedCreateNestedManyWithoutAccountInput
     comments?: CommentUncheckedCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionUncheckedCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionUncheckedCreateNestedManyWithoutAccountInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostUncheckedCreateNestedManyWithoutDeleterInput
   }
 
   export type AccountCreateOrConnectWithoutPagesInput = {
@@ -8916,8 +21891,17 @@ export namespace Prisma {
     contentHash?: string | null
     totalTokensReceived?: Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
     queueLevel?: number
     queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
     visibilityScore?: Decimal | DecimalJsLike | number | string
     engagementVelocity?: Decimal | DecimalJsLike | number | string
     commentsCount?: number
@@ -8928,7 +21912,9 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     account: AccountCreateNestedOneWithoutPostsInput
+    deleter?: AccountCreateNestedOneWithoutDeletedPostsInput
     comments?: CommentCreateNestedManyWithoutPostInput
+    decayEvents?: DecayEventCreateNestedManyWithoutPostInput
   }
 
   export type PostUncheckedCreateWithoutPageInput = {
@@ -8938,8 +21924,17 @@ export namespace Prisma {
     contentHash?: string | null
     totalTokensReceived?: Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
     queueLevel?: number
     queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
     visibilityScore?: Decimal | DecimalJsLike | number | string
     engagementVelocity?: Decimal | DecimalJsLike | number | string
     commentsCount?: number
@@ -8947,9 +21942,11 @@ export namespace Prisma {
     isEdited?: boolean
     editedAt?: Date | string | null
     deletedAt?: Date | string | null
+    deletedBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     comments?: CommentUncheckedCreateNestedManyWithoutPostInput
+    decayEvents?: DecayEventUncheckedCreateNestedManyWithoutPostInput
   }
 
   export type PostCreateOrConnectWithoutPageInput = {
@@ -9006,6 +22003,124 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type TokenTransactionCreateWithoutSpenderPageInput = {
+    id?: string
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal | DecimalJsLike | number | string
+    tokensToCreator: Decimal | DecimalJsLike | number | string
+    tokensToGovernment: Decimal | DecimalJsLike | number | string
+    tokensBurned: Decimal | DecimalJsLike | number | string
+    canUnlikeUntil: Date | string
+    unlikedAt?: Date | string | null
+    createdAt?: Date | string
+    spenderAccount: AccountCreateNestedOneWithoutSpentTransactionsInput
+    recipientAccount?: AccountCreateNestedOneWithoutReceivedTransactionsInput
+    recipientPage?: PageCreateNestedOneWithoutReceivedTransactionsInput
+  }
+
+  export type TokenTransactionUncheckedCreateWithoutSpenderPageInput = {
+    id?: string
+    spenderAccountId: string
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal | DecimalJsLike | number | string
+    tokensToCreator: Decimal | DecimalJsLike | number | string
+    tokensToGovernment: Decimal | DecimalJsLike | number | string
+    tokensBurned: Decimal | DecimalJsLike | number | string
+    recipientAccountId?: string | null
+    recipientPageId?: string | null
+    canUnlikeUntil: Date | string
+    unlikedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type TokenTransactionCreateOrConnectWithoutSpenderPageInput = {
+    where: TokenTransactionWhereUniqueInput
+    create: XOR<TokenTransactionCreateWithoutSpenderPageInput, TokenTransactionUncheckedCreateWithoutSpenderPageInput>
+  }
+
+  export type TokenTransactionCreateManySpenderPageInputEnvelope = {
+    data: TokenTransactionCreateManySpenderPageInput | TokenTransactionCreateManySpenderPageInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TokenTransactionCreateWithoutRecipientPageInput = {
+    id?: string
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal | DecimalJsLike | number | string
+    tokensToCreator: Decimal | DecimalJsLike | number | string
+    tokensToGovernment: Decimal | DecimalJsLike | number | string
+    tokensBurned: Decimal | DecimalJsLike | number | string
+    canUnlikeUntil: Date | string
+    unlikedAt?: Date | string | null
+    createdAt?: Date | string
+    spenderAccount: AccountCreateNestedOneWithoutSpentTransactionsInput
+    spenderPage?: PageCreateNestedOneWithoutSpentTransactionsInput
+    recipientAccount?: AccountCreateNestedOneWithoutReceivedTransactionsInput
+  }
+
+  export type TokenTransactionUncheckedCreateWithoutRecipientPageInput = {
+    id?: string
+    spenderAccountId: string
+    spenderPageId?: string | null
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal | DecimalJsLike | number | string
+    tokensToCreator: Decimal | DecimalJsLike | number | string
+    tokensToGovernment: Decimal | DecimalJsLike | number | string
+    tokensBurned: Decimal | DecimalJsLike | number | string
+    recipientAccountId?: string | null
+    canUnlikeUntil: Date | string
+    unlikedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type TokenTransactionCreateOrConnectWithoutRecipientPageInput = {
+    where: TokenTransactionWhereUniqueInput
+    create: XOR<TokenTransactionCreateWithoutRecipientPageInput, TokenTransactionUncheckedCreateWithoutRecipientPageInput>
+  }
+
+  export type TokenTransactionCreateManyRecipientPageInputEnvelope = {
+    data: TokenTransactionCreateManyRecipientPageInput | TokenTransactionCreateManyRecipientPageInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type AuditLogCreateWithoutPageInput = {
+    id?: bigint | number
+    action: string
+    entityType?: string | null
+    entityId?: string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+    account?: AccountCreateNestedOneWithoutAuditLogsInput
+  }
+
+  export type AuditLogUncheckedCreateWithoutPageInput = {
+    id?: bigint | number
+    accountId?: string | null
+    action: string
+    entityType?: string | null
+    entityId?: string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type AuditLogCreateOrConnectWithoutPageInput = {
+    where: AuditLogWhereUniqueInput
+    create: XOR<AuditLogCreateWithoutPageInput, AuditLogUncheckedCreateWithoutPageInput>
+  }
+
+  export type AuditLogCreateManyPageInputEnvelope = {
+    data: AuditLogCreateManyPageInput | AuditLogCreateManyPageInput[]
+    skipDuplicates?: boolean
+  }
+
   export type AccountUpsertWithoutPagesInput = {
     update: XOR<AccountUpdateWithoutPagesInput, AccountUncheckedUpdateWithoutPagesInput>
     create: XOR<AccountCreateWithoutPagesInput, AccountUncheckedCreateWithoutPagesInput>
@@ -9020,29 +22135,63 @@ export namespace Prisma {
   export type AccountUpdateWithoutPagesInput = {
     id?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
-    tokenBalance?: IntFieldUpdateOperationsInput | number
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
     dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
     postsCreatedCount?: IntFieldUpdateOperationsInput | number
     commentsCreatedCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     posts?: PostUpdateManyWithoutAccountNestedInput
     comments?: CommentUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUpdateManyWithoutDeleterNestedInput
   }
 
   export type AccountUncheckedUpdateWithoutPagesInput = {
     id?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
-    tokenBalance?: IntFieldUpdateOperationsInput | number
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
     dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
     postsCreatedCount?: IntFieldUpdateOperationsInput | number
     commentsCreatedCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     posts?: PostUncheckedUpdateManyWithoutAccountNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUncheckedUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUncheckedUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUncheckedUpdateManyWithoutDeleterNestedInput
   }
 
   export type PostUpsertWithWhereUniqueWithoutPageInput = {
@@ -9077,6 +22226,54 @@ export namespace Prisma {
     data: XOR<CommentUpdateManyMutationInput, CommentUncheckedUpdateManyWithoutPageInput>
   }
 
+  export type TokenTransactionUpsertWithWhereUniqueWithoutSpenderPageInput = {
+    where: TokenTransactionWhereUniqueInput
+    update: XOR<TokenTransactionUpdateWithoutSpenderPageInput, TokenTransactionUncheckedUpdateWithoutSpenderPageInput>
+    create: XOR<TokenTransactionCreateWithoutSpenderPageInput, TokenTransactionUncheckedCreateWithoutSpenderPageInput>
+  }
+
+  export type TokenTransactionUpdateWithWhereUniqueWithoutSpenderPageInput = {
+    where: TokenTransactionWhereUniqueInput
+    data: XOR<TokenTransactionUpdateWithoutSpenderPageInput, TokenTransactionUncheckedUpdateWithoutSpenderPageInput>
+  }
+
+  export type TokenTransactionUpdateManyWithWhereWithoutSpenderPageInput = {
+    where: TokenTransactionScalarWhereInput
+    data: XOR<TokenTransactionUpdateManyMutationInput, TokenTransactionUncheckedUpdateManyWithoutSpenderPageInput>
+  }
+
+  export type TokenTransactionUpsertWithWhereUniqueWithoutRecipientPageInput = {
+    where: TokenTransactionWhereUniqueInput
+    update: XOR<TokenTransactionUpdateWithoutRecipientPageInput, TokenTransactionUncheckedUpdateWithoutRecipientPageInput>
+    create: XOR<TokenTransactionCreateWithoutRecipientPageInput, TokenTransactionUncheckedCreateWithoutRecipientPageInput>
+  }
+
+  export type TokenTransactionUpdateWithWhereUniqueWithoutRecipientPageInput = {
+    where: TokenTransactionWhereUniqueInput
+    data: XOR<TokenTransactionUpdateWithoutRecipientPageInput, TokenTransactionUncheckedUpdateWithoutRecipientPageInput>
+  }
+
+  export type TokenTransactionUpdateManyWithWhereWithoutRecipientPageInput = {
+    where: TokenTransactionScalarWhereInput
+    data: XOR<TokenTransactionUpdateManyMutationInput, TokenTransactionUncheckedUpdateManyWithoutRecipientPageInput>
+  }
+
+  export type AuditLogUpsertWithWhereUniqueWithoutPageInput = {
+    where: AuditLogWhereUniqueInput
+    update: XOR<AuditLogUpdateWithoutPageInput, AuditLogUncheckedUpdateWithoutPageInput>
+    create: XOR<AuditLogCreateWithoutPageInput, AuditLogUncheckedCreateWithoutPageInput>
+  }
+
+  export type AuditLogUpdateWithWhereUniqueWithoutPageInput = {
+    where: AuditLogWhereUniqueInput
+    data: XOR<AuditLogUpdateWithoutPageInput, AuditLogUncheckedUpdateWithoutPageInput>
+  }
+
+  export type AuditLogUpdateManyWithWhereWithoutPageInput = {
+    where: AuditLogScalarWhereInput
+    data: XOR<AuditLogUpdateManyMutationInput, AuditLogUncheckedUpdateManyWithoutPageInput>
+  }
+
   export type PageCreateWithoutPostsInput = {
     id?: string
     username: string
@@ -9085,11 +22282,16 @@ export namespace Prisma {
     avatarUrl?: string | null
     isActive?: boolean
     isPrimary?: boolean
+    followersCount?: number
     postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
     account: AccountCreateNestedOneWithoutPagesInput
     comments?: CommentCreateNestedManyWithoutPageInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderPageInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientPageInput
+    auditLogs?: AuditLogCreateNestedManyWithoutPageInput
   }
 
   export type PageUncheckedCreateWithoutPostsInput = {
@@ -9101,10 +22303,15 @@ export namespace Prisma {
     avatarUrl?: string | null
     isActive?: boolean
     isPrimary?: boolean
+    followersCount?: number
     postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
     comments?: CommentUncheckedCreateNestedManyWithoutPageInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderPageInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientPageInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPageInput
   }
 
   export type PageCreateOrConnectWithoutPostsInput = {
@@ -9115,34 +22322,135 @@ export namespace Prisma {
   export type AccountCreateWithoutPostsInput = {
     id?: string
     phone: string
-    tokenBalance?: number
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: number
     dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
     postsCreatedCount?: number
     commentsCreatedCount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     pages?: PageCreateNestedManyWithoutAccountInput
     comments?: CommentCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionCreateNestedManyWithoutAccountInput
+    notifications?: NotificationCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostCreateNestedManyWithoutDeleterInput
   }
 
   export type AccountUncheckedCreateWithoutPostsInput = {
     id?: string
     phone: string
-    tokenBalance?: number
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: number
     dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
     postsCreatedCount?: number
     commentsCreatedCount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     pages?: PageUncheckedCreateNestedManyWithoutAccountInput
     comments?: CommentUncheckedCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionUncheckedCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionUncheckedCreateNestedManyWithoutAccountInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostUncheckedCreateNestedManyWithoutDeleterInput
   }
 
   export type AccountCreateOrConnectWithoutPostsInput = {
     where: AccountWhereUniqueInput
     create: XOR<AccountCreateWithoutPostsInput, AccountUncheckedCreateWithoutPostsInput>
+  }
+
+  export type AccountCreateWithoutDeletedPostsInput = {
+    id?: string
+    phone: string
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: number
+    dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
+    postsCreatedCount?: number
+    commentsCreatedCount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageCreateNestedManyWithoutAccountInput
+    posts?: PostCreateNestedManyWithoutAccountInput
+    comments?: CommentCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionCreateNestedManyWithoutAccountInput
+    notifications?: NotificationCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogCreateNestedManyWithoutAccountInput
+  }
+
+  export type AccountUncheckedCreateWithoutDeletedPostsInput = {
+    id?: string
+    phone: string
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: number
+    dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
+    postsCreatedCount?: number
+    commentsCreatedCount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageUncheckedCreateNestedManyWithoutAccountInput
+    posts?: PostUncheckedCreateNestedManyWithoutAccountInput
+    comments?: CommentUncheckedCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionUncheckedCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionUncheckedCreateNestedManyWithoutAccountInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAccountInput
+  }
+
+  export type AccountCreateOrConnectWithoutDeletedPostsInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutDeletedPostsInput, AccountUncheckedCreateWithoutDeletedPostsInput>
   }
 
   export type CommentCreateWithoutPostInput = {
@@ -9189,6 +22497,34 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type DecayEventCreateWithoutPostInput = {
+    id?: string
+    balanceBefore: Decimal | DecimalJsLike | number | string
+    decayRate: Decimal | DecimalJsLike | number | string
+    tokensDecayed: Decimal | DecimalJsLike | number | string
+    balanceAfter: Decimal | DecimalJsLike | number | string
+    appliedAt?: Date | string
+  }
+
+  export type DecayEventUncheckedCreateWithoutPostInput = {
+    id?: string
+    balanceBefore: Decimal | DecimalJsLike | number | string
+    decayRate: Decimal | DecimalJsLike | number | string
+    tokensDecayed: Decimal | DecimalJsLike | number | string
+    balanceAfter: Decimal | DecimalJsLike | number | string
+    appliedAt?: Date | string
+  }
+
+  export type DecayEventCreateOrConnectWithoutPostInput = {
+    where: DecayEventWhereUniqueInput
+    create: XOR<DecayEventCreateWithoutPostInput, DecayEventUncheckedCreateWithoutPostInput>
+  }
+
+  export type DecayEventCreateManyPostInputEnvelope = {
+    data: DecayEventCreateManyPostInput | DecayEventCreateManyPostInput[]
+    skipDuplicates?: boolean
+  }
+
   export type PageUpsertWithoutPostsInput = {
     update: XOR<PageUpdateWithoutPostsInput, PageUncheckedUpdateWithoutPostsInput>
     create: XOR<PageCreateWithoutPostsInput, PageUncheckedCreateWithoutPostsInput>
@@ -9208,11 +22544,16 @@ export namespace Prisma {
     avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
     postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     account?: AccountUpdateOneRequiredWithoutPagesNestedInput
     comments?: CommentUpdateManyWithoutPageNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderPageNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientPageNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutPageNestedInput
   }
 
   export type PageUncheckedUpdateWithoutPostsInput = {
@@ -9224,10 +22565,15 @@ export namespace Prisma {
     avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
     postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     comments?: CommentUncheckedUpdateManyWithoutPageNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderPageNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientPageNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutPageNestedInput
   }
 
   export type AccountUpsertWithoutPostsInput = {
@@ -9244,29 +22590,136 @@ export namespace Prisma {
   export type AccountUpdateWithoutPostsInput = {
     id?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
-    tokenBalance?: IntFieldUpdateOperationsInput | number
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
     dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
     postsCreatedCount?: IntFieldUpdateOperationsInput | number
     commentsCreatedCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pages?: PageUpdateManyWithoutAccountNestedInput
     comments?: CommentUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUpdateManyWithoutDeleterNestedInput
   }
 
   export type AccountUncheckedUpdateWithoutPostsInput = {
     id?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
-    tokenBalance?: IntFieldUpdateOperationsInput | number
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
     dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
     postsCreatedCount?: IntFieldUpdateOperationsInput | number
     commentsCreatedCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pages?: PageUncheckedUpdateManyWithoutAccountNestedInput
     comments?: CommentUncheckedUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUncheckedUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUncheckedUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUncheckedUpdateManyWithoutDeleterNestedInput
+  }
+
+  export type AccountUpsertWithoutDeletedPostsInput = {
+    update: XOR<AccountUpdateWithoutDeletedPostsInput, AccountUncheckedUpdateWithoutDeletedPostsInput>
+    create: XOR<AccountCreateWithoutDeletedPostsInput, AccountUncheckedCreateWithoutDeletedPostsInput>
+    where?: AccountWhereInput
+  }
+
+  export type AccountUpdateToOneWithWhereWithoutDeletedPostsInput = {
+    where?: AccountWhereInput
+    data: XOR<AccountUpdateWithoutDeletedPostsInput, AccountUncheckedUpdateWithoutDeletedPostsInput>
+  }
+
+  export type AccountUpdateWithoutDeletedPostsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
+    dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
+    postsCreatedCount?: IntFieldUpdateOperationsInput | number
+    commentsCreatedCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUpdateManyWithoutAccountNestedInput
+    posts?: PostUpdateManyWithoutAccountNestedInput
+    comments?: CommentUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutAccountNestedInput
+  }
+
+  export type AccountUncheckedUpdateWithoutDeletedPostsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
+    dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
+    postsCreatedCount?: IntFieldUpdateOperationsInput | number
+    commentsCreatedCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUncheckedUpdateManyWithoutAccountNestedInput
+    posts?: PostUncheckedUpdateManyWithoutAccountNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUncheckedUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUncheckedUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutAccountNestedInput
   }
 
   export type CommentUpsertWithWhereUniqueWithoutPostInput = {
@@ -9285,14 +22738,52 @@ export namespace Prisma {
     data: XOR<CommentUpdateManyMutationInput, CommentUncheckedUpdateManyWithoutPostInput>
   }
 
+  export type DecayEventUpsertWithWhereUniqueWithoutPostInput = {
+    where: DecayEventWhereUniqueInput
+    update: XOR<DecayEventUpdateWithoutPostInput, DecayEventUncheckedUpdateWithoutPostInput>
+    create: XOR<DecayEventCreateWithoutPostInput, DecayEventUncheckedCreateWithoutPostInput>
+  }
+
+  export type DecayEventUpdateWithWhereUniqueWithoutPostInput = {
+    where: DecayEventWhereUniqueInput
+    data: XOR<DecayEventUpdateWithoutPostInput, DecayEventUncheckedUpdateWithoutPostInput>
+  }
+
+  export type DecayEventUpdateManyWithWhereWithoutPostInput = {
+    where: DecayEventScalarWhereInput
+    data: XOR<DecayEventUpdateManyMutationInput, DecayEventUncheckedUpdateManyWithoutPostInput>
+  }
+
+  export type DecayEventScalarWhereInput = {
+    AND?: DecayEventScalarWhereInput | DecayEventScalarWhereInput[]
+    OR?: DecayEventScalarWhereInput[]
+    NOT?: DecayEventScalarWhereInput | DecayEventScalarWhereInput[]
+    id?: StringFilter<"DecayEvent"> | string
+    postId?: StringFilter<"DecayEvent"> | string
+    balanceBefore?: DecimalFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    decayRate?: DecimalFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    tokensDecayed?: DecimalFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFilter<"DecayEvent"> | Decimal | DecimalJsLike | number | string
+    appliedAt?: DateTimeFilter<"DecayEvent"> | Date | string
+  }
+
   export type PostCreateWithoutCommentsInput = {
     id?: string
     content: string
     contentHash?: string | null
     totalTokensReceived?: Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
     queueLevel?: number
     queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
     visibilityScore?: Decimal | DecimalJsLike | number | string
     engagementVelocity?: Decimal | DecimalJsLike | number | string
     commentsCount?: number
@@ -9304,6 +22795,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     page: PageCreateNestedOneWithoutPostsInput
     account: AccountCreateNestedOneWithoutPostsInput
+    deleter?: AccountCreateNestedOneWithoutDeletedPostsInput
+    decayEvents?: DecayEventCreateNestedManyWithoutPostInput
   }
 
   export type PostUncheckedCreateWithoutCommentsInput = {
@@ -9314,8 +22807,17 @@ export namespace Prisma {
     contentHash?: string | null
     totalTokensReceived?: Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
     queueLevel?: number
     queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
     visibilityScore?: Decimal | DecimalJsLike | number | string
     engagementVelocity?: Decimal | DecimalJsLike | number | string
     commentsCount?: number
@@ -9323,8 +22825,10 @@ export namespace Prisma {
     isEdited?: boolean
     editedAt?: Date | string | null
     deletedAt?: Date | string | null
+    deletedBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    decayEvents?: DecayEventUncheckedCreateNestedManyWithoutPostInput
   }
 
   export type PostCreateOrConnectWithoutCommentsInput = {
@@ -9340,11 +22844,16 @@ export namespace Prisma {
     avatarUrl?: string | null
     isActive?: boolean
     isPrimary?: boolean
+    followersCount?: number
     postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
     account: AccountCreateNestedOneWithoutPagesInput
     posts?: PostCreateNestedManyWithoutPageInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderPageInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientPageInput
+    auditLogs?: AuditLogCreateNestedManyWithoutPageInput
   }
 
   export type PageUncheckedCreateWithoutCommentsInput = {
@@ -9356,10 +22865,15 @@ export namespace Prisma {
     avatarUrl?: string | null
     isActive?: boolean
     isPrimary?: boolean
+    followersCount?: number
     postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
     posts?: PostUncheckedCreateNestedManyWithoutPageInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderPageInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientPageInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPageInput
   }
 
   export type PageCreateOrConnectWithoutCommentsInput = {
@@ -9370,29 +22884,63 @@ export namespace Prisma {
   export type AccountCreateWithoutCommentsInput = {
     id?: string
     phone: string
-    tokenBalance?: number
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: number
     dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
     postsCreatedCount?: number
     commentsCreatedCount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     pages?: PageCreateNestedManyWithoutAccountInput
     posts?: PostCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionCreateNestedManyWithoutAccountInput
+    notifications?: NotificationCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostCreateNestedManyWithoutDeleterInput
   }
 
   export type AccountUncheckedCreateWithoutCommentsInput = {
     id?: string
     phone: string
-    tokenBalance?: number
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: number
     dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
     postsCreatedCount?: number
     commentsCreatedCount?: number
     createdAt?: Date | string
     updatedAt?: Date | string
     pages?: PageUncheckedCreateNestedManyWithoutAccountInput
     posts?: PostUncheckedCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionUncheckedCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionUncheckedCreateNestedManyWithoutAccountInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostUncheckedCreateNestedManyWithoutDeleterInput
   }
 
   export type AccountCreateOrConnectWithoutCommentsInput = {
@@ -9500,8 +23048,17 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     queueLevel?: IntFieldUpdateOperationsInput | number
     queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
     visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commentsCount?: IntFieldUpdateOperationsInput | number
@@ -9513,6 +23070,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     page?: PageUpdateOneRequiredWithoutPostsNestedInput
     account?: AccountUpdateOneRequiredWithoutPostsNestedInput
+    deleter?: AccountUpdateOneWithoutDeletedPostsNestedInput
+    decayEvents?: DecayEventUpdateManyWithoutPostNestedInput
   }
 
   export type PostUncheckedUpdateWithoutCommentsInput = {
@@ -9523,8 +23082,17 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     queueLevel?: IntFieldUpdateOperationsInput | number
     queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
     visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commentsCount?: IntFieldUpdateOperationsInput | number
@@ -9532,8 +23100,10 @@ export namespace Prisma {
     isEdited?: BoolFieldUpdateOperationsInput | boolean
     editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    decayEvents?: DecayEventUncheckedUpdateManyWithoutPostNestedInput
   }
 
   export type PageUpsertWithoutCommentsInput = {
@@ -9555,11 +23125,16 @@ export namespace Prisma {
     avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
     postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     account?: AccountUpdateOneRequiredWithoutPagesNestedInput
     posts?: PostUpdateManyWithoutPageNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderPageNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientPageNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutPageNestedInput
   }
 
   export type PageUncheckedUpdateWithoutCommentsInput = {
@@ -9571,10 +23146,15 @@ export namespace Prisma {
     avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
     postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     posts?: PostUncheckedUpdateManyWithoutPageNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderPageNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientPageNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutPageNestedInput
   }
 
   export type AccountUpsertWithoutCommentsInput = {
@@ -9591,29 +23171,63 @@ export namespace Prisma {
   export type AccountUpdateWithoutCommentsInput = {
     id?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
-    tokenBalance?: IntFieldUpdateOperationsInput | number
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
     dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
     postsCreatedCount?: IntFieldUpdateOperationsInput | number
     commentsCreatedCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pages?: PageUpdateManyWithoutAccountNestedInput
     posts?: PostUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUpdateManyWithoutDeleterNestedInput
   }
 
   export type AccountUncheckedUpdateWithoutCommentsInput = {
     id?: StringFieldUpdateOperationsInput | string
     phone?: StringFieldUpdateOperationsInput | string
-    tokenBalance?: IntFieldUpdateOperationsInput | number
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
     dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
     postsCreatedCount?: IntFieldUpdateOperationsInput | number
     commentsCreatedCount?: IntFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     pages?: PageUncheckedUpdateManyWithoutAccountNestedInput
     posts?: PostUncheckedUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUncheckedUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUncheckedUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUncheckedUpdateManyWithoutDeleterNestedInput
   }
 
   export type CommentUpsertWithoutRepliesInput = {
@@ -9677,6 +23291,1278 @@ export namespace Prisma {
     data: XOR<CommentUpdateManyMutationInput, CommentUncheckedUpdateManyWithoutParentCommentInput>
   }
 
+  export type AccountCreateWithoutSpentTransactionsInput = {
+    id?: string
+    phone: string
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: number
+    dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
+    postsCreatedCount?: number
+    commentsCreatedCount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageCreateNestedManyWithoutAccountInput
+    posts?: PostCreateNestedManyWithoutAccountInput
+    comments?: CommentCreateNestedManyWithoutAccountInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionCreateNestedManyWithoutAccountInput
+    notifications?: NotificationCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostCreateNestedManyWithoutDeleterInput
+  }
+
+  export type AccountUncheckedCreateWithoutSpentTransactionsInput = {
+    id?: string
+    phone: string
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: number
+    dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
+    postsCreatedCount?: number
+    commentsCreatedCount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageUncheckedCreateNestedManyWithoutAccountInput
+    posts?: PostUncheckedCreateNestedManyWithoutAccountInput
+    comments?: CommentUncheckedCreateNestedManyWithoutAccountInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionUncheckedCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionUncheckedCreateNestedManyWithoutAccountInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostUncheckedCreateNestedManyWithoutDeleterInput
+  }
+
+  export type AccountCreateOrConnectWithoutSpentTransactionsInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutSpentTransactionsInput, AccountUncheckedCreateWithoutSpentTransactionsInput>
+  }
+
+  export type PageCreateWithoutSpentTransactionsInput = {
+    id?: string
+    username: string
+    displayName: string
+    bio?: string | null
+    avatarUrl?: string | null
+    isActive?: boolean
+    isPrimary?: boolean
+    followersCount?: number
+    postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    account: AccountCreateNestedOneWithoutPagesInput
+    posts?: PostCreateNestedManyWithoutPageInput
+    comments?: CommentCreateNestedManyWithoutPageInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientPageInput
+    auditLogs?: AuditLogCreateNestedManyWithoutPageInput
+  }
+
+  export type PageUncheckedCreateWithoutSpentTransactionsInput = {
+    id?: string
+    accountId: string
+    username: string
+    displayName: string
+    bio?: string | null
+    avatarUrl?: string | null
+    isActive?: boolean
+    isPrimary?: boolean
+    followersCount?: number
+    postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    posts?: PostUncheckedCreateNestedManyWithoutPageInput
+    comments?: CommentUncheckedCreateNestedManyWithoutPageInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientPageInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPageInput
+  }
+
+  export type PageCreateOrConnectWithoutSpentTransactionsInput = {
+    where: PageWhereUniqueInput
+    create: XOR<PageCreateWithoutSpentTransactionsInput, PageUncheckedCreateWithoutSpentTransactionsInput>
+  }
+
+  export type AccountCreateWithoutReceivedTransactionsInput = {
+    id?: string
+    phone: string
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: number
+    dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
+    postsCreatedCount?: number
+    commentsCreatedCount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageCreateNestedManyWithoutAccountInput
+    posts?: PostCreateNestedManyWithoutAccountInput
+    comments?: CommentCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderAccountInput
+    taxCollections?: TaxCollectionCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionCreateNestedManyWithoutAccountInput
+    notifications?: NotificationCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostCreateNestedManyWithoutDeleterInput
+  }
+
+  export type AccountUncheckedCreateWithoutReceivedTransactionsInput = {
+    id?: string
+    phone: string
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: number
+    dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
+    postsCreatedCount?: number
+    commentsCreatedCount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageUncheckedCreateNestedManyWithoutAccountInput
+    posts?: PostUncheckedCreateNestedManyWithoutAccountInput
+    comments?: CommentUncheckedCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderAccountInput
+    taxCollections?: TaxCollectionUncheckedCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionUncheckedCreateNestedManyWithoutAccountInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostUncheckedCreateNestedManyWithoutDeleterInput
+  }
+
+  export type AccountCreateOrConnectWithoutReceivedTransactionsInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutReceivedTransactionsInput, AccountUncheckedCreateWithoutReceivedTransactionsInput>
+  }
+
+  export type PageCreateWithoutReceivedTransactionsInput = {
+    id?: string
+    username: string
+    displayName: string
+    bio?: string | null
+    avatarUrl?: string | null
+    isActive?: boolean
+    isPrimary?: boolean
+    followersCount?: number
+    postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    account: AccountCreateNestedOneWithoutPagesInput
+    posts?: PostCreateNestedManyWithoutPageInput
+    comments?: CommentCreateNestedManyWithoutPageInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderPageInput
+    auditLogs?: AuditLogCreateNestedManyWithoutPageInput
+  }
+
+  export type PageUncheckedCreateWithoutReceivedTransactionsInput = {
+    id?: string
+    accountId: string
+    username: string
+    displayName: string
+    bio?: string | null
+    avatarUrl?: string | null
+    isActive?: boolean
+    isPrimary?: boolean
+    followersCount?: number
+    postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    posts?: PostUncheckedCreateNestedManyWithoutPageInput
+    comments?: CommentUncheckedCreateNestedManyWithoutPageInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderPageInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutPageInput
+  }
+
+  export type PageCreateOrConnectWithoutReceivedTransactionsInput = {
+    where: PageWhereUniqueInput
+    create: XOR<PageCreateWithoutReceivedTransactionsInput, PageUncheckedCreateWithoutReceivedTransactionsInput>
+  }
+
+  export type AccountUpsertWithoutSpentTransactionsInput = {
+    update: XOR<AccountUpdateWithoutSpentTransactionsInput, AccountUncheckedUpdateWithoutSpentTransactionsInput>
+    create: XOR<AccountCreateWithoutSpentTransactionsInput, AccountUncheckedCreateWithoutSpentTransactionsInput>
+    where?: AccountWhereInput
+  }
+
+  export type AccountUpdateToOneWithWhereWithoutSpentTransactionsInput = {
+    where?: AccountWhereInput
+    data: XOR<AccountUpdateWithoutSpentTransactionsInput, AccountUncheckedUpdateWithoutSpentTransactionsInput>
+  }
+
+  export type AccountUpdateWithoutSpentTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
+    dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
+    postsCreatedCount?: IntFieldUpdateOperationsInput | number
+    commentsCreatedCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUpdateManyWithoutAccountNestedInput
+    posts?: PostUpdateManyWithoutAccountNestedInput
+    comments?: CommentUpdateManyWithoutAccountNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUpdateManyWithoutDeleterNestedInput
+  }
+
+  export type AccountUncheckedUpdateWithoutSpentTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
+    dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
+    postsCreatedCount?: IntFieldUpdateOperationsInput | number
+    commentsCreatedCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUncheckedUpdateManyWithoutAccountNestedInput
+    posts?: PostUncheckedUpdateManyWithoutAccountNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutAccountNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUncheckedUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUncheckedUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUncheckedUpdateManyWithoutDeleterNestedInput
+  }
+
+  export type PageUpsertWithoutSpentTransactionsInput = {
+    update: XOR<PageUpdateWithoutSpentTransactionsInput, PageUncheckedUpdateWithoutSpentTransactionsInput>
+    create: XOR<PageCreateWithoutSpentTransactionsInput, PageUncheckedCreateWithoutSpentTransactionsInput>
+    where?: PageWhereInput
+  }
+
+  export type PageUpdateToOneWithWhereWithoutSpentTransactionsInput = {
+    where?: PageWhereInput
+    data: XOR<PageUpdateWithoutSpentTransactionsInput, PageUncheckedUpdateWithoutSpentTransactionsInput>
+  }
+
+  export type PageUpdateWithoutSpentTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
+    postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    account?: AccountUpdateOneRequiredWithoutPagesNestedInput
+    posts?: PostUpdateManyWithoutPageNestedInput
+    comments?: CommentUpdateManyWithoutPageNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientPageNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutPageNestedInput
+  }
+
+  export type PageUncheckedUpdateWithoutSpentTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
+    postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    posts?: PostUncheckedUpdateManyWithoutPageNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutPageNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientPageNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutPageNestedInput
+  }
+
+  export type AccountUpsertWithoutReceivedTransactionsInput = {
+    update: XOR<AccountUpdateWithoutReceivedTransactionsInput, AccountUncheckedUpdateWithoutReceivedTransactionsInput>
+    create: XOR<AccountCreateWithoutReceivedTransactionsInput, AccountUncheckedCreateWithoutReceivedTransactionsInput>
+    where?: AccountWhereInput
+  }
+
+  export type AccountUpdateToOneWithWhereWithoutReceivedTransactionsInput = {
+    where?: AccountWhereInput
+    data: XOR<AccountUpdateWithoutReceivedTransactionsInput, AccountUncheckedUpdateWithoutReceivedTransactionsInput>
+  }
+
+  export type AccountUpdateWithoutReceivedTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
+    dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
+    postsCreatedCount?: IntFieldUpdateOperationsInput | number
+    commentsCreatedCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUpdateManyWithoutAccountNestedInput
+    posts?: PostUpdateManyWithoutAccountNestedInput
+    comments?: CommentUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderAccountNestedInput
+    taxCollections?: TaxCollectionUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUpdateManyWithoutDeleterNestedInput
+  }
+
+  export type AccountUncheckedUpdateWithoutReceivedTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
+    dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
+    postsCreatedCount?: IntFieldUpdateOperationsInput | number
+    commentsCreatedCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUncheckedUpdateManyWithoutAccountNestedInput
+    posts?: PostUncheckedUpdateManyWithoutAccountNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderAccountNestedInput
+    taxCollections?: TaxCollectionUncheckedUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUncheckedUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUncheckedUpdateManyWithoutDeleterNestedInput
+  }
+
+  export type PageUpsertWithoutReceivedTransactionsInput = {
+    update: XOR<PageUpdateWithoutReceivedTransactionsInput, PageUncheckedUpdateWithoutReceivedTransactionsInput>
+    create: XOR<PageCreateWithoutReceivedTransactionsInput, PageUncheckedCreateWithoutReceivedTransactionsInput>
+    where?: PageWhereInput
+  }
+
+  export type PageUpdateToOneWithWhereWithoutReceivedTransactionsInput = {
+    where?: PageWhereInput
+    data: XOR<PageUpdateWithoutReceivedTransactionsInput, PageUncheckedUpdateWithoutReceivedTransactionsInput>
+  }
+
+  export type PageUpdateWithoutReceivedTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
+    postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    account?: AccountUpdateOneRequiredWithoutPagesNestedInput
+    posts?: PostUpdateManyWithoutPageNestedInput
+    comments?: CommentUpdateManyWithoutPageNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderPageNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutPageNestedInput
+  }
+
+  export type PageUncheckedUpdateWithoutReceivedTransactionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
+    postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    posts?: PostUncheckedUpdateManyWithoutPageNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutPageNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderPageNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutPageNestedInput
+  }
+
+  export type AccountCreateWithoutTaxCollectionsInput = {
+    id?: string
+    phone: string
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: number
+    dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
+    postsCreatedCount?: number
+    commentsCreatedCount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageCreateNestedManyWithoutAccountInput
+    posts?: PostCreateNestedManyWithoutAccountInput
+    comments?: CommentCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientAccountInput
+    stipends?: StipendDistributionCreateNestedManyWithoutAccountInput
+    notifications?: NotificationCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostCreateNestedManyWithoutDeleterInput
+  }
+
+  export type AccountUncheckedCreateWithoutTaxCollectionsInput = {
+    id?: string
+    phone: string
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: number
+    dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
+    postsCreatedCount?: number
+    commentsCreatedCount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageUncheckedCreateNestedManyWithoutAccountInput
+    posts?: PostUncheckedCreateNestedManyWithoutAccountInput
+    comments?: CommentUncheckedCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientAccountInput
+    stipends?: StipendDistributionUncheckedCreateNestedManyWithoutAccountInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostUncheckedCreateNestedManyWithoutDeleterInput
+  }
+
+  export type AccountCreateOrConnectWithoutTaxCollectionsInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutTaxCollectionsInput, AccountUncheckedCreateWithoutTaxCollectionsInput>
+  }
+
+  export type AccountUpsertWithoutTaxCollectionsInput = {
+    update: XOR<AccountUpdateWithoutTaxCollectionsInput, AccountUncheckedUpdateWithoutTaxCollectionsInput>
+    create: XOR<AccountCreateWithoutTaxCollectionsInput, AccountUncheckedCreateWithoutTaxCollectionsInput>
+    where?: AccountWhereInput
+  }
+
+  export type AccountUpdateToOneWithWhereWithoutTaxCollectionsInput = {
+    where?: AccountWhereInput
+    data: XOR<AccountUpdateWithoutTaxCollectionsInput, AccountUncheckedUpdateWithoutTaxCollectionsInput>
+  }
+
+  export type AccountUpdateWithoutTaxCollectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
+    dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
+    postsCreatedCount?: IntFieldUpdateOperationsInput | number
+    commentsCreatedCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUpdateManyWithoutAccountNestedInput
+    posts?: PostUpdateManyWithoutAccountNestedInput
+    comments?: CommentUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientAccountNestedInput
+    stipends?: StipendDistributionUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUpdateManyWithoutDeleterNestedInput
+  }
+
+  export type AccountUncheckedUpdateWithoutTaxCollectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
+    dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
+    postsCreatedCount?: IntFieldUpdateOperationsInput | number
+    commentsCreatedCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUncheckedUpdateManyWithoutAccountNestedInput
+    posts?: PostUncheckedUpdateManyWithoutAccountNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientAccountNestedInput
+    stipends?: StipendDistributionUncheckedUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUncheckedUpdateManyWithoutDeleterNestedInput
+  }
+
+  export type AccountCreateWithoutStipendsInput = {
+    id?: string
+    phone: string
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: number
+    dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
+    postsCreatedCount?: number
+    commentsCreatedCount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageCreateNestedManyWithoutAccountInput
+    posts?: PostCreateNestedManyWithoutAccountInput
+    comments?: CommentCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionCreateNestedManyWithoutAccountInput
+    notifications?: NotificationCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostCreateNestedManyWithoutDeleterInput
+  }
+
+  export type AccountUncheckedCreateWithoutStipendsInput = {
+    id?: string
+    phone: string
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: number
+    dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
+    postsCreatedCount?: number
+    commentsCreatedCount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageUncheckedCreateNestedManyWithoutAccountInput
+    posts?: PostUncheckedCreateNestedManyWithoutAccountInput
+    comments?: CommentUncheckedCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionUncheckedCreateNestedManyWithoutAccountInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostUncheckedCreateNestedManyWithoutDeleterInput
+  }
+
+  export type AccountCreateOrConnectWithoutStipendsInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutStipendsInput, AccountUncheckedCreateWithoutStipendsInput>
+  }
+
+  export type AccountUpsertWithoutStipendsInput = {
+    update: XOR<AccountUpdateWithoutStipendsInput, AccountUncheckedUpdateWithoutStipendsInput>
+    create: XOR<AccountCreateWithoutStipendsInput, AccountUncheckedCreateWithoutStipendsInput>
+    where?: AccountWhereInput
+  }
+
+  export type AccountUpdateToOneWithWhereWithoutStipendsInput = {
+    where?: AccountWhereInput
+    data: XOR<AccountUpdateWithoutStipendsInput, AccountUncheckedUpdateWithoutStipendsInput>
+  }
+
+  export type AccountUpdateWithoutStipendsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
+    dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
+    postsCreatedCount?: IntFieldUpdateOperationsInput | number
+    commentsCreatedCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUpdateManyWithoutAccountNestedInput
+    posts?: PostUpdateManyWithoutAccountNestedInput
+    comments?: CommentUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUpdateManyWithoutDeleterNestedInput
+  }
+
+  export type AccountUncheckedUpdateWithoutStipendsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
+    dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
+    postsCreatedCount?: IntFieldUpdateOperationsInput | number
+    commentsCreatedCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUncheckedUpdateManyWithoutAccountNestedInput
+    posts?: PostUncheckedUpdateManyWithoutAccountNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUncheckedUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUncheckedUpdateManyWithoutDeleterNestedInput
+  }
+
+  export type PostCreateWithoutDecayEventsInput = {
+    id?: string
+    content: string
+    contentHash?: string | null
+    totalTokensReceived?: Decimal | DecimalJsLike | number | string
+    uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
+    queueLevel?: number
+    queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
+    visibilityScore?: Decimal | DecimalJsLike | number | string
+    engagementVelocity?: Decimal | DecimalJsLike | number | string
+    commentsCount?: number
+    viewsCount?: bigint | number
+    isEdited?: boolean
+    editedAt?: Date | string | null
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    page: PageCreateNestedOneWithoutPostsInput
+    account: AccountCreateNestedOneWithoutPostsInput
+    deleter?: AccountCreateNestedOneWithoutDeletedPostsInput
+    comments?: CommentCreateNestedManyWithoutPostInput
+  }
+
+  export type PostUncheckedCreateWithoutDecayEventsInput = {
+    id?: string
+    pageId: string
+    accountId: string
+    content: string
+    contentHash?: string | null
+    totalTokensReceived?: Decimal | DecimalJsLike | number | string
+    uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
+    queueLevel?: number
+    queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
+    visibilityScore?: Decimal | DecimalJsLike | number | string
+    engagementVelocity?: Decimal | DecimalJsLike | number | string
+    commentsCount?: number
+    viewsCount?: bigint | number
+    isEdited?: boolean
+    editedAt?: Date | string | null
+    deletedAt?: Date | string | null
+    deletedBy?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    comments?: CommentUncheckedCreateNestedManyWithoutPostInput
+  }
+
+  export type PostCreateOrConnectWithoutDecayEventsInput = {
+    where: PostWhereUniqueInput
+    create: XOR<PostCreateWithoutDecayEventsInput, PostUncheckedCreateWithoutDecayEventsInput>
+  }
+
+  export type PostUpsertWithoutDecayEventsInput = {
+    update: XOR<PostUpdateWithoutDecayEventsInput, PostUncheckedUpdateWithoutDecayEventsInput>
+    create: XOR<PostCreateWithoutDecayEventsInput, PostUncheckedCreateWithoutDecayEventsInput>
+    where?: PostWhereInput
+  }
+
+  export type PostUpdateToOneWithWhereWithoutDecayEventsInput = {
+    where?: PostWhereInput
+    data: XOR<PostUpdateWithoutDecayEventsInput, PostUncheckedUpdateWithoutDecayEventsInput>
+  }
+
+  export type PostUpdateWithoutDecayEventsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    queueLevel?: IntFieldUpdateOperationsInput | number
+    queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
+    visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commentsCount?: IntFieldUpdateOperationsInput | number
+    viewsCount?: BigIntFieldUpdateOperationsInput | bigint | number
+    isEdited?: BoolFieldUpdateOperationsInput | boolean
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    page?: PageUpdateOneRequiredWithoutPostsNestedInput
+    account?: AccountUpdateOneRequiredWithoutPostsNestedInput
+    deleter?: AccountUpdateOneWithoutDeletedPostsNestedInput
+    comments?: CommentUpdateManyWithoutPostNestedInput
+  }
+
+  export type PostUncheckedUpdateWithoutDecayEventsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageId?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    queueLevel?: IntFieldUpdateOperationsInput | number
+    queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
+    visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commentsCount?: IntFieldUpdateOperationsInput | number
+    viewsCount?: BigIntFieldUpdateOperationsInput | bigint | number
+    isEdited?: BoolFieldUpdateOperationsInput | boolean
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    comments?: CommentUncheckedUpdateManyWithoutPostNestedInput
+  }
+
+  export type AccountCreateWithoutNotificationsInput = {
+    id?: string
+    phone: string
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: number
+    dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
+    postsCreatedCount?: number
+    commentsCreatedCount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageCreateNestedManyWithoutAccountInput
+    posts?: PostCreateNestedManyWithoutAccountInput
+    comments?: CommentCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostCreateNestedManyWithoutDeleterInput
+  }
+
+  export type AccountUncheckedCreateWithoutNotificationsInput = {
+    id?: string
+    phone: string
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: number
+    dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
+    postsCreatedCount?: number
+    commentsCreatedCount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageUncheckedCreateNestedManyWithoutAccountInput
+    posts?: PostUncheckedCreateNestedManyWithoutAccountInput
+    comments?: CommentUncheckedCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionUncheckedCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionUncheckedCreateNestedManyWithoutAccountInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostUncheckedCreateNestedManyWithoutDeleterInput
+  }
+
+  export type AccountCreateOrConnectWithoutNotificationsInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutNotificationsInput, AccountUncheckedCreateWithoutNotificationsInput>
+  }
+
+  export type AccountUpsertWithoutNotificationsInput = {
+    update: XOR<AccountUpdateWithoutNotificationsInput, AccountUncheckedUpdateWithoutNotificationsInput>
+    create: XOR<AccountCreateWithoutNotificationsInput, AccountUncheckedCreateWithoutNotificationsInput>
+    where?: AccountWhereInput
+  }
+
+  export type AccountUpdateToOneWithWhereWithoutNotificationsInput = {
+    where?: AccountWhereInput
+    data: XOR<AccountUpdateWithoutNotificationsInput, AccountUncheckedUpdateWithoutNotificationsInput>
+  }
+
+  export type AccountUpdateWithoutNotificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
+    dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
+    postsCreatedCount?: IntFieldUpdateOperationsInput | number
+    commentsCreatedCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUpdateManyWithoutAccountNestedInput
+    posts?: PostUpdateManyWithoutAccountNestedInput
+    comments?: CommentUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUpdateManyWithoutDeleterNestedInput
+  }
+
+  export type AccountUncheckedUpdateWithoutNotificationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
+    dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
+    postsCreatedCount?: IntFieldUpdateOperationsInput | number
+    commentsCreatedCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUncheckedUpdateManyWithoutAccountNestedInput
+    posts?: PostUncheckedUpdateManyWithoutAccountNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUncheckedUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUncheckedUpdateManyWithoutAccountNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUncheckedUpdateManyWithoutDeleterNestedInput
+  }
+
+  export type AccountCreateWithoutAuditLogsInput = {
+    id?: string
+    phone: string
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: number
+    dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
+    postsCreatedCount?: number
+    commentsCreatedCount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageCreateNestedManyWithoutAccountInput
+    posts?: PostCreateNestedManyWithoutAccountInput
+    comments?: CommentCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionCreateNestedManyWithoutAccountInput
+    notifications?: NotificationCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostCreateNestedManyWithoutDeleterInput
+  }
+
+  export type AccountUncheckedCreateWithoutAuditLogsInput = {
+    id?: string
+    phone: string
+    phoneVerifiedAt: Date | string
+    tokenBalance?: Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: Date | string | null
+    lastStipendReceivedAt?: Date | string | null
+    totalTaxPaid?: Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: number
+    dailyCommentsResetAt?: Date | string
+    lastActiveAt?: Date | string
+    isEarlyAdopter?: boolean
+    weeksSinceSignup?: number
+    postsCreatedCount?: number
+    commentsCreatedCount?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    pages?: PageUncheckedCreateNestedManyWithoutAccountInput
+    posts?: PostUncheckedCreateNestedManyWithoutAccountInput
+    comments?: CommentUncheckedCreateNestedManyWithoutAccountInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderAccountInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientAccountInput
+    taxCollections?: TaxCollectionUncheckedCreateNestedManyWithoutAccountInput
+    stipends?: StipendDistributionUncheckedCreateNestedManyWithoutAccountInput
+    notifications?: NotificationUncheckedCreateNestedManyWithoutAccountInput
+    deletedPosts?: PostUncheckedCreateNestedManyWithoutDeleterInput
+  }
+
+  export type AccountCreateOrConnectWithoutAuditLogsInput = {
+    where: AccountWhereUniqueInput
+    create: XOR<AccountCreateWithoutAuditLogsInput, AccountUncheckedCreateWithoutAuditLogsInput>
+  }
+
+  export type PageCreateWithoutAuditLogsInput = {
+    id?: string
+    username: string
+    displayName: string
+    bio?: string | null
+    avatarUrl?: string | null
+    isActive?: boolean
+    isPrimary?: boolean
+    followersCount?: number
+    postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    account: AccountCreateNestedOneWithoutPagesInput
+    posts?: PostCreateNestedManyWithoutPageInput
+    comments?: CommentCreateNestedManyWithoutPageInput
+    spentTransactions?: TokenTransactionCreateNestedManyWithoutSpenderPageInput
+    receivedTransactions?: TokenTransactionCreateNestedManyWithoutRecipientPageInput
+  }
+
+  export type PageUncheckedCreateWithoutAuditLogsInput = {
+    id?: string
+    accountId: string
+    username: string
+    displayName: string
+    bio?: string | null
+    avatarUrl?: string | null
+    isActive?: boolean
+    isPrimary?: boolean
+    followersCount?: number
+    postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    posts?: PostUncheckedCreateNestedManyWithoutPageInput
+    comments?: CommentUncheckedCreateNestedManyWithoutPageInput
+    spentTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutSpenderPageInput
+    receivedTransactions?: TokenTransactionUncheckedCreateNestedManyWithoutRecipientPageInput
+  }
+
+  export type PageCreateOrConnectWithoutAuditLogsInput = {
+    where: PageWhereUniqueInput
+    create: XOR<PageCreateWithoutAuditLogsInput, PageUncheckedCreateWithoutAuditLogsInput>
+  }
+
+  export type AccountUpsertWithoutAuditLogsInput = {
+    update: XOR<AccountUpdateWithoutAuditLogsInput, AccountUncheckedUpdateWithoutAuditLogsInput>
+    create: XOR<AccountCreateWithoutAuditLogsInput, AccountUncheckedCreateWithoutAuditLogsInput>
+    where?: AccountWhereInput
+  }
+
+  export type AccountUpdateToOneWithWhereWithoutAuditLogsInput = {
+    where?: AccountWhereInput
+    data: XOR<AccountUpdateWithoutAuditLogsInput, AccountUncheckedUpdateWithoutAuditLogsInput>
+  }
+
+  export type AccountUpdateWithoutAuditLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
+    dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
+    postsCreatedCount?: IntFieldUpdateOperationsInput | number
+    commentsCreatedCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUpdateManyWithoutAccountNestedInput
+    posts?: PostUpdateManyWithoutAccountNestedInput
+    comments?: CommentUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUpdateManyWithoutDeleterNestedInput
+  }
+
+  export type AccountUncheckedUpdateWithoutAuditLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    phone?: StringFieldUpdateOperationsInput | string
+    phoneVerifiedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    tokenBalance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensEarnedLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensSpentLifetime?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastTaxCollectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastStipendReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    totalTaxPaid?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipendReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dailyCommentsFreeRemaining?: IntFieldUpdateOperationsInput | number
+    dailyCommentsResetAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastActiveAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    isEarlyAdopter?: BoolFieldUpdateOperationsInput | boolean
+    weeksSinceSignup?: IntFieldUpdateOperationsInput | number
+    postsCreatedCount?: IntFieldUpdateOperationsInput | number
+    commentsCreatedCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    pages?: PageUncheckedUpdateManyWithoutAccountNestedInput
+    posts?: PostUncheckedUpdateManyWithoutAccountNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutAccountNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderAccountNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientAccountNestedInput
+    taxCollections?: TaxCollectionUncheckedUpdateManyWithoutAccountNestedInput
+    stipends?: StipendDistributionUncheckedUpdateManyWithoutAccountNestedInput
+    notifications?: NotificationUncheckedUpdateManyWithoutAccountNestedInput
+    deletedPosts?: PostUncheckedUpdateManyWithoutDeleterNestedInput
+  }
+
+  export type PageUpsertWithoutAuditLogsInput = {
+    update: XOR<PageUpdateWithoutAuditLogsInput, PageUncheckedUpdateWithoutAuditLogsInput>
+    create: XOR<PageCreateWithoutAuditLogsInput, PageUncheckedCreateWithoutAuditLogsInput>
+    where?: PageWhereInput
+  }
+
+  export type PageUpdateToOneWithWhereWithoutAuditLogsInput = {
+    where?: PageWhereInput
+    data: XOR<PageUpdateWithoutAuditLogsInput, PageUncheckedUpdateWithoutAuditLogsInput>
+  }
+
+  export type PageUpdateWithoutAuditLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
+    postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    account?: AccountUpdateOneRequiredWithoutPagesNestedInput
+    posts?: PostUpdateManyWithoutPageNestedInput
+    comments?: CommentUpdateManyWithoutPageNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderPageNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientPageNestedInput
+  }
+
+  export type PageUncheckedUpdateWithoutAuditLogsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    username?: StringFieldUpdateOperationsInput | string
+    displayName?: StringFieldUpdateOperationsInput | string
+    bio?: NullableStringFieldUpdateOperationsInput | string | null
+    avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
+    postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    posts?: PostUncheckedUpdateManyWithoutPageNestedInput
+    comments?: CommentUncheckedUpdateManyWithoutPageNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderPageNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientPageNestedInput
+  }
+
   export type PageCreateManyAccountInput = {
     id?: string
     username: string
@@ -9685,7 +24571,9 @@ export namespace Prisma {
     avatarUrl?: string | null
     isActive?: boolean
     isPrimary?: boolean
+    followersCount?: number
     postsCount?: number
+    totalTokensEarned?: Decimal | DecimalJsLike | number | string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -9697,8 +24585,17 @@ export namespace Prisma {
     contentHash?: string | null
     totalTokensReceived?: Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
     queueLevel?: number
     queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
     visibilityScore?: Decimal | DecimalJsLike | number | string
     engagementVelocity?: Decimal | DecimalJsLike | number | string
     commentsCount?: number
@@ -9706,6 +24603,7 @@ export namespace Prisma {
     isEdited?: boolean
     editedAt?: Date | string | null
     deletedAt?: Date | string | null
+    deletedBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -9726,6 +24624,113 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type TokenTransactionCreateManySpenderAccountInput = {
+    id?: string
+    spenderPageId?: string | null
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal | DecimalJsLike | number | string
+    tokensToCreator: Decimal | DecimalJsLike | number | string
+    tokensToGovernment: Decimal | DecimalJsLike | number | string
+    tokensBurned: Decimal | DecimalJsLike | number | string
+    recipientAccountId?: string | null
+    recipientPageId?: string | null
+    canUnlikeUntil: Date | string
+    unlikedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type TokenTransactionCreateManyRecipientAccountInput = {
+    id?: string
+    spenderAccountId: string
+    spenderPageId?: string | null
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal | DecimalJsLike | number | string
+    tokensToCreator: Decimal | DecimalJsLike | number | string
+    tokensToGovernment: Decimal | DecimalJsLike | number | string
+    tokensBurned: Decimal | DecimalJsLike | number | string
+    recipientPageId?: string | null
+    canUnlikeUntil: Date | string
+    unlikedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type TaxCollectionCreateManyAccountInput = {
+    id?: string
+    balanceBefore: Decimal | DecimalJsLike | number | string
+    taxBracket: string
+    taxRate: Decimal | DecimalJsLike | number | string
+    tokensTaxed: Decimal | DecimalJsLike | number | string
+    balanceAfter: Decimal | DecimalJsLike | number | string
+    collectedAt?: Date | string
+  }
+
+  export type StipendDistributionCreateManyAccountInput = {
+    id?: string
+    baseStipend: Decimal | DecimalJsLike | number | string
+    engagementBonus?: Decimal | DecimalJsLike | number | string
+    newUserBonus?: Decimal | DecimalJsLike | number | string
+    totalStipend: Decimal | DecimalJsLike | number | string
+    wasActive: boolean
+    tokensEarnedLastWeek?: Decimal | DecimalJsLike | number | string
+    distributedAt?: Date | string
+  }
+
+  export type NotificationCreateManyAccountInput = {
+    id?: string
+    type: string
+    title: string
+    message: string
+    referenceType?: string | null
+    referenceId?: string | null
+    isRead?: boolean
+    readAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type AuditLogCreateManyAccountInput = {
+    id?: bigint | number
+    pageId?: string | null
+    action: string
+    entityType?: string | null
+    entityId?: string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
+  export type PostCreateManyDeleterInput = {
+    id?: string
+    pageId: string
+    accountId: string
+    content: string
+    contentHash?: string | null
+    totalTokensReceived?: Decimal | DecimalJsLike | number | string
+    uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
+    queueLevel?: number
+    queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
+    visibilityScore?: Decimal | DecimalJsLike | number | string
+    engagementVelocity?: Decimal | DecimalJsLike | number | string
+    commentsCount?: number
+    viewsCount?: bigint | number
+    isEdited?: boolean
+    editedAt?: Date | string | null
+    deletedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type PageUpdateWithoutAccountInput = {
     id?: StringFieldUpdateOperationsInput | string
     username?: StringFieldUpdateOperationsInput | string
@@ -9734,11 +24739,16 @@ export namespace Prisma {
     avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
     postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     posts?: PostUpdateManyWithoutPageNestedInput
     comments?: CommentUpdateManyWithoutPageNestedInput
+    spentTransactions?: TokenTransactionUpdateManyWithoutSpenderPageNestedInput
+    receivedTransactions?: TokenTransactionUpdateManyWithoutRecipientPageNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutPageNestedInput
   }
 
   export type PageUncheckedUpdateWithoutAccountInput = {
@@ -9749,11 +24759,16 @@ export namespace Prisma {
     avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
     postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     posts?: PostUncheckedUpdateManyWithoutPageNestedInput
     comments?: CommentUncheckedUpdateManyWithoutPageNestedInput
+    spentTransactions?: TokenTransactionUncheckedUpdateManyWithoutSpenderPageNestedInput
+    receivedTransactions?: TokenTransactionUncheckedUpdateManyWithoutRecipientPageNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutPageNestedInput
   }
 
   export type PageUncheckedUpdateManyWithoutAccountInput = {
@@ -9764,7 +24779,9 @@ export namespace Prisma {
     avatarUrl?: NullableStringFieldUpdateOperationsInput | string | null
     isActive?: BoolFieldUpdateOperationsInput | boolean
     isPrimary?: BoolFieldUpdateOperationsInput | boolean
+    followersCount?: IntFieldUpdateOperationsInput | number
     postsCount?: IntFieldUpdateOperationsInput | number
+    totalTokensEarned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -9775,8 +24792,17 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     queueLevel?: IntFieldUpdateOperationsInput | number
     queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
     visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commentsCount?: IntFieldUpdateOperationsInput | number
@@ -9787,7 +24813,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     page?: PageUpdateOneRequiredWithoutPostsNestedInput
+    deleter?: AccountUpdateOneWithoutDeletedPostsNestedInput
     comments?: CommentUpdateManyWithoutPostNestedInput
+    decayEvents?: DecayEventUpdateManyWithoutPostNestedInput
   }
 
   export type PostUncheckedUpdateWithoutAccountInput = {
@@ -9797,8 +24825,17 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     queueLevel?: IntFieldUpdateOperationsInput | number
     queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
     visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commentsCount?: IntFieldUpdateOperationsInput | number
@@ -9806,9 +24843,11 @@ export namespace Prisma {
     isEdited?: BoolFieldUpdateOperationsInput | boolean
     editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     comments?: CommentUncheckedUpdateManyWithoutPostNestedInput
+    decayEvents?: DecayEventUncheckedUpdateManyWithoutPostNestedInput
   }
 
   export type PostUncheckedUpdateManyWithoutAccountInput = {
@@ -9818,8 +24857,17 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     queueLevel?: IntFieldUpdateOperationsInput | number
     queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
     visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commentsCount?: IntFieldUpdateOperationsInput | number
@@ -9827,6 +24875,7 @@ export namespace Prisma {
     isEdited?: BoolFieldUpdateOperationsInput | boolean
     editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -9881,6 +24930,331 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type TokenTransactionUpdateWithoutSpenderAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    spenderPage?: PageUpdateOneWithoutSpentTransactionsNestedInput
+    recipientAccount?: AccountUpdateOneWithoutReceivedTransactionsNestedInput
+    recipientPage?: PageUpdateOneWithoutReceivedTransactionsNestedInput
+  }
+
+  export type TokenTransactionUncheckedUpdateWithoutSpenderAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    spenderPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    recipientAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TokenTransactionUncheckedUpdateManyWithoutSpenderAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    spenderPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    recipientAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TokenTransactionUpdateWithoutRecipientAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    spenderAccount?: AccountUpdateOneRequiredWithoutSpentTransactionsNestedInput
+    spenderPage?: PageUpdateOneWithoutSpentTransactionsNestedInput
+    recipientPage?: PageUpdateOneWithoutReceivedTransactionsNestedInput
+  }
+
+  export type TokenTransactionUncheckedUpdateWithoutRecipientAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    spenderAccountId?: StringFieldUpdateOperationsInput | string
+    spenderPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    recipientPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TokenTransactionUncheckedUpdateManyWithoutRecipientAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    spenderAccountId?: StringFieldUpdateOperationsInput | string
+    spenderPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    recipientPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaxCollectionUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    balanceBefore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxBracket?: StringFieldUpdateOperationsInput | string
+    taxRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensTaxed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    collectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaxCollectionUncheckedUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    balanceBefore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxBracket?: StringFieldUpdateOperationsInput | string
+    taxRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensTaxed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    collectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TaxCollectionUncheckedUpdateManyWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    balanceBefore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxBracket?: StringFieldUpdateOperationsInput | string
+    taxRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensTaxed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    collectedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StipendDistributionUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    baseStipend?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    engagementBonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newUserBonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipend?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    wasActive?: BoolFieldUpdateOperationsInput | boolean
+    tokensEarnedLastWeek?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StipendDistributionUncheckedUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    baseStipend?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    engagementBonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newUserBonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipend?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    wasActive?: BoolFieldUpdateOperationsInput | boolean
+    tokensEarnedLastWeek?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StipendDistributionUncheckedUpdateManyWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    baseStipend?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    engagementBonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newUserBonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalStipend?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    wasActive?: BoolFieldUpdateOperationsInput | boolean
+    tokensEarnedLastWeek?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    distributedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    referenceType?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    referenceType?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type NotificationUncheckedUpdateManyWithoutAccountInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
+    title?: StringFieldUpdateOperationsInput | string
+    message?: StringFieldUpdateOperationsInput | string
+    referenceType?: NullableStringFieldUpdateOperationsInput | string | null
+    referenceId?: NullableStringFieldUpdateOperationsInput | string | null
+    isRead?: BoolFieldUpdateOperationsInput | boolean
+    readAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuditLogUpdateWithoutAccountInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    action?: StringFieldUpdateOperationsInput | string
+    entityType?: NullableStringFieldUpdateOperationsInput | string | null
+    entityId?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    page?: PageUpdateOneWithoutAuditLogsNestedInput
+  }
+
+  export type AuditLogUncheckedUpdateWithoutAccountInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    pageId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    entityType?: NullableStringFieldUpdateOperationsInput | string | null
+    entityId?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuditLogUncheckedUpdateManyWithoutAccountInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    pageId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    entityType?: NullableStringFieldUpdateOperationsInput | string | null
+    entityId?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PostUpdateWithoutDeleterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    queueLevel?: IntFieldUpdateOperationsInput | number
+    queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
+    visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commentsCount?: IntFieldUpdateOperationsInput | number
+    viewsCount?: BigIntFieldUpdateOperationsInput | bigint | number
+    isEdited?: BoolFieldUpdateOperationsInput | boolean
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    page?: PageUpdateOneRequiredWithoutPostsNestedInput
+    account?: AccountUpdateOneRequiredWithoutPostsNestedInput
+    comments?: CommentUpdateManyWithoutPostNestedInput
+    decayEvents?: DecayEventUpdateManyWithoutPostNestedInput
+  }
+
+  export type PostUncheckedUpdateWithoutDeleterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageId?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    queueLevel?: IntFieldUpdateOperationsInput | number
+    queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
+    visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commentsCount?: IntFieldUpdateOperationsInput | number
+    viewsCount?: BigIntFieldUpdateOperationsInput | bigint | number
+    isEdited?: BoolFieldUpdateOperationsInput | boolean
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    comments?: CommentUncheckedUpdateManyWithoutPostNestedInput
+    decayEvents?: DecayEventUncheckedUpdateManyWithoutPostNestedInput
+  }
+
+  export type PostUncheckedUpdateManyWithoutDeleterInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pageId?: StringFieldUpdateOperationsInput | string
+    accountId?: StringFieldUpdateOperationsInput | string
+    content?: StringFieldUpdateOperationsInput | string
+    contentHash?: NullableStringFieldUpdateOperationsInput | string | null
+    totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    queueLevel?: IntFieldUpdateOperationsInput | number
+    queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
+    visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commentsCount?: IntFieldUpdateOperationsInput | number
+    viewsCount?: BigIntFieldUpdateOperationsInput | bigint | number
+    isEdited?: BoolFieldUpdateOperationsInput | boolean
+    editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type PostCreateManyPageInput = {
     id?: string
     accountId: string
@@ -9888,8 +25262,17 @@ export namespace Prisma {
     contentHash?: string | null
     totalTokensReceived?: Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: number
+    peakTokenPercentage?: Decimal | DecimalJsLike | number | string
     queueLevel?: number
     queueEnteredAt?: Date | string
+    lastQueuePromotionAt?: Date | string | null
+    lastQueueDemotionAt?: Date | string | null
+    decayRate?: Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: Date | string
+    lastTokenReceivedAt?: Date | string | null
+    tokensLostToDecay?: Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: Date | string | null
+    boostCount?: number
     visibilityScore?: Decimal | DecimalJsLike | number | string
     engagementVelocity?: Decimal | DecimalJsLike | number | string
     commentsCount?: number
@@ -9897,6 +25280,7 @@ export namespace Prisma {
     isEdited?: boolean
     editedAt?: Date | string | null
     deletedAt?: Date | string | null
+    deletedBy?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -9917,14 +25301,67 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type TokenTransactionCreateManySpenderPageInput = {
+    id?: string
+    spenderAccountId: string
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal | DecimalJsLike | number | string
+    tokensToCreator: Decimal | DecimalJsLike | number | string
+    tokensToGovernment: Decimal | DecimalJsLike | number | string
+    tokensBurned: Decimal | DecimalJsLike | number | string
+    recipientAccountId?: string | null
+    recipientPageId?: string | null
+    canUnlikeUntil: Date | string
+    unlikedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type TokenTransactionCreateManyRecipientPageInput = {
+    id?: string
+    spenderAccountId: string
+    spenderPageId?: string | null
+    targetType: string
+    targetId: string
+    tokensSpent: Decimal | DecimalJsLike | number | string
+    tokensToCreator: Decimal | DecimalJsLike | number | string
+    tokensToGovernment: Decimal | DecimalJsLike | number | string
+    tokensBurned: Decimal | DecimalJsLike | number | string
+    recipientAccountId?: string | null
+    canUnlikeUntil: Date | string
+    unlikedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type AuditLogCreateManyPageInput = {
+    id?: bigint | number
+    accountId?: string | null
+    action: string
+    entityType?: string | null
+    entityId?: string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: string | null
+    userAgent?: string | null
+    createdAt?: Date | string
+  }
+
   export type PostUpdateWithoutPageInput = {
     id?: StringFieldUpdateOperationsInput | string
     content?: StringFieldUpdateOperationsInput | string
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     queueLevel?: IntFieldUpdateOperationsInput | number
     queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
     visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commentsCount?: IntFieldUpdateOperationsInput | number
@@ -9935,7 +25372,9 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     account?: AccountUpdateOneRequiredWithoutPostsNestedInput
+    deleter?: AccountUpdateOneWithoutDeletedPostsNestedInput
     comments?: CommentUpdateManyWithoutPostNestedInput
+    decayEvents?: DecayEventUpdateManyWithoutPostNestedInput
   }
 
   export type PostUncheckedUpdateWithoutPageInput = {
@@ -9945,8 +25384,17 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     queueLevel?: IntFieldUpdateOperationsInput | number
     queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
     visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commentsCount?: IntFieldUpdateOperationsInput | number
@@ -9954,9 +25402,11 @@ export namespace Prisma {
     isEdited?: BoolFieldUpdateOperationsInput | boolean
     editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     comments?: CommentUncheckedUpdateManyWithoutPostNestedInput
+    decayEvents?: DecayEventUncheckedUpdateManyWithoutPostNestedInput
   }
 
   export type PostUncheckedUpdateManyWithoutPageInput = {
@@ -9966,8 +25416,17 @@ export namespace Prisma {
     contentHash?: NullableStringFieldUpdateOperationsInput | string | null
     totalTokensReceived?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     uniqueSpendersCount?: IntFieldUpdateOperationsInput | number
+    peakTokenPercentage?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     queueLevel?: IntFieldUpdateOperationsInput | number
     queueEnteredAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastQueuePromotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastQueueDemotionAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastDecayAppliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastTokenReceivedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tokensLostToDecay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lastBoostedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    boostCount?: IntFieldUpdateOperationsInput | number
     visibilityScore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     engagementVelocity?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     commentsCount?: IntFieldUpdateOperationsInput | number
@@ -9975,6 +25434,7 @@ export namespace Prisma {
     isEdited?: BoolFieldUpdateOperationsInput | boolean
     editedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    deletedBy?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -10029,6 +25489,138 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type TokenTransactionUpdateWithoutSpenderPageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    spenderAccount?: AccountUpdateOneRequiredWithoutSpentTransactionsNestedInput
+    recipientAccount?: AccountUpdateOneWithoutReceivedTransactionsNestedInput
+    recipientPage?: PageUpdateOneWithoutReceivedTransactionsNestedInput
+  }
+
+  export type TokenTransactionUncheckedUpdateWithoutSpenderPageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    spenderAccountId?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    recipientAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TokenTransactionUncheckedUpdateManyWithoutSpenderPageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    spenderAccountId?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    recipientAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    recipientPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TokenTransactionUpdateWithoutRecipientPageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    spenderAccount?: AccountUpdateOneRequiredWithoutSpentTransactionsNestedInput
+    spenderPage?: PageUpdateOneWithoutSpentTransactionsNestedInput
+    recipientAccount?: AccountUpdateOneWithoutReceivedTransactionsNestedInput
+  }
+
+  export type TokenTransactionUncheckedUpdateWithoutRecipientPageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    spenderAccountId?: StringFieldUpdateOperationsInput | string
+    spenderPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    recipientAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TokenTransactionUncheckedUpdateManyWithoutRecipientPageInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    spenderAccountId?: StringFieldUpdateOperationsInput | string
+    spenderPageId?: NullableStringFieldUpdateOperationsInput | string | null
+    targetType?: StringFieldUpdateOperationsInput | string
+    targetId?: StringFieldUpdateOperationsInput | string
+    tokensSpent?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToCreator?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensToGovernment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensBurned?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    recipientAccountId?: NullableStringFieldUpdateOperationsInput | string | null
+    canUnlikeUntil?: DateTimeFieldUpdateOperationsInput | Date | string
+    unlikedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuditLogUpdateWithoutPageInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    action?: StringFieldUpdateOperationsInput | string
+    entityType?: NullableStringFieldUpdateOperationsInput | string | null
+    entityId?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    account?: AccountUpdateOneWithoutAuditLogsNestedInput
+  }
+
+  export type AuditLogUncheckedUpdateWithoutPageInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    entityType?: NullableStringFieldUpdateOperationsInput | string | null
+    entityId?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuditLogUncheckedUpdateManyWithoutPageInput = {
+    id?: BigIntFieldUpdateOperationsInput | bigint | number
+    accountId?: NullableStringFieldUpdateOperationsInput | string | null
+    action?: StringFieldUpdateOperationsInput | string
+    entityType?: NullableStringFieldUpdateOperationsInput | string | null
+    entityId?: NullableStringFieldUpdateOperationsInput | string | null
+    details?: NullableJsonNullValueInput | InputJsonValue
+    ipAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    userAgent?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type CommentCreateManyPostInput = {
     id?: string
     pageId: string
@@ -10043,6 +25635,15 @@ export namespace Prisma {
     deletedAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type DecayEventCreateManyPostInput = {
+    id?: string
+    balanceBefore: Decimal | DecimalJsLike | number | string
+    decayRate: Decimal | DecimalJsLike | number | string
+    tokensDecayed: Decimal | DecimalJsLike | number | string
+    balanceAfter: Decimal | DecimalJsLike | number | string
+    appliedAt?: Date | string
   }
 
   export type CommentUpdateWithoutPostInput = {
@@ -10093,6 +25694,33 @@ export namespace Prisma {
     deletedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DecayEventUpdateWithoutPostInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    balanceBefore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensDecayed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    appliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DecayEventUncheckedUpdateWithoutPostInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    balanceBefore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensDecayed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    appliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DecayEventUncheckedUpdateManyWithoutPostInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    balanceBefore?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    decayRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tokensDecayed?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    balanceAfter?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    appliedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CommentCreateManyParentCommentInput = {

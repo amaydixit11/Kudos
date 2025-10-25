@@ -89,3 +89,4 @@ eslintcache
 stylelintcache
 tsconfig.tsbuildinfo
 .cache-loader
+**/digest.txt
