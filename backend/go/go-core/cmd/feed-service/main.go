@@ -45,10 +45,10 @@ func main() {
 	// Enable reflection for development
 	reflection.Register(grpcServer)
 
-	// Start gRPC server
+	// Start gRPC server - FIXED: Explicitly use port 50052
 	port := os.Getenv("FEED_PORT")
 	if port == "" {
-		port = "50052"
+		port = "50052" // Match gateway expectation
 	}
 
 	listener, err := net.Listen("tcp", fmt.Sprintf(":%s", port))

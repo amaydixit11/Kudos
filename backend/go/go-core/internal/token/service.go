@@ -3,6 +3,7 @@ package token
 import (
 	"context"
 	"fmt"
+	"log"
 	"time"
 
 	"kudos/go-core/internal/config"
@@ -24,7 +25,6 @@ func NewService(db *pgxpool.Pool, cfg *config.Config) *Service {
 	}
 }
 
-// SpendTokens handles token spending on posts/comments
 func (s *Service) SpendTokens(ctx context.Context, req *SpendTokensRequest) (*SpendTokensResponse, error) {
 	// Validation
 	if err := s.validateSpendRequest(req); err != nil {
@@ -51,30 +51,29 @@ func (s *Service) SpendTokens(ctx context.Context, req *SpendTokensRequest) (*Sp
 		return nil, fmt.Errorf("cannot spend tokens on your own content")
 	}
 
-	// Get spender's page ID if provided, otherwise fetch primary page
-	var spenderPageID *string
-	if req.PageID != "" {
-		spenderPageID = &req.PageID
-	} else {
-		// Fetch primary page for spender
-		var pageID string
-		err := s.db.QueryRow(ctx, `
-			SELECT page_id FROM pages 
-			WHERE account_id = $1 AND is_primary = true AND is_active = true
-			LIMIT 1
-		`, req.AccountID).Scan(&pageID)
-		if err == nil {
-			spenderPageID = &pageID
-		}
-		// If no page found, spenderPageID stays nil (which is okay)
-	}
-
-	// Start transaction
+	// Start transaction with panic recovery
 	tx, err := s.db.Begin(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("failed to start transaction: %w", err)
 	}
-	defer tx.Rollback(ctx)
+
+	// ENHANCED: Add defer with panic recovery and explicit rollback
+	var committed bool
+	defer func() {
+		if p := recover(); p != nil {
+			tx.Rollback(ctx)
+			log.Printf("❌ PANIC in SpendTokens transaction: %v", p)
+			log.Printf("   Account: %s, Target: %s, Amount: %.2f",
+				req.AccountID, req.TargetID, req.Amount)
+		} else if !committed {
+			if err := tx.Rollback(ctx); err != nil {
+				log.Printf("⚠️  Failed to rollback transaction: %v", err)
+			} else {
+				log.Printf("🔄 Transaction rolled back - Account: %s, Target: %s",
+					req.AccountID, req.TargetID)
+			}
+		}
+	}()
 
 	// Get spender balance (with row lock)
 	spenderBalance, err := s.repo.GetAccountBalance(ctx, tx, req.AccountID)
@@ -84,7 +83,8 @@ func (s *Service) SpendTokens(ctx context.Context, req *SpendTokensRequest) (*Sp
 
 	// Check sufficient balance
 	if spenderBalance < req.Amount {
-		return nil, fmt.Errorf("insufficient balance: have %.2f, need %.2f", spenderBalance, req.Amount)
+		return nil, fmt.Errorf("insufficient balance: have %.2f, need %.2f",
+			spenderBalance, req.Amount)
 	}
 
 	// Calculate token distribution
@@ -95,30 +95,30 @@ func (s *Service) SpendTokens(ctx context.Context, req *SpendTokensRequest) (*Sp
 	// Deduct from spender
 	newSpenderBalance := spenderBalance - req.Amount
 	if err := s.repo.UpdateAccountBalance(ctx, tx, req.AccountID, newSpenderBalance); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("failed to deduct tokens: %w", err)
 	}
 
 	// Add to creator
 	creatorBalance, err := s.repo.GetAccountBalance(ctx, tx, creatorAccountID)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("failed to get creator balance: %w", err)
 	}
 	newCreatorBalance := creatorBalance + tokensToCreator
 	if err := s.repo.UpdateAccountBalance(ctx, tx, creatorAccountID, newCreatorBalance); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("failed to add tokens to creator: %w", err)
 	}
 
 	// Update account stats
 	if err := s.repo.UpdateAccountStats(ctx, tx, req.AccountID, req.Amount, 0); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("failed to update spender stats: %w", err)
 	}
 	if err := s.repo.UpdateAccountStats(ctx, tx, creatorAccountID, 0, tokensToCreator); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("failed to update creator stats: %w", err)
 	}
 
 	// Update content token count
 	if err := s.repo.UpdateContentTokens(ctx, tx, req.TargetType, req.TargetID, req.Amount); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("failed to update content tokens: %w", err)
 	}
 
 	// Create transaction record
@@ -135,14 +135,23 @@ func (s *Service) SpendTokens(ctx context.Context, req *SpendTokensRequest) (*Sp
 		CanUnlikeUntil:     canUnlikeUntil,
 	}
 
+	var spenderPageID *string
+	if req.PageID != "" {
+		spenderPageID = &req.PageID
+	}
+
 	if err := s.repo.CreateTransaction(ctx, tx, trans, spenderPageID, &creatorPageID); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("failed to create transaction: %w", err)
 	}
 
 	// Commit transaction
 	if err := tx.Commit(ctx); err != nil {
 		return nil, fmt.Errorf("failed to commit transaction: %w", err)
 	}
+	committed = true
+
+	log.Printf("✅ Token spend successful - TX: %s, Amount: %.2f",
+		trans.ID, req.Amount)
 
 	return &SpendTokensResponse{
 		Success:            true,

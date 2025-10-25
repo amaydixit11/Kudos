@@ -3,6 +3,8 @@ package jobs
 
 import (
 	"context"
+	"database/sql"
+	"fmt"
 	"log"
 	"time"
 
@@ -18,6 +20,7 @@ type Scheduler struct {
 	tax     *TaxService
 	stipend *StipendService
 	queue   *QueueService
+	healthy bool // NEW: Track health status
 }
 
 func NewScheduler(db *pgxpool.Pool, cfg *config.Config) *Scheduler {
@@ -28,6 +31,7 @@ func NewScheduler(db *pgxpool.Pool, cfg *config.Config) *Scheduler {
 		tax:     NewTaxService(db, cfg),
 		stipend: NewStipendService(db, cfg),
 		queue:   NewQueueService(db, cfg),
+		healthy: false, // Start as unhealthy
 	}
 }
 
@@ -207,4 +211,125 @@ func getNextSunday(hour, minute int) time.Time {
 	nextSunday := now.AddDate(0, 0, daysUntilSunday)
 	return time.Date(nextSunday.Year(), nextSunday.Month(), nextSunday.Day(),
 		hour, minute, 0, 0, time.UTC)
+}
+
+func (s *Scheduler) WaitForServicesReady(ctx context.Context) error {
+	log.Println("⏳ Waiting for dependent services...")
+
+	maxRetries := 30 // 30 attempts = 2.5 minutes
+	retryDelay := 5 * time.Second
+
+	for attempt := 1; attempt <= maxRetries; attempt++ {
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		default:
+			// Check database connectivity
+			if err := s.db.Ping(ctx); err != nil {
+				log.Printf("❌ Database not ready (attempt %d/%d): %v",
+					attempt, maxRetries, err)
+				time.Sleep(retryDelay)
+				continue
+			}
+
+			// Check if required tables exist
+			var tableCount int
+			err := s.db.QueryRow(ctx, `
+				SELECT COUNT(*) 
+				FROM information_schema.tables 
+				WHERE table_schema = 'public' 
+				AND table_name IN ('accounts', 'posts', 'token_transactions')
+			`).Scan(&tableCount)
+
+			if err != nil || tableCount < 3 {
+				log.Printf("❌ Database schema not ready (attempt %d/%d)",
+					attempt, maxRetries)
+				time.Sleep(retryDelay)
+				continue
+			}
+
+			// All checks passed
+			log.Println("✅ All services ready, starting jobs")
+			s.healthy = true
+			return nil
+		}
+	}
+
+	return fmt.Errorf("timeout waiting for services to be ready")
+}
+
+// NEW: Health check method
+func (s *Scheduler) HealthCheck(ctx context.Context) error {
+	if !s.healthy {
+		return fmt.Errorf("scheduler not initialized")
+	}
+
+	// Check database connection
+	if err := s.db.Ping(ctx); err != nil {
+		s.healthy = false
+		return fmt.Errorf("database unhealthy: %w", err)
+	}
+
+	// Check last job runs aren't too old
+	var lastDecay, lastQueue sql.NullTime
+	err := s.db.QueryRow(ctx, `
+		SELECT last_decay_run_at, last_queue_update_at 
+		FROM system_state WHERE id = 1
+	`).Scan(&lastDecay, &lastQueue)
+
+	if err != nil {
+		return fmt.Errorf("cannot read system state: %w", err)
+	}
+
+	// Decay should have run within last 26 hours
+	if lastDecay.Valid && time.Since(lastDecay.Time) > 26*time.Hour {
+		log.Printf("⚠️  Decay job hasn't run recently: %v", lastDecay.Time)
+	}
+
+	// Queue should have run within last 2 hours
+	if lastQueue.Valid && time.Since(lastQueue.Time) > 2*time.Hour {
+		log.Printf("⚠️  Queue job hasn't run recently: %v", lastQueue.Time)
+	}
+
+	return nil
+}
+
+// NEW: GetJobStatus returns status of all jobs
+func (s *Scheduler) GetJobStatus(ctx context.Context) map[string]interface{} {
+	status := make(map[string]interface{})
+
+	var lastDecay, lastTax, lastStipend, lastQueue sql.NullTime
+	err := s.db.QueryRow(ctx, `
+		SELECT 
+			last_decay_run_at,
+			last_tax_collection_at,
+			last_stipend_distribution_at,
+			last_queue_update_at
+		FROM system_state WHERE id = 1
+	`).Scan(&lastDecay, &lastTax, &lastStipend, &lastQueue)
+
+	if err != nil {
+		status["error"] = err.Error()
+		return status
+	}
+
+	status["healthy"] = s.healthy
+	status["last_decay"] = formatTime(lastDecay)
+	status["last_tax"] = formatTime(lastTax)
+	status["last_stipend"] = formatTime(lastStipend)
+	status["last_queue"] = formatTime(lastQueue)
+
+	// Calculate next runs
+	status["next_decay"] = getNextScheduledTime(2, 0).Format(time.RFC3339)
+	status["next_tax"] = getNextSunday(0, 0).Format(time.RFC3339)
+	status["next_stipend"] = getNextSunday(1, 0).Format(time.RFC3339)
+
+	return status
+}
+
+func formatTime(t sql.NullTime) string {
+	if !t.Valid {
+		return "never"
+	}
+	return t.Time.Format(time.RFC3339)
 }

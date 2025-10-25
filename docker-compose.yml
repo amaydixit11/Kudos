@@ -1,0 +1,205 @@
+version: '3.9'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_DB=kudos
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - kudos-network
+
+  # Auth Service (Node.js)
+  auth-service:
+    build: ./backend/node/auth-service
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@postgres:5432/kudos
+      - JWT_SECRET=${JWT_SECRET}
+      - TWILIO_SID=${TWILIO_SID}
+      - TWILIO_AUTH_TOKEN=${TWILIO_AUTH_TOKEN}
+      - TWILIO_PHONE=${TWILIO_PHONE}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - kudos-network
+
+  # Jobs Service (Go) - ENHANCED
+  jobs-service:
+    build:
+      context: ./backend/go/go-core
+      dockerfile: Dockerfile.jobs
+    ports:
+      - "4004:4004"
+    environment:
+      - PORT=4004
+      - DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@postgres:5432/kudos?sslmode=disable
+      - SERVICE_TYPE=jobs  # For larger connection pool
+      - DECAY_RATE=0.02
+      - TAX_DAY=0
+      - STIPEND_DAY=0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:4004/health"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+      - kudos-network
+
+  # API Gateway (Node.js) - ENHANCED
+  api-gateway:
+    build: ./backend/node/api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      - NODE_ENV=production
+      - PORT=8080
+      - JWT_SECRET=${JWT_SECRET}
+      # Service URLs
+      - TOKEN_SERVICE_HOST=token-service:50051
+      - FEED_SERVICE_HOST=feed-service:50052
+      - AUTH_SERVICE_URL=http://auth-service:4000
+      - USER_SERVICE_URL=http://user-service:4002
+      - CONTENT_SERVICE_URL=http://content-service:4001
+      # Timeouts
+      - GRPC_TIMEOUT=10000
+      - HTTP_TIMEOUT=30000
+      # Rate limiting
+      - RATE_LIMIT_WINDOW_MS=900000
+      - RATE_LIMIT_MAX_REQUESTS=100
+    depends_on:
+      - auth-service
+      - content-service
+      - user-service
+      - token-service
+      - feed-service
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - kudos-network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  kudos-network:
+    driver: 
+      bridge: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:4000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - kudos-network
+
+  # Content Service (Node.js)
+  content-service:
+    build: ./backend/node/content-service
+    ports:
+      - "4001:4001"
+    environment:
+      - NODE_ENV=production
+      - PORT=4001
+      - DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@postgres:5432/kudos
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:4001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - kudos-network
+
+  # User Service (Node.js)
+  user-service:
+    build: ./backend/node/user-service
+    ports:
+      - "4002:4002"
+    environment:
+      - NODE_ENV=production
+      - PORT=4002
+      - DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@postgres:5432/kudos
+      - JWT_SECRET=${JWT_SECRET}
+      - AWS_REGION=${AWS_REGION}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - S3_BUCKET_NAME=${S3_BUCKET_NAME}
+      - S3_ENDPOINT=${S3_ENDPOINT}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:4002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - kudos-network
+
+  # Token Service (Go - gRPC) - FIXED
+  token-service:
+    build: 
+      context: ./backend/go/go-core
+      dockerfile: Dockerfile.token
+    ports:
+      - "50051:50051"
+    environment:
+      - TOKEN_PORT=50051
+      - DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@postgres:5432/kudos?sslmode=disable
+      - JWT_SECRET=${JWT_SECRET}
+      - SERVICE_TYPE=api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - kudos-network
+
+  # Feed Service (Go - gRPC) - FIXED
+  feed-service:
+    build:
+      context: ./backend/go/go-core
+      dockerfile: Dockerfile.feed
+    ports:
+      - "50052:50052"
+    environment:
+      - FEED_PORT=50052
+      - DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@postgres:5432/kudos?sslmode=disable
+      - SERVICE_TYPE=api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped

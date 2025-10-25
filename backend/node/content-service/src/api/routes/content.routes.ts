@@ -2,6 +2,7 @@ import { Router } from 'express';
 import postController from '../controllers/post.controller';
 import commentController from '../controllers/comment.controller';
 import { authenticateToken, optionalAuth } from '../../middleware/auth.middleware';
+import { ensureUserHasPage } from '../../middleware/page.middleware';
 
 const router = Router();
 
@@ -10,7 +11,7 @@ const router = Router();
 // ============================================================================
 
 // Create post (requires auth)
-router.post('/posts', authenticateToken, postController.createPost.bind(postController));
+router.post('/posts', authenticateToken, ensureUserHasPage, postController.createPost.bind(postController));
 
 // Get all posts (optional auth - for logged in user experience)
 router.get('/posts', optionalAuth, postController.getPosts.bind(postController));

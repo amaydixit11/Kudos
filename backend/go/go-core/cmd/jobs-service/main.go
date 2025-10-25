@@ -3,7 +3,9 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"log"
+	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
@@ -59,7 +61,7 @@ func main() {
 	log.Println("   ✓ Queue management scheduled (every hour)")
 
 	// Health check server
-	go startHealthCheckServer(cfg.ServerPort)
+	go startHealthCheckServer(cfg.ServerPort, scheduler)
 
 	log.Printf("✅ Jobs Service running successfully")
 	log.Printf("📊 Token Economics:")
@@ -79,10 +81,24 @@ func main() {
 	log.Println("✅ Jobs Service stopped gracefully")
 }
 
-// Simple health check server
-func startHealthCheckServer(port string) {
-	// This would use Fiber in a real implementation
+func startHealthCheckServer(port string, scheduler *jobs.Scheduler) {
+	http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
+		ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
+		defer cancel()
+
+		if err := scheduler.HealthCheck(ctx); err != nil {
+			w.WriteHeader(http.StatusServiceUnavailable)
+			json.NewEncoder(w).Encode(map[string]string{
+				"status": "unhealthy",
+				"error":  err.Error(),
+			})
+			return
+		}
+
+		w.WriteHeader(http.StatusOK)
+		json.NewEncoder(w).Encode(scheduler.GetJobStatus(ctx))
+	})
+
 	log.Printf("🏥 Health check available on port %s", port)
-	// For now, just keep the goroutine alive
-	select {}
+	http.ListenAndServe(":"+port, nil)
 }
