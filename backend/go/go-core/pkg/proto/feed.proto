@@ -1,0 +1,95 @@
+// pkg/proto/feed/feed.proto
+syntax = "proto3";
+package feed;
+
+option go_package = "kudos/go-core/pkg/proto/feed";
+
+// FeedService provides intelligent content feeds
+service FeedService {
+  // Get global feed (mixed hot/warm queue)
+  rpc GetGlobalFeed (FeedRequest) returns (FeedResponse);
+  
+  // Get personalized feed for authenticated user
+  rpc GetPersonalizedFeed (PersonalizedFeedRequest) returns (FeedResponse);
+  
+  // Get trending posts by time window
+  rpc GetTrendingPosts (TrendingPostsRequest) returns (FeedResponse);
+}
+
+// ============================================================================
+// REQUEST MESSAGES
+// ============================================================================
+
+message FeedRequest {
+  optional string account_id = 1;      // For authenticated requests
+  repeated int32 queue_levels = 2;     // Filter by queue levels [0,1,2]
+  int32 limit = 3;                     // Posts per page (default: 20, max: 100)
+  int32 offset = 4;                    // Pagination offset
+  optional string sort_by = 5;         // "visibility_score" | "created_at" | "tokens"
+}
+
+message PersonalizedFeedRequest {
+  string account_id = 1;               // Required: user's account ID
+  int32 limit = 2;                     // Posts per page
+  int32 offset = 3;                    // Pagination offset
+  optional FeedPreferences preferences = 4; // User filtering preferences
+}
+
+message FeedPreferences {
+  optional double min_tokens = 1;      // Filter posts with min tokens
+  optional int32 max_queue_level = 2;  // Filter by max queue level
+}
+
+message TrendingPostsRequest {
+  string time_window = 1;              // "hour" | "day" | "week"
+  int32 limit = 2;                     // Number of trending posts
+}
+
+// ============================================================================
+// RESPONSE MESSAGES
+// ============================================================================
+
+message FeedResponse {
+  repeated FeedPost posts = 1;
+  Pagination pagination = 2;
+  optional QueueDistribution queue_distribution = 3;
+}
+
+message FeedPost {
+  string post_id = 1;
+  string page_id = 2;
+  string username = 3;
+  string display_name = 4;
+  optional string avatar_url = 5;
+  
+  string content = 6;
+  
+  double total_tokens_received = 7;
+  int32 unique_spenders_count = 8;
+  int32 comments_count = 9;
+  int64 views_count = 10;
+  
+  int32 queue_level = 11;
+  double visibility_score = 12;
+  double engagement_velocity = 13;
+  
+  string created_at = 14;
+  string updated_at = 15;
+  
+  // User-specific fields (if authenticated)
+  optional bool has_spent = 16;
+  optional double tokens_spent_by_me = 17;
+}
+
+message Pagination {
+  int32 total = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+  bool has_more = 4;
+}
+
+message QueueDistribution {
+  int32 queue_0 = 1;  // Hot queue count
+  int32 queue_1 = 2;  // Warm queue count
+  int32 queue_2 = 3;  // Cold queue count
+}
