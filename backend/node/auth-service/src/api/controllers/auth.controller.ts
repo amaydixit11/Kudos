@@ -4,9 +4,14 @@ import prisma from "../../utils/prisma";
 import { sendOtp as sendOtpService } from "../services/otp.service";
 import { sendOtpSchema, verifyOtpSchema } from "../schemas/auth.schema";
 import jwt from "jsonwebtoken";
+import crypto from "crypto";
 
 const generateOtp = () =>
   Math.floor(100000 + Math.random() * 900000).toString();
+
+const hashCode = (code: string): string => {
+  return crypto.createHash("sha256").update(code).digest("hex");
+};
 
 export const sendOtp = async (
   req: Request,
@@ -16,22 +21,21 @@ export const sendOtp = async (
   try {
     const { phone } = sendOtpSchema.parse(req.body);
 
-    let account = await prisma.account.findUnique({ where: { phone } });
-    if (!account) {
-      account = await prisma.account.create({ data: { phone } });
-    }
-
     const code = generateOtp();
+    const codeHash = hashCode(code);
     const expiresAt = new Date(Date.now() + 5 * 60 * 1000); // 5 minutes
 
+    // Create verification record
     const verification = await prisma.verification.create({
       data: {
+        phoneNumber: phone,
         code,
-        accountId: account.id,
+        codeHash,
         expiresAt,
       },
     });
 
+    // Send OTP via Twilio
     await sendOtpService(phone, code);
 
     res.status(200).json({
@@ -53,26 +57,71 @@ export const verifyOtp = async (
 
     const verification = await prisma.verification.findUnique({
       where: { id: verification_id },
-      include: { account: true },
     });
 
-    if (!verification) throw new Error("Invalid verification ID");
-    if (verification.verified) throw new Error("OTP already used");
-    if (verification.code !== code) throw new Error("Invalid OTP");
-    if (verification.expiresAt < new Date()) throw new Error("OTP expired");
+    if (!verification) {
+      return res.status(400).json({ error: "Invalid verification ID" });
+    }
+
+    if (verification.verifiedAt) {
+      return res.status(400).json({ error: "OTP already used" });
+    }
+
+    if (verification.expiresAt < new Date()) {
+      return res.status(400).json({ error: "OTP expired" });
+    }
+
+    // Check attempts
+    if (verification.attempts >= verification.maxAttempts) {
+      return res.status(400).json({ error: "Maximum attempts exceeded" });
+    }
+
+    // Verify code
+    if (verification.code !== code) {
+      // Increment attempts
+      await prisma.verification.update({
+        where: { id: verification_id },
+        data: { attempts: verification.attempts + 1 },
+      });
+      return res.status(400).json({ error: "Invalid OTP" });
+    }
 
     // Mark as verified
     await prisma.verification.update({
       where: { id: verification_id },
-      data: { verified: true },
+      data: { verifiedAt: new Date() },
     });
 
+    // Find or create account
+    let account = await prisma.account.findUnique({
+      where: { phone: verification.phoneNumber },
+    });
+
+    if (!account) {
+      // Create new account
+      account = await prisma.account.create({
+        data: {
+          phone: verification.phoneNumber,
+          phoneVerifiedAt: new Date(),
+        },
+      });
+    } else {
+      // Update last active time
+      await prisma.account.update({
+        where: { id: account.id },
+        data: {
+          lastActiveAt: new Date(),
+          phoneVerifiedAt: new Date(),
+        },
+      });
+    }
+
     const tokenPayload = {
-      accountId: verification.account.id,
-      phone: verification.account.phone,
+      accountId: account.id,
+      phone: account.phone,
     };
+
     const accessToken = jwt.sign(tokenPayload, process.env.JWT_SECRET!, {
-      // expiresIn: process.env.JWT_EXPIRES_IN || "15m",
       expiresIn: "1h",
     });
 
@@ -82,11 +131,14 @@ export const verifyOtp = async (
 
     res.status(200).json({
       account: {
-        account_id: verification.account.id,
-        phone_number: verification.account.phone,
-        token_balance: verification.account.tokenBalance,
+        account_id: account.id,
+        phone_number: account.phone,
+        token_balance: Number(account.tokenBalance),
       },
-      tokens: { access: accessToken, refresh: refreshToken },
+      tokens: {
+        access: accessToken,
+        refresh: refreshToken,
+      },
     });
   } catch (err) {
     next(err);
