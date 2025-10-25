@@ -8,19 +8,6 @@ import { uploadAvatar, handleUploadError } from '../../middleware/upload.middlew
 const router = Router();
 
 // ============================================================================
-// PUBLIC ROUTES
-// ============================================================================
-
-// Check username availability (public, no auth required)
-router.get('/check-username', pageController.checkUsername.bind(pageController));
-
-// Search users (public)
-router.get('/search', pageController.searchUsers.bind(pageController));
-
-// Get profile by username (optional auth for personalized view)
-router.get('/:username', optionalAuth, pageController.getPageByUsername.bind(pageController));
-
-// ============================================================================
 // AUTHENTICATED ROUTES
 // ============================================================================
 
@@ -43,5 +30,18 @@ router.post(
 );
 
 router.delete('/me/avatar', authenticateToken, pageController.deleteAvatar.bind(pageController));
+
+// ============================================================================
+// PUBLIC ROUTES
+// ============================================================================
+
+// Check username availability (public, no auth required)
+router.get('/check-username', pageController.checkUsername.bind(pageController));
+
+// Search users (public)
+router.get('/search', pageController.searchUsers.bind(pageController));
+
+// Get profile by username (optional auth for personalized view)
+router.get('/:username', optionalAuth, pageController.getPageByUsername.bind(pageController));
 
 export default router;
