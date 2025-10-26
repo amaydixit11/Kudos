@@ -28,7 +28,6 @@ dist/
 build/
 coverage/
 .nyc_output/
-lib/
 .cache/
 tmp/
 temp/
