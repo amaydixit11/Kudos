@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { useSpendTokens, useBalance } from "@/lib/hooks/useTokens"
+import { useSpendTokens, useBalance } from "@/lib/queries/hooks/useTokens"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { useToast } from "@/hooks/use-toast"
@@ -19,7 +19,7 @@ export function TokenSpendDialog({ targetId, targetType, onClose }: TokenSpendDi
   const { mutate: spendTokens, isPending } = useSpendTokens()
   const { toast } = useToast()
 
-  const balance = balanceData?.data?.token_balance || 0
+  const balance = balanceData?.token_balance || 0
 
   const handleSpend = () => {
     if (amount > balance) {
@@ -32,7 +32,7 @@ export function TokenSpendDialog({ targetId, targetType, onClose }: TokenSpendDi
     }
 
     spendTokens(
-      { targetType, targetId, amount },
+      { target_type: targetType, target_id: targetId, amount },
       {
         onSuccess: () => {
           toast({ title: "Tokens spent", description: `You spent ${amount} tokens` })

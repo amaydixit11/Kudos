@@ -1,33 +1,39 @@
-"use client"
+"use client";
 
-import type React from "react"
-
-import { useAuth } from "@/lib/hooks/useAuth"
-import { useRouter } from "next/navigation"
-import { useEffect } from "react"
-import { Skeleton } from "@/components/ui/skeleton"
+import type React from "react";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useAuth } from "@/lib/queries";
 
 interface ProtectedRouteProps {
-  children: React.ReactNode
+  children: React.ReactNode;
 }
 
 export function ProtectedRoute({ children }: ProtectedRouteProps) {
-  const { token, isLoading } = useAuth()
-  const router = useRouter()
+  const { token, isAuthenticated, isLoading } = useAuth();
+  const router = useRouter();
 
   useEffect(() => {
-    if (!isLoading && !token) {
-      router.push("/login")
+    // Only redirect if we're done loading and not authenticated
+    if (!isLoading && !isAuthenticated) {
+      router.push("/login");
     }
-  }, [token, isLoading, router])
+  }, [isLoading, isAuthenticated, router]);
 
+  // Show loading skeleton while checking auth
   if (isLoading) {
-    return <Skeleton className="h-screen" />
+    return (
+      <div className="min-h-screen p-8">
+        <Skeleton className="h-64 w-full rounded-lg" />
+      </div>
+    );
   }
 
-  if (!token) {
-    return null
+  // Don't render children if not authenticated
+  if (!isAuthenticated) {
+    return null;
   }
 
-  return <>{children}</>
+  return <>{children}</>;
 }

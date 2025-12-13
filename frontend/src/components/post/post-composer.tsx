@@ -5,7 +5,7 @@ import { useCreatePost, useMyPage } from "@/lib/queries";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useToast } from "@/lib/stores";
-import { Send } from "lucide-react";
+import { Send, Image, Loader2 } from "lucide-react";
 import { ApiError } from "@/lib/api";
 
 export function PostComposer() {
@@ -42,7 +42,7 @@ export function PostComposer() {
           setIsExpanded(false);
           toast({
             variant: "success",
-            title: "Post created",
+            title: "Post created!",
             description: "Your post has been shared",
           });
         },
@@ -66,52 +66,82 @@ export function PostComposer() {
   };
 
   return (
-    <Card className="p-6">
+    <Card className="p-5 bg-slate-900/50 border-slate-800">
       <div className="flex gap-4">
-        {page?.avatar_url && (
+        {/* Avatar */}
+        {page?.avatar_url ? (
           <img
             src={page.avatar_url}
             alt={page.username}
-            className="w-12 h-12 rounded-full object-cover flex-shrink-0"
+            className="w-12 h-12 rounded-full object-cover ring-2 ring-slate-700 flex-shrink-0"
           />
+        ) : (
+          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-teal-500 to-emerald-500 flex items-center justify-center flex-shrink-0">
+            <span className="text-white font-semibold">
+              {page?.display_name?.charAt(0).toUpperCase() || "?"}
+            </span>
+          </div>
         )}
+
         <div className="flex-1">
           <textarea
-            placeholder="What's on your mind?"
+            placeholder="What's happening?"
             value={content}
             onChange={(e) => setContent(e.target.value.slice(0, 2000))}
             onFocus={() => setIsExpanded(true)}
-            className="w-full px-4 py-3 border border-border rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-primary text-base"
-            rows={isExpanded ? 4 : 1}
+            className="w-full px-0 py-2 bg-transparent border-0 text-white placeholder:text-slate-500 resize-none focus:outline-none focus:ring-0 text-lg"
+            rows={isExpanded ? 4 : 2}
           />
 
           {isExpanded && (
-            <div className="mt-4 flex justify-between items-center">
-              <span className="text-xs text-muted-foreground">
-                {content.length}/2000
-              </span>
-              <div className="flex gap-2">
-                <Button
-                  onClick={() => {
-                    setContent("");
-                    setIsExpanded(false);
-                  }}
-                  variant="outline"
-                  size="sm"
-                  disabled={isPending}
-                >
-                  Cancel
-                </Button>
-                <Button
-                  onClick={handleSubmit}
-                  disabled={isPending || !content.trim()}
-                  size="sm"
-                >
-                  <Send className="w-4 h-4 mr-2" />
-                  {isPending ? "Posting..." : "Post"}
-                </Button>
+            <>
+              <div className="border-t border-slate-800 pt-4 mt-2">
+                <div className="flex justify-between items-center">
+                  {/* Actions */}
+                  <div className="flex gap-2">
+                    <Button variant="ghost" size="sm" className="text-teal-400 hover:text-teal-300 hover:bg-teal-500/10" disabled>
+                      <Image className="w-5 h-5" />
+                    </Button>
+                  </div>
+
+                  {/* Character count & Post button */}
+                  <div className="flex items-center gap-4">
+                    <span className={`text-sm ${content.length > 1800 ? 'text-orange-400' : 'text-slate-500'}`}>
+                      {content.length}/2000
+                    </span>
+                    <div className="flex gap-2">
+                      <Button
+                        onClick={() => {
+                          setContent("");
+                          setIsExpanded(false);
+                        }}
+                        variant="ghost"
+                        size="sm"
+                        disabled={isPending}
+                        className="text-slate-400 hover:text-white"
+                      >
+                        Cancel
+                      </Button>
+                      <Button
+                        onClick={handleSubmit}
+                        disabled={isPending || !content.trim()}
+                        size="sm"
+                        className="bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white shadow-md shadow-teal-500/20 px-6"
+                      >
+                        {isPending ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <>
+                            <Send className="w-4 h-4 mr-2" />
+                            Post
+                          </>
+                        )}
+                      </Button>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
+            </>
           )}
         </div>
       </div>

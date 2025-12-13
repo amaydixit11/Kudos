@@ -1,18 +1,16 @@
 "use client"
 
 import { Card } from "@/components/ui/card"
-import { useBalance } from "@/lib/hooks/useTokens"
+import { useBalance } from "@/lib/queries/hooks/useTokens"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Zap } from "lucide-react"
 
 export function BalanceCard() {
-  const { data, isLoading } = useBalance()
+  const { data: balance, isLoading } = useBalance()
 
   if (isLoading) {
     return <Skeleton className="h-32 rounded-lg" />
   }
-
-  const balance = data?.data
 
   return (
     <Card className="p-6 bg-gradient-to-br from-primary/10 to-accent/10 border-primary/20">

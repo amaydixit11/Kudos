@@ -1,15 +1,15 @@
 "use client"
 
 import { PostComposer } from "@/components/post/post-composer"
-import { Card } from "@/components/ui/card"
 
 export default function ComposePage() {
   return (
-    <div className="container-main max-w-2xl py-8">
-      <Card className="p-8">
-        <h1 className="text-3xl font-bold mb-6">Create a Post</h1>
-        <PostComposer />
-      </Card>
+    <div className="py-6">
+      <div className="mb-6">
+        <h1 className="text-2xl font-bold text-white">Create Post</h1>
+        <p className="text-slate-400 mt-1">Share your thoughts with the community</p>
+      </div>
+      <PostComposer />
     </div>
   )
 }

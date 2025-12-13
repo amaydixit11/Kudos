@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
-import { Search, Coins } from "lucide-react";
+import { Search, Coins, Users, TrendingUp } from "lucide-react";
 
 export default function SearchPage() {
   const [query, setQuery] = useState("");
@@ -24,69 +24,86 @@ export default function SearchPage() {
   const users = data?.users || [];
 
   return (
-    <div className="container-main max-w-2xl py-8 space-y-6">
+    <div className="py-6 space-y-6">
+      {/* Header */}
       <div>
-        <h1 className="text-3xl font-bold mb-2">Search Users</h1>
-        <p className="text-muted-foreground">
-          Find creators and connect with the community
-        </p>
+        <h1 className="text-2xl font-bold text-white">Explore</h1>
+        <p className="text-slate-400 mt-1">Find creators and connect</p>
       </div>
 
+      {/* Search Input */}
       <div className="relative">
-        <Search className="absolute left-3 top-3 w-5 h-5 text-muted-foreground" />
+        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
         <Input
           type="text"
-          placeholder="Search by username or display name..."
+          placeholder="Search by username or name..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="pl-10"
+          className="pl-12 h-12 bg-slate-800/50 border-slate-700 text-white placeholder:text-slate-500 focus:border-teal-500 focus:ring-teal-500/20"
         />
       </div>
 
+      {/* Results */}
       {isLoading ? (
         <div className="space-y-3">
           {[...Array(5)].map((_, i) => (
-            <Skeleton key={i} className="h-20 rounded-lg" />
+            <Skeleton key={i} className="h-20 bg-slate-800/50" />
           ))}
         </div>
       ) : query.length === 0 ? (
-        <Card className="p-8 text-center">
-          <p className="text-muted-foreground">
+        <div className="text-center py-16">
+          <div className="w-20 h-20 bg-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <Users className="w-10 h-10 text-slate-500" />
+          </div>
+          <h3 className="text-lg font-semibold text-white mb-2">Discover Creators</h3>
+          <p className="text-slate-400">
             Start typing to search for users
           </p>
-        </Card>
+        </div>
       ) : users.length === 0 ? (
-        <Card className="p-8 text-center">
-          <p className="text-muted-foreground">
+        <div className="text-center py-16">
+          <div className="w-20 h-20 bg-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <Search className="w-10 h-10 text-slate-500" />
+          </div>
+          <h3 className="text-lg font-semibold text-white mb-2">No results</h3>
+          <p className="text-slate-400">
             No users found matching "{query}"
           </p>
-        </Card>
+        </div>
       ) : (
         <div className="space-y-3">
           {users.map((user: any) => (
             <Link key={user.page_id} href={`/profile/${user.username}`}>
-              <Card className="p-4 hover:shadow-md transition-shadow cursor-pointer">
+              <Card className="p-4 bg-slate-900/50 border-slate-800 hover:border-slate-700 hover:bg-slate-800/50 transition-all cursor-pointer group">
                 <div className="flex gap-4 items-center">
-                  {user.avatar_url && (
+                  {user.avatar_url ? (
                     <img
                       src={user.avatar_url}
                       alt={user.username}
-                      className="w-12 h-12 rounded-full object-cover"
+                      className="w-14 h-14 rounded-xl object-cover ring-2 ring-slate-700 group-hover:ring-teal-500 transition-all"
                     />
+                  ) : (
+                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-500 flex items-center justify-center">
+                      <span className="text-xl font-bold text-white">
+                        {user.display_name?.charAt(0).toUpperCase()}
+                      </span>
+                    </div>
                   )}
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold">{user.display_name}</p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="font-semibold text-white group-hover:text-teal-400 transition-colors truncate">
+                      {user.display_name}
+                    </p>
+                    <p className="text-sm text-slate-400 truncate">
                       @{user.username}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm font-semibold text-primary flex items-center gap-1">
+                    <div className="flex items-center gap-1.5 text-teal-400">
                       <Coins className="w-4 h-4" />
-                      {user.total_tokens_earned.toFixed(1)}
-                    </p>
-                    <p className="text-xs text-muted-foreground">
-                      tokens earned
+                      <span className="font-bold">{user.total_tokens_earned.toFixed(1)}</span>
+                    </div>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      earned
                     </p>
                   </div>
                 </div>

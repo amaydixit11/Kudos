@@ -6,10 +6,11 @@ import Link from "next/link";
 import { useSpendTokens } from "@/lib/queries";
 import { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
-import { Heart, MessageCircle, Share2, Coins } from "lucide-react";
+import { Heart, MessageCircle, Share2, Coins, Loader2, Sparkles } from "lucide-react";
 import { useToast } from "@/lib/stores";
 import { ApiError } from "@/lib/api";
 import { Post } from "@/lib/api/endpoints/posts.api";
+import { Slider } from "@/components/ui/slider";
 
 interface PostCardProps {
   post: Post;
@@ -17,7 +18,7 @@ interface PostCardProps {
 
 export function PostCard({ post }: PostCardProps) {
   const [showSpendDialog, setShowSpendDialog] = useState(false);
-  const [spendAmount, setSpendAmount] = useState(1);
+  const [spendAmount, setSpendAmount] = useState([5]);
   const { mutate: spendTokens, isPending } = useSpendTokens();
   const { toast } = useToast();
 
@@ -26,16 +27,16 @@ export function PostCard({ post }: PostCardProps) {
       {
         target_type: "post",
         target_id: post.post_id,
-        amount: spendAmount,
+        amount: spendAmount[0],
       },
       {
         onSuccess: () => {
           setShowSpendDialog(false);
-          setSpendAmount(1);
+          setSpendAmount([5]);
           toast({
             variant: "success",
-            title: "Tokens spent",
-            description: `You supported this post with ${spendAmount} tokens`,
+            title: "Tokens spent!",
+            description: `You supported this post with ${spendAmount[0]} tokens`,
           });
         },
         onError: (error) => {
@@ -61,123 +62,133 @@ export function PostCard({ post }: PostCardProps) {
   const timeAgo = formatDistanceToNow(createdAt, { addSuffix: true });
 
   return (
-    <Card className="p-6 hover:shadow-md transition-shadow">
+    <Card className="p-5 bg-slate-900/50 border-slate-800 hover:border-slate-700 transition-all duration-300 hover:shadow-lg hover:shadow-teal-500/5">
       <div className="flex gap-4">
-        {post.author?.avatar_url && (
-          <Link href={`/profile/${post.author.username}`}>
+        {/* Avatar */}
+        <Link href={`/profile/${post.author?.username}`} className="flex-shrink-0">
+          {post.author?.avatar_url ? (
             <img
               src={post.author.avatar_url}
               alt={post.author.username}
-              className="w-12 h-12 rounded-full object-cover flex-shrink-0 hover:ring-2 ring-primary transition-all"
+              className="w-12 h-12 rounded-full object-cover ring-2 ring-slate-700 hover:ring-teal-500 transition-all"
             />
-          </Link>
-        )}
+          ) : (
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-teal-500 to-emerald-500 flex items-center justify-center">
+              <span className="text-white font-semibold">
+                {post.author?.display_name?.charAt(0).toUpperCase()}
+              </span>
+            </div>
+          )}
+        </Link>
+
         <div className="flex-1 min-w-0">
+          {/* Author Info */}
           <div className="flex items-center gap-2 flex-wrap">
             <Link
               href={`/profile/${post.author?.username}`}
-              className="font-semibold hover:text-primary transition-colors"
+              className="font-semibold text-white hover:text-teal-400 transition-colors"
             >
               {post.author?.display_name}
             </Link>
-            <span className="text-muted-foreground text-sm">
+            <span className="text-slate-500 text-sm">
               @{post.author?.username}
             </span>
-            <span className="text-muted-foreground text-sm">{timeAgo}</span>
+            <span className="text-slate-600">·</span>
+            <span className="text-slate-500 text-sm">{timeAgo}</span>
           </div>
 
+          {/* Content */}
           <Link href={`/post/${post.post_id}`}>
-            <p className="mt-3 text-foreground break-words whitespace-pre-wrap hover:text-foreground/80 transition-colors">
+            <p className="mt-3 text-slate-200 break-words whitespace-pre-wrap leading-relaxed hover:text-white transition-colors">
               {post.content}
             </p>
           </Link>
 
-          <div className="mt-4 flex items-center gap-6 text-sm text-muted-foreground">
-            <div className="flex items-center gap-1">
+          {/* Stats */}
+          <div className="mt-4 flex items-center gap-6 text-sm">
+            <div className="flex items-center gap-1.5 text-slate-500">
               <MessageCircle className="w-4 h-4" />
               <span>{post.comments_count}</span>
             </div>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1.5 text-slate-500">
               <Heart className="w-4 h-4" />
-              <span>{post.unique_spenders_count} people</span>
+              <span>{post.unique_spenders_count}</span>
             </div>
-            <div className="flex items-center gap-1">
-              <Coins className="w-4 h-4" />
-              <span className="font-semibold text-primary">
-                {post.total_tokens_received.toFixed(1)} tokens
+            <div className="flex items-center gap-1.5">
+              <Coins className="w-4 h-4 text-teal-400" />
+              <span className="font-semibold text-teal-400">
+                {post.total_tokens_received.toFixed(1)}
               </span>
             </div>
           </div>
 
+          {/* Actions */}
           <div className="mt-4 flex gap-2 flex-wrap">
             <Button
               onClick={() => setShowSpendDialog(!showSpendDialog)}
               variant={post.has_spent ? "outline" : "default"}
               size="sm"
               disabled={post.has_spent}
+              className={
+                post.has_spent
+                  ? "border-slate-700 text-slate-400"
+                  : "bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white shadow-md shadow-teal-500/20"
+              }
             >
-              <Heart
-                className={`w-4 h-4 mr-1 ${
-                  post.has_spent ? "fill-current" : ""
-                }`}
-              />
-              {post.has_spent ? "Already Spent" : "Spend Tokens"}
+              <Sparkles className={`w-4 h-4 mr-1.5 ${post.has_spent ? "" : "text-white"}`} />
+              {post.has_spent ? "Supported" : "Support"}
             </Button>
             <Link href={`/post/${post.post_id}`}>
-              <Button variant="outline" size="sm">
-                <MessageCircle className="w-4 h-4 mr-1" />
+              <Button variant="outline" size="sm" className="border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800">
+                <MessageCircle className="w-4 h-4 mr-1.5" />
                 Reply
               </Button>
             </Link>
-            <Button variant="outline" size="sm">
+            <Button variant="ghost" size="sm" className="text-slate-500 hover:text-white hover:bg-slate-800">
               <Share2 className="w-4 h-4" />
             </Button>
           </div>
 
+          {/* Spend Dialog */}
           {showSpendDialog && (
-            <div className="mt-4 p-4 bg-muted rounded-lg space-y-3 border border-border">
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <label className="text-sm font-medium">Amount</label>
-                  <span className="text-lg font-bold text-primary">
-                    {spendAmount}
-                  </span>
+            <div className="mt-4 p-5 bg-slate-800/80 backdrop-blur rounded-xl border border-slate-700 space-y-4">
+              <div className="flex justify-between items-center">
+                <h4 className="font-semibold text-white">Support this post</h4>
+                <span className="text-2xl font-bold text-teal-400">
+                  {spendAmount[0]} <span className="text-sm font-normal text-slate-400">tokens</span>
+                </span>
+              </div>
+
+              <Slider
+                value={spendAmount}
+                onValueChange={setSpendAmount}
+                min={1}
+                max={50}
+                step={1}
+                className="w-full"
+              />
+
+              {/* Distribution Preview */}
+              <div className="grid grid-cols-3 gap-3 text-center">
+                <div className="p-3 bg-slate-900/50 rounded-lg">
+                  <p className="text-xs text-slate-400 mb-1">Creator</p>
+                  <p className="text-lg font-bold text-emerald-400">{(spendAmount[0] * 0.6).toFixed(1)}</p>
                 </div>
-                <input
-                  type="range"
-                  min="1"
-                  max="10"
-                  value={spendAmount}
-                  onChange={(e) => setSpendAmount(Number(e.target.value))}
-                  className="w-full accent-primary"
-                />
+                <div className="p-3 bg-slate-900/50 rounded-lg">
+                  <p className="text-xs text-slate-400 mb-1">Pool</p>
+                  <p className="text-lg font-bold text-cyan-400">{(spendAmount[0] * 0.3).toFixed(1)}</p>
+                </div>
+                <div className="p-3 bg-slate-900/50 rounded-lg">
+                  <p className="text-xs text-slate-400 mb-1">Burned</p>
+                  <p className="text-lg font-bold text-orange-400">{(spendAmount[0] * 0.1).toFixed(1)}</p>
+                </div>
               </div>
-              <div className="text-xs text-muted-foreground space-y-1 bg-background p-3 rounded">
-                <p className="flex justify-between">
-                  <span>Creator (60%):</span>
-                  <span className="font-semibold">
-                    {(spendAmount * 0.6).toFixed(1)}
-                  </span>
-                </p>
-                <p className="flex justify-between">
-                  <span>Government (20%):</span>
-                  <span className="font-semibold">
-                    {(spendAmount * 0.2).toFixed(1)}
-                  </span>
-                </p>
-                <p className="flex justify-between">
-                  <span>Burned (20%):</span>
-                  <span className="font-semibold">
-                    {(spendAmount * 0.2).toFixed(1)}
-                  </span>
-                </p>
-              </div>
-              <div className="flex gap-2">
+
+              <div className="flex gap-3">
                 <Button
                   onClick={() => setShowSpendDialog(false)}
                   variant="outline"
-                  size="sm"
-                  className="flex-1"
+                  className="flex-1 border-slate-700 text-slate-300 hover:bg-slate-700"
                   disabled={isPending}
                 >
                   Cancel
@@ -185,10 +196,16 @@ export function PostCard({ post }: PostCardProps) {
                 <Button
                   onClick={handleSpend}
                   disabled={isPending}
-                  className="flex-1"
-                  size="sm"
+                  className="flex-1 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white shadow-lg shadow-teal-500/25"
                 >
-                  {isPending ? "Spending..." : `Spend ${spendAmount} Tokens`}
+                  {isPending ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    `Send ${spendAmount[0]} Tokens`
+                  )}
                 </Button>
               </div>
             </div>

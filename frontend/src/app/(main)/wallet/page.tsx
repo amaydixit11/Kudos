@@ -1,85 +1,112 @@
 "use client"
 
-import { useBalance, useTransactionHistory } from "@/lib/hooks/useTokens"
+import { useBalance, useTransactions } from "@/lib/queries/hooks/useTokens"
 import { Card } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { TrendingUp, TrendingDown, Zap } from "lucide-react"
+import { TrendingUp, TrendingDown, Wallet, ArrowUpRight, ArrowDownRight, Coins, Sparkles, Flame } from "lucide-react"
 import { formatDistanceToNow } from "date-fns"
 
 export default function WalletPage() {
-  const { data: balanceData, isLoading: isLoadingBalance } = useBalance()
-  const { data: historyData, isLoading: isLoadingHistory } = useTransactionHistory()
-
-  const balance = balanceData?.data
+  const { data: balance, isLoading: isLoadingBalance } = useBalance()
+  const { data: historyData, isLoading: isLoadingHistory } = useTransactions()
 
   if (isLoadingBalance) {
     return (
-      <div className="container-main max-w-4xl py-8">
-        <Skeleton className="h-64" />
+      <div className="py-8 space-y-4">
+        <Skeleton className="h-48 bg-slate-800/50" />
+        <Skeleton className="h-80 bg-slate-800/50" />
       </div>
     )
   }
 
-  const transactions = historyData?.data?.transactions || []
+  const transactions = historyData?.transactions || []
 
   return (
-    <div className="container-main max-w-4xl py-8 space-y-8">
+    <div className="py-6 space-y-6">
+      {/* Header */}
       <div>
-        <h1 className="text-4xl font-bold">Wallet</h1>
-        <p className="text-muted mt-2">Manage your tokens and view transaction history</p>
+        <h1 className="text-2xl font-bold text-white">Wallet</h1>
+        <p className="text-slate-400 mt-1">Manage your tokens and view history</p>
       </div>
 
+      {/* Balance Cards */}
       <div className="grid gap-4 md:grid-cols-3">
-        <Card className="p-6 border-l-4 border-l-primary">
-          <div className="flex items-center justify-between">
+        {/* Current Balance - Hero Card */}
+        <Card className="p-6 bg-gradient-to-br from-teal-600 to-emerald-600 border-0 shadow-xl shadow-teal-500/20 md:col-span-1">
+          <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm text-muted mb-1">Current Balance</p>
-              <p className="text-3xl font-bold text-primary">{balance?.token_balance?.toFixed(2)}</p>
+              <p className="text-teal-100 text-sm font-medium mb-1">Current Balance</p>
+              <p className="text-4xl font-bold text-white">{balance?.token_balance?.toFixed(1)}</p>
+              <p className="text-teal-200 text-sm mt-1">tokens</p>
             </div>
-            <Zap className="w-8 h-8 text-primary opacity-20" />
+            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+              <Wallet className="w-6 h-6 text-white" />
+            </div>
           </div>
         </Card>
 
-        <Card className="p-6 border-l-4 border-l-success">
-          <div className="flex items-center justify-between">
+        {/* Earned */}
+        <Card className="p-6 bg-slate-900/50 border-slate-800">
+          <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm text-muted mb-1">Earned (Lifetime)</p>
-              <p className="text-3xl font-bold text-success">{balance?.tokens_earned_lifetime?.toFixed(2)}</p>
+              <p className="text-slate-400 text-sm font-medium mb-1">Total Earned</p>
+              <p className="text-3xl font-bold text-emerald-400">{balance?.tokens_earned_lifetime?.toFixed(1)}</p>
             </div>
-            <TrendingUp className="w-8 h-8 text-success opacity-20" />
+            <div className="w-10 h-10 bg-emerald-500/20 rounded-xl flex items-center justify-center">
+              <TrendingUp className="w-5 h-5 text-emerald-400" />
+            </div>
           </div>
         </Card>
 
-        <Card className="p-6 border-l-4 border-l-error">
-          <div className="flex items-center justify-between">
+        {/* Spent */}
+        <Card className="p-6 bg-slate-900/50 border-slate-800">
+          <div className="flex items-start justify-between">
             <div>
-              <p className="text-sm text-muted mb-1">Spent (Lifetime)</p>
-              <p className="text-3xl font-bold text-error">{balance?.tokens_spent_lifetime?.toFixed(2)}</p>
+              <p className="text-slate-400 text-sm font-medium mb-1">Total Spent</p>
+              <p className="text-3xl font-bold text-orange-400">{balance?.tokens_spent_lifetime?.toFixed(1)}</p>
             </div>
-            <TrendingDown className="w-8 h-8 text-error opacity-20" />
+            <div className="w-10 h-10 bg-orange-500/20 rounded-xl flex items-center justify-center">
+              <TrendingDown className="w-5 h-5 text-orange-400" />
+            </div>
           </div>
         </Card>
       </div>
 
-      <Card className="p-6">
+      {/* Tabs Section */}
+      <Card className="p-6 bg-slate-900/50 border-slate-800">
         <Tabs defaultValue="transactions" className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="transactions">Transaction History</TabsTrigger>
-            <TabsTrigger value="breakdown">Breakdown</TabsTrigger>
+          <TabsList className="grid w-full grid-cols-2 bg-slate-800/50 border border-slate-700/50 p-1 rounded-xl mb-6">
+            <TabsTrigger 
+              value="transactions"
+              className="rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-teal-500 data-[state=active]:to-emerald-500 data-[state=active]:text-white transition-all"
+            >
+              History
+            </TabsTrigger>
+            <TabsTrigger 
+              value="breakdown"
+              className="rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-teal-500 data-[state=active]:to-emerald-500 data-[state=active]:text-white transition-all"
+            >
+              Economy
+            </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="transactions" className="space-y-4 mt-6">
+          <TabsContent value="transactions" className="space-y-3">
             {isLoadingHistory ? (
               <div className="space-y-3">
                 {[...Array(5)].map((_, i) => (
-                  <Skeleton key={i} className="h-16 rounded-lg" />
+                  <Skeleton key={i} className="h-16 bg-slate-800/50" />
                 ))}
               </div>
             ) : transactions.length === 0 ? (
-              <p className="text-muted text-center py-8">No transactions yet</p>
+              <div className="text-center py-12">
+                <div className="w-16 h-16 bg-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                  <Coins className="w-8 h-8 text-slate-500" />
+                </div>
+                <p className="text-slate-400">No transactions yet</p>
+              </div>
             ) : (
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {transactions.map((tx: any) => {
                   const createdAt = new Date(tx.created_at)
                   const timeAgo = formatDistanceToNow(createdAt, { addSuffix: true })
@@ -88,25 +115,27 @@ export default function WalletPage() {
                   return (
                     <div
                       key={tx.transaction_id}
-                      className="flex justify-between items-center p-4 bg-muted rounded-lg hover:bg-border transition-colors"
+                      className="flex justify-between items-center p-4 bg-slate-800/50 rounded-xl hover:bg-slate-800 transition-colors"
                     >
-                      <div className="flex-1">
-                        <p className="font-medium">
-                          {isSpent ? "Spent on" : "Received from"} {tx.target_type === "post" ? "Post" : "Comment"}
-                        </p>
-                        <p className="text-sm text-muted">{timeAgo}</p>
-                      </div>
-                      <div className="text-right">
-                        <p className={`font-bold text-lg ${isSpent ? "text-error" : "text-success"}`}>
-                          {isSpent ? "-" : "+"}
-                          {Math.abs(tx.tokens_spent).toFixed(2)}
-                        </p>
-                        {!isSpent && tx.can_unlike_until && (
-                          <p className="text-xs text-muted">
-                            Can unlike until {new Date(tx.can_unlike_until).toLocaleTimeString()}
+                      <div className="flex items-center gap-3">
+                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${isSpent ? 'bg-orange-500/20' : 'bg-emerald-500/20'}`}>
+                          {isSpent ? (
+                            <ArrowUpRight className="w-5 h-5 text-orange-400" />
+                          ) : (
+                            <ArrowDownRight className="w-5 h-5 text-emerald-400" />
+                          )}
+                        </div>
+                        <div>
+                          <p className="font-medium text-white">
+                            {isSpent ? "Spent on" : "Received from"} {tx.target_type === "post" ? "Post" : "Comment"}
                           </p>
-                        )}
+                          <p className="text-sm text-slate-500">{timeAgo}</p>
+                        </div>
                       </div>
+                      <p className={`font-bold text-lg ${isSpent ? "text-orange-400" : "text-emerald-400"}`}>
+                        {isSpent ? "-" : "+"}
+                        {Math.abs(tx.tokens_spent).toFixed(1)}
+                      </p>
                     </div>
                   )
                 })}
@@ -114,50 +143,79 @@ export default function WalletPage() {
             )}
           </TabsContent>
 
-          <TabsContent value="breakdown" className="space-y-6 mt-6">
-            <div className="space-y-4">
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <span className="font-medium">Creator Earnings</span>
-                  <span className="text-lg font-bold text-primary">{(balance?.tokens_earned_lifetime || 0) * 0.6}</span>
+          <TabsContent value="breakdown" className="space-y-6">
+            {/* Distribution Visual */}
+            <div>
+              <h3 className="text-lg font-semibold text-white mb-4">Token Distribution</h3>
+              <div className="space-y-4">
+                <div>
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-slate-300 flex items-center gap-2">
+                      <Sparkles className="w-4 h-4 text-emerald-400" />
+                      Creator Earnings
+                    </span>
+                    <span className="font-bold text-emerald-400">60%</span>
+                  </div>
+                  <div className="w-full bg-slate-800 rounded-full h-3">
+                    <div className="bg-gradient-to-r from-emerald-500 to-teal-500 h-3 rounded-full" style={{ width: "60%" }} />
+                  </div>
                 </div>
-                <div className="w-full bg-muted rounded-full h-2">
-                  <div className="bg-primary h-2 rounded-full" style={{ width: "60%" }} />
-                </div>
-                <p className="text-xs text-muted mt-1">60% of earnings from content</p>
-              </div>
 
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <span className="font-medium">Government Pool</span>
-                  <span className="text-lg font-bold text-accent">{(balance?.tokens_earned_lifetime || 0) * 0.3}</span>
+                <div>
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-slate-300 flex items-center gap-2">
+                      <Wallet className="w-4 h-4 text-cyan-400" />
+                      Government Pool
+                    </span>
+                    <span className="font-bold text-cyan-400">30%</span>
+                  </div>
+                  <div className="w-full bg-slate-800 rounded-full h-3">
+                    <div className="bg-gradient-to-r from-cyan-500 to-blue-500 h-3 rounded-full" style={{ width: "30%" }} />
+                  </div>
                 </div>
-                <div className="w-full bg-muted rounded-full h-2">
-                  <div className="bg-accent h-2 rounded-full" style={{ width: "30%" }} />
-                </div>
-                <p className="text-xs text-muted mt-1">30% goes to government pool</p>
-              </div>
 
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <span className="font-medium">Burned</span>
-                  <span className="text-lg font-bold text-muted">{(balance?.tokens_earned_lifetime || 0) * 0.1}</span>
+                <div>
+                  <div className="flex justify-between items-center mb-2">
+                    <span className="text-slate-300 flex items-center gap-2">
+                      <Flame className="w-4 h-4 text-orange-400" />
+                      Burned (Deflationary)
+                    </span>
+                    <span className="font-bold text-orange-400">10%</span>
+                  </div>
+                  <div className="w-full bg-slate-800 rounded-full h-3">
+                    <div className="bg-gradient-to-r from-orange-500 to-red-500 h-3 rounded-full" style={{ width: "10%" }} />
+                  </div>
                 </div>
-                <div className="w-full bg-muted rounded-full h-2">
-                  <div className="bg-muted h-2 rounded-full" style={{ width: "10%" }} />
-                </div>
-                <p className="text-xs text-muted mt-1">10% burned (deflationary)</p>
               </div>
             </div>
 
-            <Card className="p-4 bg-muted border-l-4 border-l-primary">
-              <h3 className="font-semibold mb-2">Token Economy</h3>
-              <ul className="space-y-2 text-sm text-muted">
-                <li>• Earn tokens when others spend on your content</li>
-                <li>• Spend tokens to support content you love</li>
-                <li>• First 2 comments per day are free</li>
-                <li>• Tokens decay over time if not engaged</li>
-                <li>• Weekly stipend for active users</li>
+            {/* Economy Info */}
+            <Card className="p-5 bg-slate-800/50 border-slate-700">
+              <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
+                <Coins className="w-5 h-5 text-teal-400" />
+                How Kudos Economy Works
+              </h3>
+              <ul className="space-y-2 text-sm text-slate-300">
+                <li className="flex items-start gap-2">
+                  <span className="text-teal-400">•</span>
+                  Earn tokens when others support your content
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-teal-400">•</span>
+                  Spend tokens to support content you love
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-teal-400">•</span>
+                  First 2 comments per day are free
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-teal-400">•</span>
+                  Receive weekly stipend for being active
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-teal-400">•</span>
+                  Token value decays on inactive content
+                </li>
               </ul>
             </Card>
           </TabsContent>
