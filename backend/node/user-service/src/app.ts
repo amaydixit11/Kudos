@@ -2,7 +2,10 @@
 
 import express from 'express';
 import cors from 'cors';
-import pageRoutes from './api/routes/page.routes';
+import followRoutes from './api/routes/follows.routes';
+
+app.use('/api/v1/pages', pageRoutes);
+app.use('/api/v1/follows', followRoutes);
 import { errorHandler } from './middleware/error.middleware';
 
 const app = express();

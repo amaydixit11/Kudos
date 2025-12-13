@@ -66,18 +66,18 @@ export function PostComposer() {
   };
 
   return (
-    <Card className="p-5 bg-slate-900/50 border-slate-800">
+    <Card className="p-5 bg-white border-2 border-stone-900 rounded-xl">
       <div className="flex gap-4">
         {/* Avatar */}
         {page?.avatar_url ? (
           <img
             src={page.avatar_url}
             alt={page.username}
-            className="w-12 h-12 rounded-full object-cover ring-2 ring-slate-700 flex-shrink-0"
+            className="w-12 h-12 rounded-full object-cover border-2 border-stone-900 flex-shrink-0"
           />
         ) : (
-          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-teal-500 to-emerald-500 flex items-center justify-center flex-shrink-0">
-            <span className="text-white font-semibold">
+          <div className="w-12 h-12 rounded-full bg-indigo-600 flex items-center justify-center flex-shrink-0 border-2 border-stone-900">
+            <span className="text-white font-bold">
               {page?.display_name?.charAt(0).toUpperCase() || "?"}
             </span>
           </div>
@@ -89,24 +89,24 @@ export function PostComposer() {
             value={content}
             onChange={(e) => setContent(e.target.value.slice(0, 2000))}
             onFocus={() => setIsExpanded(true)}
-            className="w-full px-0 py-2 bg-transparent border-0 text-white placeholder:text-slate-500 resize-none focus:outline-none focus:ring-0 text-lg"
+            className="w-full px-0 py-2 bg-transparent border-0 text-stone-900 placeholder:text-stone-400 resize-none focus:outline-none focus:ring-0 text-lg"
             rows={isExpanded ? 4 : 2}
           />
 
           {isExpanded && (
             <>
-              <div className="border-t border-slate-800 pt-4 mt-2">
+              <div className="border-t-2 border-stone-200 pt-4 mt-2">
                 <div className="flex justify-between items-center">
                   {/* Actions */}
                   <div className="flex gap-2">
-                    <Button variant="ghost" size="sm" className="text-teal-400 hover:text-teal-300 hover:bg-teal-500/10" disabled>
+                    <Button variant="ghost" size="sm" className="text-indigo-600 hover:text-indigo-700 hover:bg-indigo-50" disabled>
                       <Image className="w-5 h-5" />
                     </Button>
                   </div>
 
                   {/* Character count & Post button */}
                   <div className="flex items-center gap-4">
-                    <span className={`text-sm ${content.length > 1800 ? 'text-orange-400' : 'text-slate-500'}`}>
+                    <span className={`text-sm font-medium ${content.length > 1800 ? 'text-amber-600' : 'text-stone-400'}`}>
                       {content.length}/2000
                     </span>
                     <div className="flex gap-2">
@@ -118,7 +118,7 @@ export function PostComposer() {
                         variant="ghost"
                         size="sm"
                         disabled={isPending}
-                        className="text-slate-400 hover:text-white"
+                        className="text-stone-500 hover:text-stone-900 font-medium"
                       >
                         Cancel
                       </Button>
@@ -126,7 +126,7 @@ export function PostComposer() {
                         onClick={handleSubmit}
                         disabled={isPending || !content.trim()}
                         size="sm"
-                        className="bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white shadow-md shadow-teal-500/20 px-6"
+                        className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold border-2 border-stone-900 px-6"
                       >
                         {isPending ? (
                           <Loader2 className="w-4 h-4 animate-spin" />

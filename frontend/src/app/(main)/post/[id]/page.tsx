@@ -16,7 +16,7 @@ export default function PostPage() {
   if (isLoading) {
     return (
       <div className="container-main max-w-2xl py-8">
-        <Skeleton className="h-64 rounded-lg" />
+        <Skeleton className="h-64 rounded-xl bg-stone-200 border-2 border-stone-300" />
       </div>
     );
   }
@@ -24,8 +24,8 @@ export default function PostPage() {
   if (!post) {
     return (
       <div className="container-main max-w-2xl py-8">
-        <Card className="p-8 text-center">
-          <p className="text-muted-foreground">Post not found</p>
+        <Card className="p-8 text-center bg-white border-2 border-stone-900">
+          <p className="text-stone-500 font-medium">Post not found</p>
         </Card>
       </div>
     );
@@ -35,8 +35,8 @@ export default function PostPage() {
     <div className="container-main max-w-2xl py-8 space-y-6">
       <PostCard post={post} />
 
-      <Card className="p-6">
-        <h2 className="text-xl font-bold mb-6">Comments</h2>
+      <Card className="p-6 bg-white border-2 border-stone-900 rounded-xl">
+        <h2 className="text-xl font-black text-stone-900 mb-6">Comments</h2>
         <CommentForm postId={postId} />
         <CommentList postId={postId} />
       </Card>

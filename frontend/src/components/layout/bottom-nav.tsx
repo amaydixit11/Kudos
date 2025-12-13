@@ -29,7 +29,7 @@ export function BottomNav() {
   ];
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 border-t border-slate-800 bg-slate-950/95 backdrop-blur-xl z-50 pb-safe">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 border-t-2 border-stone-900 bg-stone-50 z-50 pb-safe">
       <div className="flex justify-around items-center h-16">
         {links.map((link) => {
           const isActive = pathname === link.href;
@@ -41,7 +41,7 @@ export function BottomNav() {
                 href={link.href}
                 className="flex items-center justify-center -mt-4"
               >
-                <div className="w-12 h-12 bg-gradient-to-r from-teal-500 to-emerald-500 rounded-full flex items-center justify-center shadow-lg shadow-teal-500/30">
+                <div className="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center border-2 border-stone-900 neo-shadow-sm">
                   <link.icon className="w-6 h-6 text-white" />
                 </div>
               </Link>
@@ -54,11 +54,11 @@ export function BottomNav() {
               href={link.href}
               className={cn(
                 "flex flex-col items-center justify-center w-full h-full space-y-0.5 transition-colors",
-                isActive ? "text-teal-400" : "text-slate-500"
+                isActive ? "text-indigo-600" : "text-stone-400"
               )}
             >
-              <link.icon className={cn("w-6 h-6", isActive && "text-teal-400")} />
-              <span className="text-[10px] font-medium">{link.label}</span>
+              <link.icon className={cn("w-6 h-6", isActive && "text-indigo-600")} />
+              <span className={cn("text-[10px] font-bold", isActive ? "text-indigo-600" : "text-stone-500")}>{link.label}</span>
             </Link>
           );
         })}

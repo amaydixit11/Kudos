@@ -75,6 +75,16 @@ CREATE TABLE pages (
 CREATE UNIQUE INDEX idx_pages_username ON pages(LOWER(username));
 CREATE INDEX idx_pages_account ON pages(account_id);
 CREATE INDEX idx_pages_created ON pages(created_at DESC);
+
+-- Follows: Social graph
+CREATE TABLE follows (
+    follower_account_id UUID REFERENCES accounts(account_id) ON DELETE CASCADE,
+    following_page_id UUID REFERENCES pages(page_id) ON DELETE CASCADE,
+    created_at TIMESTAMP DEFAULT NOW(),
+    PRIMARY KEY (follower_account_id, following_page_id)
+);
+CREATE INDEX idx_follows_follower ON follows(follower_account_id);
+CREATE INDEX idx_follows_following ON follows(following_page_id);
 -- Posts: Content created by pages
 CREATE TABLE posts (
     post_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),

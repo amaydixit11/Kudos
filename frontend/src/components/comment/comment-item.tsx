@@ -65,40 +65,46 @@ export function CommentItem({
 
   return (
     <Card
-      className={`p-4 ${isReply ? "bg-muted" : "bg-background border-border"}`}
+      className={`p-4 ${isReply ? "bg-stone-50 border-2 border-stone-200" : "bg-white border-2 border-stone-300"} rounded-xl`}
     >
       <div className="flex gap-3">
-        {comment.author?.avatar_url && (
+        {comment.author?.avatar_url ? (
           <img
             src={comment.author.avatar_url}
             alt={comment.author.username}
-            className="w-10 h-10 rounded-full object-cover flex-shrink-0"
+            className="w-10 h-10 rounded-full object-cover flex-shrink-0 border-2 border-stone-900"
           />
+        ) : (
+          <div className="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center flex-shrink-0 border-2 border-stone-900">
+            <span className="text-white font-bold text-sm">
+              {comment.author?.display_name?.charAt(0).toUpperCase()}
+            </span>
+          </div>
         )}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <Link
               href={`/profile/${comment.author?.username}`}
-              className="font-semibold hover:text-primary text-sm"
+              className="font-bold hover:text-indigo-600 text-sm text-stone-900"
             >
               {comment.author?.display_name}
             </Link>
-            <span className="text-muted-foreground text-xs">
+            <span className="text-stone-400 text-xs font-medium">
               @{comment.author?.username}
             </span>
-            <span className="text-muted-foreground text-xs">{timeAgo}</span>
+            <span className="text-stone-400 text-xs">{timeAgo}</span>
           </div>
-          <p className="mt-2 text-sm break-words">{comment.content}</p>
+          <p className="mt-2 text-sm break-words text-stone-700">{comment.content}</p>
 
           <div className="mt-3 flex items-center gap-4 text-xs">
             {comment.total_tokens_received > 0 && (
-              <span className="text-primary font-semibold flex items-center gap-1">
+              <span className="text-indigo-600 font-bold flex items-center gap-1">
                 <Coins className="w-3 h-3" />
                 {comment.total_tokens_received.toFixed(1)}
               </span>
             )}
             {comment.was_free && (
-              <span className="text-muted-foreground">Free comment</span>
+              <span className="text-stone-400 font-medium">Free comment</span>
             )}
           </div>
 
@@ -106,13 +112,13 @@ export function CommentItem({
             <Button
               variant="ghost"
               size="sm"
-              className="h-8 px-2 text-xs"
+              className="h-8 px-2 text-xs text-stone-600 hover:text-indigo-600 hover:bg-indigo-50 font-medium"
               onClick={() => setShowSpendDialog(!showSpendDialog)}
               disabled={comment.has_spent}
             >
               <Heart
                 className={`w-3 h-3 mr-1 ${
-                  comment.has_spent ? "fill-current" : ""
+                  comment.has_spent ? "fill-current text-indigo-600" : ""
                 }`}
               />
               {comment.has_spent ? "Spent" : "Support"}
@@ -120,7 +126,7 @@ export function CommentItem({
             <Button
               variant="ghost"
               size="sm"
-              className="h-8 px-2 text-xs"
+              className="h-8 px-2 text-xs text-stone-600 hover:text-indigo-600 hover:bg-indigo-50 font-medium"
               onClick={() => setShowReplyForm(!showReplyForm)}
             >
               <Reply className="w-3 h-3 mr-1" />
@@ -129,11 +135,11 @@ export function CommentItem({
           </div>
 
           {showSpendDialog && (
-            <div className="mt-3 p-3 bg-background rounded-lg border border-border space-y-2">
+            <div className="mt-3 p-3 bg-stone-50 rounded-lg border-2 border-stone-300 space-y-2">
               <div>
                 <div className="flex justify-between items-center mb-1">
-                  <label className="text-xs font-medium">Amount</label>
-                  <span className="text-sm font-bold text-primary">
+                  <label className="text-xs font-bold text-stone-700">Amount</label>
+                  <span className="text-sm font-black text-indigo-600">
                     {spendAmount}
                   </span>
                 </div>
@@ -143,7 +149,7 @@ export function CommentItem({
                   max="5"
                   value={spendAmount}
                   onChange={(e) => setSpendAmount(Number(e.target.value))}
-                  className="w-full accent-primary"
+                  className="w-full accent-indigo-600"
                 />
               </div>
               <div className="flex gap-2">
@@ -151,7 +157,7 @@ export function CommentItem({
                   onClick={() => setShowSpendDialog(false)}
                   variant="outline"
                   size="sm"
-                  className="flex-1"
+                  className="flex-1 border-2 border-stone-300 font-medium"
                 >
                   Cancel
                 </Button>
@@ -159,7 +165,7 @@ export function CommentItem({
                   onClick={handleSpend}
                   disabled={isPending}
                   size="sm"
-                  className="flex-1"
+                  className="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold border-2 border-stone-900"
                 >
                   {isPending ? "Spending..." : `Spend ${spendAmount}`}
                 </Button>

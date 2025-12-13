@@ -135,38 +135,42 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-teal-950 via-slate-900 to-slate-950 relative overflow-hidden">
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-teal-500/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-emerald-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
+    <div className="min-h-screen flex items-center justify-center p-4 bg-stone-100 relative overflow-hidden">
+      {/* Subtle pattern background */}
+      <div className="absolute inset-0 pointer-events-none opacity-[0.03]">
+        <div 
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `radial-gradient(circle, #292524 1px, transparent 1px)`,
+            backgroundSize: '20px 20px'
+          }}
+        />
       </div>
 
       <div className="w-full max-w-md relative z-10">
         {/* Logo Section */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-teal-400 to-emerald-500 rounded-2xl mb-4 shadow-lg shadow-teal-500/25">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-indigo-600 rounded-2xl mb-4 border-2 border-stone-900 neo-shadow">
             <Sparkles className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-teal-400 via-emerald-400 to-cyan-400 bg-clip-text text-transparent">
+          <h1 className="text-4xl font-black text-stone-900">
             Kudos
           </h1>
-          <p className="text-slate-400 mt-2">
+          <p className="text-stone-500 mt-2 font-medium">
             Token-powered social network
           </p>
         </div>
 
         {/* Card */}
-        <Card className="p-8 bg-slate-900/80 backdrop-blur-xl border-slate-700/50 shadow-2xl shadow-black/20">
+        <Card className="p-8 bg-white border-2 border-stone-900 rounded-2xl neo-shadow">
           {step === "phone" && (
             <div className="space-y-6">
               <div className="text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 bg-teal-500/20 rounded-xl mb-3">
-                  <Phone className="w-6 h-6 text-teal-400" />
+                <div className="inline-flex items-center justify-center w-12 h-12 bg-indigo-100 rounded-xl mb-3 border-2 border-stone-900">
+                  <Phone className="w-6 h-6 text-indigo-600" />
                 </div>
-                <h2 className="text-xl font-semibold text-white">Enter your phone</h2>
-                <p className="text-slate-400 text-sm mt-1">We'll send you a verification code</p>
+                <h2 className="text-xl font-bold text-stone-900">Enter your phone</h2>
+                <p className="text-stone-500 text-sm mt-1">We'll send you a verification code</p>
               </div>
 
               <div>
@@ -177,9 +181,9 @@ export default function LoginPage() {
                   onChange={(e) => setPhone(e.target.value)}
                   disabled={isLoading}
                   onKeyDown={(e) => e.key === "Enter" && handleSendOtp()}
-                  className="bg-slate-800/50 border-slate-700 text-white placeholder:text-slate-500 h-12 text-lg focus:border-teal-500 focus:ring-teal-500/20"
+                  className="bg-white border-2 border-stone-300 text-stone-900 placeholder:text-stone-400 h-12 text-lg focus:border-indigo-500 focus:ring-indigo-500/20 rounded-lg"
                 />
-                <p className="text-xs text-slate-500 mt-2">
+                <p className="text-xs text-stone-500 mt-2 font-medium">
                   Include country code (e.g., +1 for US)
                 </p>
               </div>
@@ -187,7 +191,7 @@ export default function LoginPage() {
               <Button
                 onClick={handleSendOtp}
                 disabled={isLoading || !phone}
-                className="w-full h-12 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white font-semibold text-lg shadow-lg shadow-teal-500/25 transition-all duration-300"
+                className="w-full h-12 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-lg border-2 border-stone-900 neo-shadow-sm transition-all"
               >
                 {isLoading ? (
                   <>
@@ -207,12 +211,12 @@ export default function LoginPage() {
           {step === "otp" && (
             <div className="space-y-6">
               <div className="text-center">
-                <div className="inline-flex items-center justify-center w-12 h-12 bg-teal-500/20 rounded-xl mb-3">
-                  <KeyRound className="w-6 h-6 text-teal-400" />
+                <div className="inline-flex items-center justify-center w-12 h-12 bg-indigo-100 rounded-xl mb-3 border-2 border-stone-900">
+                  <KeyRound className="w-6 h-6 text-indigo-600" />
                 </div>
-                <h2 className="text-xl font-semibold text-white">Verify your phone</h2>
-                <p className="text-slate-400 text-sm mt-1">
-                  Enter the 6-digit code sent to <span className="text-teal-400">{phone}</span>
+                <h2 className="text-xl font-bold text-stone-900">Verify your phone</h2>
+                <p className="text-stone-500 text-sm mt-1">
+                  Enter the 6-digit code sent to <span className="text-indigo-600 font-bold">{phone}</span>
                 </p>
               </div>
 
@@ -228,7 +232,7 @@ export default function LoginPage() {
                   disabled={isLoading}
                   onKeyDown={(e) => e.key === "Enter" && handleVerifyOtp()}
                   autoFocus
-                  className="bg-slate-800/50 border-slate-700 text-white placeholder:text-slate-500 h-14 text-2xl text-center tracking-[0.5em] font-mono focus:border-teal-500 focus:ring-teal-500/20"
+                  className="bg-white border-2 border-stone-300 text-stone-900 placeholder:text-stone-400 h-14 text-2xl text-center tracking-[0.5em] font-mono focus:border-indigo-500 focus:ring-indigo-500/20 rounded-lg"
                 />
               </div>
 
@@ -236,7 +240,7 @@ export default function LoginPage() {
                 <Button
                   onClick={handleVerifyOtp}
                   disabled={isLoading || code.length !== 6}
-                  className="w-full h-12 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white font-semibold text-lg shadow-lg shadow-teal-500/25 transition-all duration-300"
+                  className="w-full h-12 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-lg border-2 border-stone-900 neo-shadow-sm transition-all"
                 >
                   {isLoading ? (
                     <>
@@ -253,7 +257,7 @@ export default function LoginPage() {
                     setCode("");
                   }}
                   variant="ghost"
-                  className="w-full text-slate-400 hover:text-white hover:bg-slate-800/50"
+                  className="w-full text-stone-500 hover:text-stone-900 hover:bg-stone-100 font-medium"
                   disabled={isLoading}
                 >
                   Use a different number
@@ -264,7 +268,7 @@ export default function LoginPage() {
         </Card>
 
         {/* Footer */}
-        <p className="text-center text-slate-500 text-sm mt-6">
+        <p className="text-center text-stone-500 text-sm mt-6 font-medium">
           By continuing, you agree to our Terms of Service
         </p>
       </div>

@@ -42,14 +42,14 @@ export function Sidebar() {
   ];
 
   return (
-    <aside className="hidden md:flex flex-col w-[280px] h-screen sticky top-0 border-r border-slate-800 bg-slate-950/80 backdrop-blur-xl p-4">
+    <aside className="hidden md:flex flex-col w-[280px] h-screen sticky top-0 border-r-2 border-stone-900 bg-stone-50 p-4">
       {/* Logo */}
       <div className="px-4 py-4 mb-2">
         <Link href="/feed" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 bg-gradient-to-br from-teal-400 to-emerald-500 rounded-xl flex items-center justify-center shadow-lg shadow-teal-500/20 group-hover:shadow-teal-500/40 transition-all">
+          <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center border-2 border-stone-900 group-hover:-translate-y-0.5 transition-transform">
             <Sparkles className="w-5 h-5 text-white" />
           </div>
-          <span className="text-2xl font-bold bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">
+          <span className="text-2xl font-black text-stone-900">
             Kudos
           </span>
         </Link>
@@ -64,18 +64,15 @@ export function Sidebar() {
               key={link.href}
               href={link.href}
               className={cn(
-                "flex items-center gap-4 px-4 py-3.5 rounded-xl text-lg transition-all duration-200 group relative",
+                "flex items-center gap-4 px-4 py-3.5 rounded-xl text-lg transition-all duration-150 group relative",
                 isActive
-                  ? "text-white bg-gradient-to-r from-teal-500/20 to-emerald-500/10 font-semibold"
-                  : "text-slate-400 hover:text-white hover:bg-slate-800/50"
+                  ? "text-stone-900 bg-indigo-100 border-2 border-stone-900 font-bold"
+                  : "text-stone-600 hover:text-stone-900 hover:bg-stone-100 border-2 border-transparent"
               )}
             >
-              {isActive && (
-                <div className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-teal-400 to-emerald-500 rounded-full" />
-              )}
               <link.icon className={cn(
-                "w-6 h-6 transition-all",
-                isActive ? "text-teal-400" : "group-hover:text-teal-400"
+                "w-6 h-6 transition-colors",
+                isActive ? "text-indigo-600" : "group-hover:text-indigo-600"
               )} />
               <span>{link.label}</span>
             </Link>
@@ -85,7 +82,7 @@ export function Sidebar() {
         {isAuthenticated && (
           <div className="pt-4 px-2">
             <Link href="/compose">
-              <Button className="w-full h-12 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white font-semibold rounded-xl shadow-lg shadow-teal-500/25 transition-all duration-300">
+              <Button className="w-full h-12 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl border-2 border-stone-900 neo-shadow-sm transition-all hover:-translate-y-0.5">
                 <PenSquare className="w-5 h-5 mr-2" />
                 Create Post
               </Button>
@@ -96,49 +93,49 @@ export function Sidebar() {
 
       {/* User Dropdown */}
       {page && (
-        <div className="mt-auto pt-4 border-t border-slate-800">
+        <div className="mt-auto pt-4 border-t-2 border-stone-200">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <button className="flex items-center justify-between w-full p-3 rounded-xl hover:bg-slate-800/50 transition-colors text-left group">
+              <button className="flex items-center justify-between w-full p-3 rounded-xl hover:bg-stone-100 transition-colors text-left group border-2 border-transparent hover:border-stone-300">
                 <div className="flex items-center gap-3">
                   {page.avatar_url ? (
                     <img
                       src={page.avatar_url}
                       alt={page.username}
-                      className="w-10 h-10 rounded-full object-cover ring-2 ring-slate-700"
+                      className="w-10 h-10 rounded-full object-cover border-2 border-stone-900"
                     />
                   ) : (
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-teal-500 to-emerald-500 flex items-center justify-center">
-                      <span className="text-white font-semibold text-sm">
+                    <div className="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center border-2 border-stone-900">
+                      <span className="text-white font-bold text-sm">
                         {page.display_name?.charAt(0).toUpperCase()}
                       </span>
                     </div>
                   )}
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-white truncate">{page.display_name}</p>
-                    <p className="text-sm text-slate-400 truncate">
+                    <p className="font-bold text-stone-900 truncate">{page.display_name}</p>
+                    <p className="text-sm text-stone-500 truncate">
                       @{page.username}
                     </p>
                   </div>
                 </div>
-                <MoreHorizontal className="w-5 h-5 text-slate-500 group-hover:text-white transition-colors" />
+                <MoreHorizontal className="w-5 h-5 text-stone-400 group-hover:text-stone-900 transition-colors" />
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56 bg-slate-900 border-slate-700">
+            <DropdownMenuContent align="end" className="w-56 bg-white border-2 border-stone-900 rounded-xl">
               <DropdownMenuItem asChild>
-                <Link href={`/profile/${page.username}`} className="cursor-pointer">
+                <Link href={`/profile/${page.username}`} className="cursor-pointer font-medium">
                   <User className="w-4 h-4 mr-2" />
                   View Profile
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link href="/wallet" className="cursor-pointer">
+                <Link href="/wallet" className="cursor-pointer font-medium">
                   <Wallet className="w-4 h-4 mr-2" />
                   Wallet
                 </Link>
               </DropdownMenuItem>
-              <DropdownMenuSeparator className="bg-slate-700" />
-              <DropdownMenuItem onClick={logout} className="text-red-400 focus:text-red-400 cursor-pointer">
+              <DropdownMenuSeparator className="bg-stone-200" />
+              <DropdownMenuItem onClick={logout} className="text-red-600 focus:text-red-600 cursor-pointer font-medium">
                 <LogOut className="w-4 h-4 mr-2" />
                 Log out
               </DropdownMenuItem>
@@ -150,7 +147,7 @@ export function Sidebar() {
       {!isAuthenticated && (
         <div className="mt-auto pt-4">
           <Link href="/login">
-            <Button className="w-full h-12 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white font-semibold rounded-xl shadow-lg shadow-teal-500/25">
+            <Button className="w-full h-12 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl border-2 border-stone-900 neo-shadow-sm">
               Sign In
             </Button>
           </Link>
