@@ -62,7 +62,7 @@ export function PostCard({ post }: PostCardProps) {
   const timeAgo = formatDistanceToNow(createdAt, { addSuffix: true });
 
   return (
-    <Card className="p-5 bg-slate-900/50 border-slate-800 hover:border-slate-700 transition-all duration-300 hover:shadow-lg hover:shadow-teal-500/5">
+    <Card className="p-5 bg-slate-900/60 border-slate-800/80 hover:border-slate-700/80 transition-all duration-300 hover:shadow-lg hover:shadow-violet-500/5">
       <div className="flex gap-4">
         {/* Avatar */}
         <Link href={`/profile/${post.author?.username}`} className="flex-shrink-0">
@@ -70,10 +70,10 @@ export function PostCard({ post }: PostCardProps) {
             <img
               src={post.author.avatar_url}
               alt={post.author.username}
-              className="w-12 h-12 rounded-full object-cover ring-2 ring-slate-700 hover:ring-teal-500 transition-all"
+              className="w-12 h-12 rounded-full object-cover ring-2 ring-slate-700/50 hover:ring-violet-500/50 transition-all"
             />
           ) : (
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-teal-500 to-emerald-500 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-violet-500 to-purple-600 flex items-center justify-center shadow-lg shadow-violet-500/20">
               <span className="text-white font-semibold">
                 {post.author?.display_name?.charAt(0).toUpperCase()}
               </span>
@@ -86,7 +86,7 @@ export function PostCard({ post }: PostCardProps) {
           <div className="flex items-center gap-2 flex-wrap">
             <Link
               href={`/profile/${post.author?.username}`}
-              className="font-semibold text-white hover:text-teal-400 transition-colors"
+              className="font-semibold text-white hover:text-violet-400 transition-colors"
             >
               {post.author?.display_name}
             </Link>
@@ -115,8 +115,8 @@ export function PostCard({ post }: PostCardProps) {
               <span>{post.unique_spenders_count}</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Coins className="w-4 h-4 text-teal-400" />
-              <span className="font-semibold text-teal-400">
+              <Coins className="w-4 h-4 text-violet-400" />
+              <span className="font-semibold text-violet-400">
                 {post.total_tokens_received.toFixed(1)}
               </span>
             </div>
@@ -132,7 +132,7 @@ export function PostCard({ post }: PostCardProps) {
               className={
                 post.has_spent
                   ? "border-slate-700 text-slate-400"
-                  : "bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white shadow-md shadow-teal-500/20"
+                  : "bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white shadow-md shadow-violet-500/20"
               }
             >
               <Sparkles className={`w-4 h-4 mr-1.5 ${post.has_spent ? "" : "text-white"}`} />
@@ -151,10 +151,10 @@ export function PostCard({ post }: PostCardProps) {
 
           {/* Spend Dialog */}
           {showSpendDialog && (
-            <div className="mt-4 p-5 bg-slate-800/80 backdrop-blur rounded-xl border border-slate-700 space-y-4">
+            <div className="mt-4 p-5 bg-slate-800/80 backdrop-blur rounded-xl border border-slate-700/50 space-y-4 animate-fade-in">
               <div className="flex justify-between items-center">
                 <h4 className="font-semibold text-white">Support this post</h4>
-                <span className="text-2xl font-bold text-teal-400">
+                <span className="text-2xl font-bold text-violet-400">
                   {spendAmount[0]} <span className="text-sm font-normal text-slate-400">tokens</span>
                 </span>
               </div>
@@ -170,15 +170,15 @@ export function PostCard({ post }: PostCardProps) {
 
               {/* Distribution Preview */}
               <div className="grid grid-cols-3 gap-3 text-center">
-                <div className="p-3 bg-slate-900/50 rounded-lg">
+                <div className="p-3 bg-slate-900/60 rounded-lg border border-slate-700/30">
                   <p className="text-xs text-slate-400 mb-1">Creator</p>
-                  <p className="text-lg font-bold text-emerald-400">{(spendAmount[0] * 0.6).toFixed(1)}</p>
+                  <p className="text-lg font-bold text-green-400">{(spendAmount[0] * 0.6).toFixed(1)}</p>
                 </div>
-                <div className="p-3 bg-slate-900/50 rounded-lg">
+                <div className="p-3 bg-slate-900/60 rounded-lg border border-slate-700/30">
                   <p className="text-xs text-slate-400 mb-1">Pool</p>
-                  <p className="text-lg font-bold text-cyan-400">{(spendAmount[0] * 0.3).toFixed(1)}</p>
+                  <p className="text-lg font-bold text-violet-400">{(spendAmount[0] * 0.3).toFixed(1)}</p>
                 </div>
-                <div className="p-3 bg-slate-900/50 rounded-lg">
+                <div className="p-3 bg-slate-900/60 rounded-lg border border-slate-700/30">
                   <p className="text-xs text-slate-400 mb-1">Burned</p>
                   <p className="text-lg font-bold text-orange-400">{(spendAmount[0] * 0.1).toFixed(1)}</p>
                 </div>
@@ -196,7 +196,7 @@ export function PostCard({ post }: PostCardProps) {
                 <Button
                   onClick={handleSpend}
                   disabled={isPending}
-                  className="flex-1 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-white shadow-lg shadow-teal-500/25"
+                  className="flex-1 bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white shadow-lg shadow-violet-500/25"
                 >
                   {isPending ? (
                     <>

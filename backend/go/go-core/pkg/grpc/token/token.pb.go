@@ -4,7 +4,7 @@
 // versions:
 // 	protoc-gen-go v1.36.10
 // 	protoc        v6.33.0
-// source: token.proto
+// source: pkg/grpc/token/token.proto
 
 package token
 
@@ -36,7 +36,7 @@ type TokenSpendRequest struct {
 
 func (x *TokenSpendRequest) Reset() {
 	*x = TokenSpendRequest{}
-	mi := &file_token_proto_msgTypes[0]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -48,7 +48,7 @@ func (x *TokenSpendRequest) String() string {
 func (*TokenSpendRequest) ProtoMessage() {}
 
 func (x *TokenSpendRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_token_proto_msgTypes[0]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -61,7 +61,7 @@ func (x *TokenSpendRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenSpendRequest.ProtoReflect.Descriptor instead.
 func (*TokenSpendRequest) Descriptor() ([]byte, []int) {
-	return file_token_proto_rawDescGZIP(), []int{0}
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *TokenSpendRequest) GetAccountId() string {
@@ -115,7 +115,7 @@ type TokenSpendResponse struct {
 
 func (x *TokenSpendResponse) Reset() {
 	*x = TokenSpendResponse{}
-	mi := &file_token_proto_msgTypes[1]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -127,7 +127,7 @@ func (x *TokenSpendResponse) String() string {
 func (*TokenSpendResponse) ProtoMessage() {}
 
 func (x *TokenSpendResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_token_proto_msgTypes[1]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -140,7 +140,7 @@ func (x *TokenSpendResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenSpendResponse.ProtoReflect.Descriptor instead.
 func (*TokenSpendResponse) Descriptor() ([]byte, []int) {
-	return file_token_proto_rawDescGZIP(), []int{1}
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *TokenSpendResponse) GetSuccess() bool {
@@ -209,7 +209,7 @@ type TokenUnlikeRequest struct {
 
 func (x *TokenUnlikeRequest) Reset() {
 	*x = TokenUnlikeRequest{}
-	mi := &file_token_proto_msgTypes[2]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -221,7 +221,7 @@ func (x *TokenUnlikeRequest) String() string {
 func (*TokenUnlikeRequest) ProtoMessage() {}
 
 func (x *TokenUnlikeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_token_proto_msgTypes[2]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -234,7 +234,7 @@ func (x *TokenUnlikeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenUnlikeRequest.ProtoReflect.Descriptor instead.
 func (*TokenUnlikeRequest) Descriptor() ([]byte, []int) {
-	return file_token_proto_rawDescGZIP(), []int{2}
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *TokenUnlikeRequest) GetAccountId() string {
@@ -262,7 +262,7 @@ type TokenUnlikeResponse struct {
 
 func (x *TokenUnlikeResponse) Reset() {
 	*x = TokenUnlikeResponse{}
-	mi := &file_token_proto_msgTypes[3]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -274,7 +274,7 @@ func (x *TokenUnlikeResponse) String() string {
 func (*TokenUnlikeResponse) ProtoMessage() {}
 
 func (x *TokenUnlikeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_token_proto_msgTypes[3]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -287,7 +287,7 @@ func (x *TokenUnlikeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenUnlikeResponse.ProtoReflect.Descriptor instead.
 func (*TokenUnlikeResponse) Descriptor() ([]byte, []int) {
-	return file_token_proto_rawDescGZIP(), []int{3}
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *TokenUnlikeResponse) GetSuccess() bool {
@@ -320,7 +320,7 @@ type TokenBalanceRequest struct {
 
 func (x *TokenBalanceRequest) Reset() {
 	*x = TokenBalanceRequest{}
-	mi := &file_token_proto_msgTypes[4]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -332,7 +332,7 @@ func (x *TokenBalanceRequest) String() string {
 func (*TokenBalanceRequest) ProtoMessage() {}
 
 func (x *TokenBalanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_token_proto_msgTypes[4]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -345,7 +345,7 @@ func (x *TokenBalanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenBalanceRequest.ProtoReflect.Descriptor instead.
 func (*TokenBalanceRequest) Descriptor() ([]byte, []int) {
-	return file_token_proto_rawDescGZIP(), []int{4}
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *TokenBalanceRequest) GetAccountId() string {
@@ -367,7 +367,7 @@ type TokenBalanceResponse struct {
 
 func (x *TokenBalanceResponse) Reset() {
 	*x = TokenBalanceResponse{}
-	mi := &file_token_proto_msgTypes[5]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -379,7 +379,7 @@ func (x *TokenBalanceResponse) String() string {
 func (*TokenBalanceResponse) ProtoMessage() {}
 
 func (x *TokenBalanceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_token_proto_msgTypes[5]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -392,7 +392,7 @@ func (x *TokenBalanceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenBalanceResponse.ProtoReflect.Descriptor instead.
 func (*TokenBalanceResponse) Descriptor() ([]byte, []int) {
-	return file_token_proto_rawDescGZIP(), []int{5}
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *TokenBalanceResponse) GetAccountId() string {
@@ -434,7 +434,7 @@ type TokenTransactionHistoryRequest struct {
 
 func (x *TokenTransactionHistoryRequest) Reset() {
 	*x = TokenTransactionHistoryRequest{}
-	mi := &file_token_proto_msgTypes[6]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -446,7 +446,7 @@ func (x *TokenTransactionHistoryRequest) String() string {
 func (*TokenTransactionHistoryRequest) ProtoMessage() {}
 
 func (x *TokenTransactionHistoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_token_proto_msgTypes[6]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -459,7 +459,7 @@ func (x *TokenTransactionHistoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenTransactionHistoryRequest.ProtoReflect.Descriptor instead.
 func (*TokenTransactionHistoryRequest) Descriptor() ([]byte, []int) {
-	return file_token_proto_rawDescGZIP(), []int{6}
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *TokenTransactionHistoryRequest) GetAccountId() string {
@@ -503,7 +503,7 @@ type TokenTransaction struct {
 
 func (x *TokenTransaction) Reset() {
 	*x = TokenTransaction{}
-	mi := &file_token_proto_msgTypes[7]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -515,7 +515,7 @@ func (x *TokenTransaction) String() string {
 func (*TokenTransaction) ProtoMessage() {}
 
 func (x *TokenTransaction) ProtoReflect() protoreflect.Message {
-	mi := &file_token_proto_msgTypes[7]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -528,7 +528,7 @@ func (x *TokenTransaction) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenTransaction.ProtoReflect.Descriptor instead.
 func (*TokenTransaction) Descriptor() ([]byte, []int) {
-	return file_token_proto_rawDescGZIP(), []int{7}
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *TokenTransaction) GetTransactionId() string {
@@ -628,7 +628,7 @@ type TokenTransactionHistoryResponse struct {
 
 func (x *TokenTransactionHistoryResponse) Reset() {
 	*x = TokenTransactionHistoryResponse{}
-	mi := &file_token_proto_msgTypes[8]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -640,7 +640,7 @@ func (x *TokenTransactionHistoryResponse) String() string {
 func (*TokenTransactionHistoryResponse) ProtoMessage() {}
 
 func (x *TokenTransactionHistoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_token_proto_msgTypes[8]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -653,7 +653,7 @@ func (x *TokenTransactionHistoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TokenTransactionHistoryResponse.ProtoReflect.Descriptor instead.
 func (*TokenTransactionHistoryResponse) Descriptor() ([]byte, []int) {
-	return file_token_proto_rawDescGZIP(), []int{8}
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *TokenTransactionHistoryResponse) GetTransactions() []*TokenTransaction {
@@ -700,7 +700,7 @@ type CommentCostRequest struct {
 
 func (x *CommentCostRequest) Reset() {
 	*x = CommentCostRequest{}
-	mi := &file_token_proto_msgTypes[9]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -712,7 +712,7 @@ func (x *CommentCostRequest) String() string {
 func (*CommentCostRequest) ProtoMessage() {}
 
 func (x *CommentCostRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_token_proto_msgTypes[9]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -725,7 +725,7 @@ func (x *CommentCostRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommentCostRequest.ProtoReflect.Descriptor instead.
 func (*CommentCostRequest) Descriptor() ([]byte, []int) {
-	return file_token_proto_rawDescGZIP(), []int{9}
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *CommentCostRequest) GetAccountId() string {
@@ -748,7 +748,7 @@ type CommentCostResponse struct {
 
 func (x *CommentCostResponse) Reset() {
 	*x = CommentCostResponse{}
-	mi := &file_token_proto_msgTypes[10]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -760,7 +760,7 @@ func (x *CommentCostResponse) String() string {
 func (*CommentCostResponse) ProtoMessage() {}
 
 func (x *CommentCostResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_token_proto_msgTypes[10]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -773,7 +773,7 @@ func (x *CommentCostResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommentCostResponse.ProtoReflect.Descriptor instead.
 func (*CommentCostResponse) Descriptor() ([]byte, []int) {
-	return file_token_proto_rawDescGZIP(), []int{10}
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *CommentCostResponse) GetIsFree() bool {
@@ -820,7 +820,7 @@ type ChargeCommentRequest struct {
 
 func (x *ChargeCommentRequest) Reset() {
 	*x = ChargeCommentRequest{}
-	mi := &file_token_proto_msgTypes[11]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -832,7 +832,7 @@ func (x *ChargeCommentRequest) String() string {
 func (*ChargeCommentRequest) ProtoMessage() {}
 
 func (x *ChargeCommentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_token_proto_msgTypes[11]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -845,7 +845,7 @@ func (x *ChargeCommentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargeCommentRequest.ProtoReflect.Descriptor instead.
 func (*ChargeCommentRequest) Descriptor() ([]byte, []int) {
-	return file_token_proto_rawDescGZIP(), []int{11}
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *ChargeCommentRequest) GetAccountId() string {
@@ -866,7 +866,7 @@ type ChargeCommentResponse struct {
 
 func (x *ChargeCommentResponse) Reset() {
 	*x = ChargeCommentResponse{}
-	mi := &file_token_proto_msgTypes[12]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -878,7 +878,7 @@ func (x *ChargeCommentResponse) String() string {
 func (*ChargeCommentResponse) ProtoMessage() {}
 
 func (x *ChargeCommentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_token_proto_msgTypes[12]
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -891,7 +891,7 @@ func (x *ChargeCommentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChargeCommentResponse.ProtoReflect.Descriptor instead.
 func (*ChargeCommentResponse) Descriptor() ([]byte, []int) {
-	return file_token_proto_rawDescGZIP(), []int{12}
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ChargeCommentResponse) GetSuccess() bool {
@@ -915,11 +915,235 @@ func (x *ChargeCommentResponse) GetMessage() string {
 	return ""
 }
 
-var File_token_proto protoreflect.FileDescriptor
+type PostCostRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
 
-const file_token_proto_rawDesc = "" +
+func (x *PostCostRequest) Reset() {
+	*x = PostCostRequest{}
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PostCostRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PostCostRequest) ProtoMessage() {}
+
+func (x *PostCostRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PostCostRequest.ProtoReflect.Descriptor instead.
+func (*PostCostRequest) Descriptor() ([]byte, []int) {
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *PostCostRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+type PostCostResponse struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	IsFree               bool                   `protobuf:"varint,1,opt,name=is_free,json=isFree,proto3" json:"is_free,omitempty"`
+	Cost                 float64                `protobuf:"fixed64,2,opt,name=cost,proto3" json:"cost,omitempty"`
+	FreeRemaining        int32                  `protobuf:"varint,3,opt,name=free_remaining,json=freeRemaining,proto3" json:"free_remaining,omitempty"`
+	HasSufficientBalance bool                   `protobuf:"varint,4,opt,name=has_sufficient_balance,json=hasSufficientBalance,proto3" json:"has_sufficient_balance,omitempty"`
+	CurrentBalance       float64                `protobuf:"fixed64,5,opt,name=current_balance,json=currentBalance,proto3" json:"current_balance,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *PostCostResponse) Reset() {
+	*x = PostCostResponse{}
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PostCostResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PostCostResponse) ProtoMessage() {}
+
+func (x *PostCostResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PostCostResponse.ProtoReflect.Descriptor instead.
+func (*PostCostResponse) Descriptor() ([]byte, []int) {
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *PostCostResponse) GetIsFree() bool {
+	if x != nil {
+		return x.IsFree
+	}
+	return false
+}
+
+func (x *PostCostResponse) GetCost() float64 {
+	if x != nil {
+		return x.Cost
+	}
+	return 0
+}
+
+func (x *PostCostResponse) GetFreeRemaining() int32 {
+	if x != nil {
+		return x.FreeRemaining
+	}
+	return 0
+}
+
+func (x *PostCostResponse) GetHasSufficientBalance() bool {
+	if x != nil {
+		return x.HasSufficientBalance
+	}
+	return false
+}
+
+func (x *PostCostResponse) GetCurrentBalance() float64 {
+	if x != nil {
+		return x.CurrentBalance
+	}
+	return 0
+}
+
+type ChargePostRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	AccountId     string                 `protobuf:"bytes,1,opt,name=account_id,json=accountId,proto3" json:"account_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChargePostRequest) Reset() {
+	*x = ChargePostRequest{}
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChargePostRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChargePostRequest) ProtoMessage() {}
+
+func (x *ChargePostRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChargePostRequest.ProtoReflect.Descriptor instead.
+func (*ChargePostRequest) Descriptor() ([]byte, []int) {
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *ChargePostRequest) GetAccountId() string {
+	if x != nil {
+		return x.AccountId
+	}
+	return ""
+}
+
+type ChargePostResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Success       bool                   `protobuf:"varint,1,opt,name=success,proto3" json:"success,omitempty"`
+	WasFree       bool                   `protobuf:"varint,2,opt,name=was_free,json=wasFree,proto3" json:"was_free,omitempty"`
+	Message       string                 `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChargePostResponse) Reset() {
+	*x = ChargePostResponse{}
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChargePostResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChargePostResponse) ProtoMessage() {}
+
+func (x *ChargePostResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_pkg_grpc_token_token_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChargePostResponse.ProtoReflect.Descriptor instead.
+func (*ChargePostResponse) Descriptor() ([]byte, []int) {
+	return file_pkg_grpc_token_token_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *ChargePostResponse) GetSuccess() bool {
+	if x != nil {
+		return x.Success
+	}
+	return false
+}
+
+func (x *ChargePostResponse) GetWasFree() bool {
+	if x != nil {
+		return x.WasFree
+	}
+	return false
+}
+
+func (x *ChargePostResponse) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+var File_pkg_grpc_token_token_proto protoreflect.FileDescriptor
+
+const file_pkg_grpc_token_token_proto_rawDesc = "" +
 	"\n" +
-	"\vtoken.proto\x12\x05token\"\xb2\x01\n" +
+	"\x1apkg/grpc/token/token.proto\x12\x05token\"\xb2\x01\n" +
 	"\x11TokenSpendRequest\x12\x1d\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tR\taccountId\x12\x1c\n" +
@@ -1003,7 +1227,23 @@ const file_token_proto_rawDesc = "" +
 	"\x15ChargeCommentResponse\x12\x18\n" +
 	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x19\n" +
 	"\bwas_free\x18\x02 \x01(\bR\awasFree\x12\x18\n" +
-	"\amessage\x18\x03 \x01(\tR\amessage2\xde\x03\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\"0\n" +
+	"\x0fPostCostRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\"\xc5\x01\n" +
+	"\x10PostCostResponse\x12\x17\n" +
+	"\ais_free\x18\x01 \x01(\bR\x06isFree\x12\x12\n" +
+	"\x04cost\x18\x02 \x01(\x01R\x04cost\x12%\n" +
+	"\x0efree_remaining\x18\x03 \x01(\x05R\rfreeRemaining\x124\n" +
+	"\x16has_sufficient_balance\x18\x04 \x01(\bR\x14hasSufficientBalance\x12'\n" +
+	"\x0fcurrent_balance\x18\x05 \x01(\x01R\x0ecurrentBalance\"2\n" +
+	"\x11ChargePostRequest\x12\x1d\n" +
+	"\n" +
+	"account_id\x18\x01 \x01(\tR\taccountId\"c\n" +
+	"\x12ChargePostResponse\x12\x18\n" +
+	"\asuccess\x18\x01 \x01(\bR\asuccess\x12\x19\n" +
+	"\bwas_free\x18\x02 \x01(\bR\awasFree\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage2\xe1\x04\n" +
 	"\fTokenService\x12B\n" +
 	"\vSpendTokens\x12\x18.token.TokenSpendRequest\x1a\x19.token.TokenSpendResponse\x12F\n" +
 	"\rUnlikeContent\x12\x19.token.TokenUnlikeRequest\x1a\x1a.token.TokenUnlikeResponse\x12E\n" +
@@ -1011,22 +1251,25 @@ const file_token_proto_rawDesc = "" +
 	"GetBalance\x12\x1a.token.TokenBalanceRequest\x1a\x1b.token.TokenBalanceResponse\x12f\n" +
 	"\x15GetTransactionHistory\x12%.token.TokenTransactionHistoryRequest\x1a&.token.TokenTransactionHistoryResponse\x12G\n" +
 	"\x0eGetCommentCost\x12\x19.token.CommentCostRequest\x1a\x1a.token.CommentCostResponse\x12J\n" +
-	"\rChargeComment\x12\x1b.token.ChargeCommentRequest\x1a\x1c.token.ChargeCommentResponseB\x1eZ\x1ckudos/go-core/pkg/grpc/tokenb\x06proto3"
+	"\rChargeComment\x12\x1b.token.ChargeCommentRequest\x1a\x1c.token.ChargeCommentResponse\x12>\n" +
+	"\vGetPostCost\x12\x16.token.PostCostRequest\x1a\x17.token.PostCostResponse\x12A\n" +
+	"\n" +
+	"ChargePost\x12\x18.token.ChargePostRequest\x1a\x19.token.ChargePostResponseB\x1eZ\x1ckudos/go-core/pkg/grpc/tokenb\x06proto3"
 
 var (
-	file_token_proto_rawDescOnce sync.Once
-	file_token_proto_rawDescData []byte
+	file_pkg_grpc_token_token_proto_rawDescOnce sync.Once
+	file_pkg_grpc_token_token_proto_rawDescData []byte
 )
 
-func file_token_proto_rawDescGZIP() []byte {
-	file_token_proto_rawDescOnce.Do(func() {
-		file_token_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_token_proto_rawDesc), len(file_token_proto_rawDesc)))
+func file_pkg_grpc_token_token_proto_rawDescGZIP() []byte {
+	file_pkg_grpc_token_token_proto_rawDescOnce.Do(func() {
+		file_pkg_grpc_token_token_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_pkg_grpc_token_token_proto_rawDesc), len(file_pkg_grpc_token_token_proto_rawDesc)))
 	})
-	return file_token_proto_rawDescData
+	return file_pkg_grpc_token_token_proto_rawDescData
 }
 
-var file_token_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
-var file_token_proto_goTypes = []any{
+var file_pkg_grpc_token_token_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_pkg_grpc_token_token_proto_goTypes = []any{
 	(*TokenSpendRequest)(nil),               // 0: token.TokenSpendRequest
 	(*TokenSpendResponse)(nil),              // 1: token.TokenSpendResponse
 	(*TokenUnlikeRequest)(nil),              // 2: token.TokenUnlikeRequest
@@ -1040,8 +1283,12 @@ var file_token_proto_goTypes = []any{
 	(*CommentCostResponse)(nil),             // 10: token.CommentCostResponse
 	(*ChargeCommentRequest)(nil),            // 11: token.ChargeCommentRequest
 	(*ChargeCommentResponse)(nil),           // 12: token.ChargeCommentResponse
+	(*PostCostRequest)(nil),                 // 13: token.PostCostRequest
+	(*PostCostResponse)(nil),                // 14: token.PostCostResponse
+	(*ChargePostRequest)(nil),               // 15: token.ChargePostRequest
+	(*ChargePostResponse)(nil),              // 16: token.ChargePostResponse
 }
-var file_token_proto_depIdxs = []int32{
+var file_pkg_grpc_token_token_proto_depIdxs = []int32{
 	7,  // 0: token.TokenTransactionHistoryResponse.transactions:type_name -> token.TokenTransaction
 	0,  // 1: token.TokenService.SpendTokens:input_type -> token.TokenSpendRequest
 	2,  // 2: token.TokenService.UnlikeContent:input_type -> token.TokenUnlikeRequest
@@ -1049,41 +1296,45 @@ var file_token_proto_depIdxs = []int32{
 	6,  // 4: token.TokenService.GetTransactionHistory:input_type -> token.TokenTransactionHistoryRequest
 	9,  // 5: token.TokenService.GetCommentCost:input_type -> token.CommentCostRequest
 	11, // 6: token.TokenService.ChargeComment:input_type -> token.ChargeCommentRequest
-	1,  // 7: token.TokenService.SpendTokens:output_type -> token.TokenSpendResponse
-	3,  // 8: token.TokenService.UnlikeContent:output_type -> token.TokenUnlikeResponse
-	5,  // 9: token.TokenService.GetBalance:output_type -> token.TokenBalanceResponse
-	8,  // 10: token.TokenService.GetTransactionHistory:output_type -> token.TokenTransactionHistoryResponse
-	10, // 11: token.TokenService.GetCommentCost:output_type -> token.CommentCostResponse
-	12, // 12: token.TokenService.ChargeComment:output_type -> token.ChargeCommentResponse
-	7,  // [7:13] is the sub-list for method output_type
-	1,  // [1:7] is the sub-list for method input_type
+	13, // 7: token.TokenService.GetPostCost:input_type -> token.PostCostRequest
+	15, // 8: token.TokenService.ChargePost:input_type -> token.ChargePostRequest
+	1,  // 9: token.TokenService.SpendTokens:output_type -> token.TokenSpendResponse
+	3,  // 10: token.TokenService.UnlikeContent:output_type -> token.TokenUnlikeResponse
+	5,  // 11: token.TokenService.GetBalance:output_type -> token.TokenBalanceResponse
+	8,  // 12: token.TokenService.GetTransactionHistory:output_type -> token.TokenTransactionHistoryResponse
+	10, // 13: token.TokenService.GetCommentCost:output_type -> token.CommentCostResponse
+	12, // 14: token.TokenService.ChargeComment:output_type -> token.ChargeCommentResponse
+	14, // 15: token.TokenService.GetPostCost:output_type -> token.PostCostResponse
+	16, // 16: token.TokenService.ChargePost:output_type -> token.ChargePostResponse
+	9,  // [9:17] is the sub-list for method output_type
+	1,  // [1:9] is the sub-list for method input_type
 	1,  // [1:1] is the sub-list for extension type_name
 	1,  // [1:1] is the sub-list for extension extendee
 	0,  // [0:1] is the sub-list for field type_name
 }
 
-func init() { file_token_proto_init() }
-func file_token_proto_init() {
-	if File_token_proto != nil {
+func init() { file_pkg_grpc_token_token_proto_init() }
+func file_pkg_grpc_token_token_proto_init() {
+	if File_pkg_grpc_token_token_proto != nil {
 		return
 	}
-	file_token_proto_msgTypes[0].OneofWrappers = []any{}
-	file_token_proto_msgTypes[7].OneofWrappers = []any{}
+	file_pkg_grpc_token_token_proto_msgTypes[0].OneofWrappers = []any{}
+	file_pkg_grpc_token_token_proto_msgTypes[7].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_token_proto_rawDesc), len(file_token_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pkg_grpc_token_token_proto_rawDesc), len(file_pkg_grpc_token_token_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   13,
+			NumMessages:   17,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_token_proto_goTypes,
-		DependencyIndexes: file_token_proto_depIdxs,
-		MessageInfos:      file_token_proto_msgTypes,
+		GoTypes:           file_pkg_grpc_token_token_proto_goTypes,
+		DependencyIndexes: file_pkg_grpc_token_token_proto_depIdxs,
+		MessageInfos:      file_pkg_grpc_token_token_proto_msgTypes,
 	}.Build()
-	File_token_proto = out.File
-	file_token_proto_goTypes = nil
-	file_token_proto_depIdxs = nil
+	File_pkg_grpc_token_token_proto = out.File
+	file_pkg_grpc_token_token_proto_goTypes = nil
+	file_pkg_grpc_token_token_proto_depIdxs = nil
 }

@@ -9,7 +9,7 @@ import {
   PersonalizedFeedRequest,
   TrendingPostsRequest
 } from '../types';
-import { logError, logInfo, logWarn } from '../utils/logger';
+import { logError, logInfo, logWarn, logGrpc } from '../utils/logger';
 
 const PROTO_PATH = path.join(__dirname, '../../proto/feed.proto');
 const FEED_SERVICE_HOST = process.env.FEED_SERVICE_HOST || 'localhost:50052';
@@ -45,29 +45,28 @@ class FeedServiceClient {
     
     this.client.waitForReady(deadline, (error: Error | undefined) => {
       if (error) {
-        logError('Failed to connect to Feed Service', error);
+        logGrpc.connectionStatus('FeedService', false, FEED_SERVICE_HOST);
         this.isConnected = false;
       } else {
-        logInfo('Connected to Feed Service', { host: FEED_SERVICE_HOST });
+        logGrpc.connectionStatus('FeedService', true, FEED_SERVICE_HOST);
         this.isConnected = true;
       }
     });
   }
 
   async getGlobalFeed(request: FeedRequest): Promise<FeedResponse> {
+    const startTime = Date.now();
     return new Promise((resolve, reject) => {
       const deadline = new Date();
       deadline.setMilliseconds(deadline.getMilliseconds() + TIMEOUT_MS);
 
       this.client.GetGlobalFeed(request, { deadline }, (error: grpc.ServiceError | null, response: FeedResponse) => {
+        const duration = Date.now() - startTime;
         if (error) {
-          logError('Get global feed failed', error, { request });
+          logGrpc.callError('FeedService', 'GetGlobalFeed', error, duration);
           reject(this.handleGrpcError(error));
         } else {
-          logInfo('Global feed retrieved', { 
-            posts_count: response.posts.length,
-            limit: request.limit 
-          });
+          logGrpc.callSuccess('FeedService', 'GetGlobalFeed', duration);
           resolve(response);
         }
       });
@@ -75,19 +74,18 @@ class FeedServiceClient {
   }
 
   async getPersonalizedFeed(request: PersonalizedFeedRequest): Promise<FeedResponse> {
+    const startTime = Date.now();
     return new Promise((resolve, reject) => {
       const deadline = new Date();
       deadline.setMilliseconds(deadline.getMilliseconds() + TIMEOUT_MS);
 
       this.client.GetPersonalizedFeed(request, { deadline }, (error: grpc.ServiceError | null, response: FeedResponse) => {
+        const duration = Date.now() - startTime;
         if (error) {
-          logError('Get personalized feed failed', error, { request });
+          logGrpc.callError('FeedService', 'GetPersonalizedFeed', error, duration);
           reject(this.handleGrpcError(error));
         } else {
-          logInfo('Personalized feed retrieved', { 
-            account_id: request.account_id,
-            posts_count: response.posts.length 
-          });
+          logGrpc.callSuccess('FeedService', 'GetPersonalizedFeed', duration);
           resolve(response);
         }
       });
@@ -95,19 +93,18 @@ class FeedServiceClient {
   }
 
   async getTrendingPosts(request: TrendingPostsRequest): Promise<FeedResponse> {
+    const startTime = Date.now();
     return new Promise((resolve, reject) => {
       const deadline = new Date();
       deadline.setMilliseconds(deadline.getMilliseconds() + TIMEOUT_MS);
 
       this.client.GetTrendingPosts(request, { deadline }, (error: grpc.ServiceError | null, response: FeedResponse) => {
+        const duration = Date.now() - startTime;
         if (error) {
-          logError('Get trending posts failed', error, { request });
+          logGrpc.callError('FeedService', 'GetTrendingPosts', error, duration);
           reject(this.handleGrpcError(error));
         } else {
-          logInfo('Trending posts retrieved', { 
-            time_window: request.time_window,
-            posts_count: response.posts.length 
-          });
+          logGrpc.callSuccess('FeedService', 'GetTrendingPosts', duration);
           resolve(response);
         }
       });

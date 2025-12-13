@@ -33,12 +33,12 @@ export default function WalletPage() {
       {/* Balance Cards */}
       <div className="grid gap-4 md:grid-cols-3">
         {/* Current Balance - Hero Card */}
-        <Card className="p-6 bg-gradient-to-br from-teal-600 to-emerald-600 border-0 shadow-xl shadow-teal-500/20 md:col-span-1">
+        <Card className="p-6 bg-gradient-to-br from-violet-600 to-purple-700 border-0 shadow-xl shadow-violet-500/20 md:col-span-1">
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-teal-100 text-sm font-medium mb-1">Current Balance</p>
+              <p className="text-violet-100 text-sm font-medium mb-1">Current Balance</p>
               <p className="text-4xl font-bold text-white">{balance?.token_balance?.toFixed(1)}</p>
-              <p className="text-teal-200 text-sm mt-1">tokens</p>
+              <p className="text-violet-200 text-sm mt-1">tokens</p>
             </div>
             <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
               <Wallet className="w-6 h-6 text-white" />
@@ -47,20 +47,20 @@ export default function WalletPage() {
         </Card>
 
         {/* Earned */}
-        <Card className="p-6 bg-slate-900/50 border-slate-800">
+        <Card className="p-6 bg-slate-900/60 border-slate-800/80">
           <div className="flex items-start justify-between">
             <div>
               <p className="text-slate-400 text-sm font-medium mb-1">Total Earned</p>
-              <p className="text-3xl font-bold text-emerald-400">{balance?.tokens_earned_lifetime?.toFixed(1)}</p>
+              <p className="text-3xl font-bold text-green-400">{balance?.tokens_earned_lifetime?.toFixed(1)}</p>
             </div>
-            <div className="w-10 h-10 bg-emerald-500/20 rounded-xl flex items-center justify-center">
-              <TrendingUp className="w-5 h-5 text-emerald-400" />
+            <div className="w-10 h-10 bg-green-500/20 rounded-xl flex items-center justify-center">
+              <TrendingUp className="w-5 h-5 text-green-400" />
             </div>
           </div>
         </Card>
 
         {/* Spent */}
-        <Card className="p-6 bg-slate-900/50 border-slate-800">
+        <Card className="p-6 bg-slate-900/60 border-slate-800/80">
           <div className="flex items-start justify-between">
             <div>
               <p className="text-slate-400 text-sm font-medium mb-1">Total Spent</p>
@@ -74,18 +74,18 @@ export default function WalletPage() {
       </div>
 
       {/* Tabs Section */}
-      <Card className="p-6 bg-slate-900/50 border-slate-800">
+      <Card className="p-6 bg-slate-900/60 border-slate-800/80">
         <Tabs defaultValue="transactions" className="w-full">
           <TabsList className="grid w-full grid-cols-2 bg-slate-800/50 border border-slate-700/50 p-1 rounded-xl mb-6">
             <TabsTrigger 
               value="transactions"
-              className="rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-teal-500 data-[state=active]:to-emerald-500 data-[state=active]:text-white transition-all"
+              className="rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-violet-600 data-[state=active]:to-purple-600 data-[state=active]:text-white transition-all"
             >
               History
             </TabsTrigger>
             <TabsTrigger 
               value="breakdown"
-              className="rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-teal-500 data-[state=active]:to-emerald-500 data-[state=active]:text-white transition-all"
+              className="rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-violet-600 data-[state=active]:to-purple-600 data-[state=active]:text-white transition-all"
             >
               Economy
             </TabsTrigger>
@@ -118,11 +118,11 @@ export default function WalletPage() {
                       className="flex justify-between items-center p-4 bg-slate-800/50 rounded-xl hover:bg-slate-800 transition-colors"
                     >
                       <div className="flex items-center gap-3">
-                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${isSpent ? 'bg-orange-500/20' : 'bg-emerald-500/20'}`}>
+                        <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${isSpent ? 'bg-orange-500/20' : 'bg-green-500/20'}`}>
                           {isSpent ? (
                             <ArrowUpRight className="w-5 h-5 text-orange-400" />
                           ) : (
-                            <ArrowDownRight className="w-5 h-5 text-emerald-400" />
+                            <ArrowDownRight className="w-5 h-5 text-green-400" />
                           )}
                         </div>
                         <div>
@@ -132,7 +132,7 @@ export default function WalletPage() {
                           <p className="text-sm text-slate-500">{timeAgo}</p>
                         </div>
                       </div>
-                      <p className={`font-bold text-lg ${isSpent ? "text-orange-400" : "text-emerald-400"}`}>
+                      <p className={`font-bold text-lg ${isSpent ? "text-orange-400" : "text-green-400"}`}>
                         {isSpent ? "-" : "+"}
                         {Math.abs(tx.tokens_spent).toFixed(1)}
                       </p>
@@ -151,26 +151,26 @@ export default function WalletPage() {
                 <div>
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-slate-300 flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-emerald-400" />
+                      <Sparkles className="w-4 h-4 text-green-400" />
                       Creator Earnings
                     </span>
-                    <span className="font-bold text-emerald-400">60%</span>
+                    <span className="font-bold text-green-400">60%</span>
                   </div>
                   <div className="w-full bg-slate-800 rounded-full h-3">
-                    <div className="bg-gradient-to-r from-emerald-500 to-teal-500 h-3 rounded-full" style={{ width: "60%" }} />
+                    <div className="bg-gradient-to-r from-green-500 to-emerald-500 h-3 rounded-full" style={{ width: "60%" }} />
                   </div>
                 </div>
 
                 <div>
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-slate-300 flex items-center gap-2">
-                      <Wallet className="w-4 h-4 text-cyan-400" />
+                      <Wallet className="w-4 h-4 text-violet-400" />
                       Government Pool
                     </span>
-                    <span className="font-bold text-cyan-400">30%</span>
+                    <span className="font-bold text-violet-400">30%</span>
                   </div>
                   <div className="w-full bg-slate-800 rounded-full h-3">
-                    <div className="bg-gradient-to-r from-cyan-500 to-blue-500 h-3 rounded-full" style={{ width: "30%" }} />
+                    <div className="bg-gradient-to-r from-violet-500 to-purple-500 h-3 rounded-full" style={{ width: "30%" }} />
                   </div>
                 </div>
 
@@ -190,30 +190,34 @@ export default function WalletPage() {
             </div>
 
             {/* Economy Info */}
-            <Card className="p-5 bg-slate-800/50 border-slate-700">
+            <Card className="p-5 bg-slate-800/50 border-slate-700/50">
               <h3 className="font-semibold text-white mb-3 flex items-center gap-2">
-                <Coins className="w-5 h-5 text-teal-400" />
+                <Coins className="w-5 h-5 text-violet-400" />
                 How Kudos Economy Works
               </h3>
               <ul className="space-y-2 text-sm text-slate-300">
                 <li className="flex items-start gap-2">
-                  <span className="text-teal-400">•</span>
+                  <span className="text-violet-400">•</span>
                   Earn tokens when others support your content
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-teal-400">•</span>
+                  <span className="text-violet-400">•</span>
                   Spend tokens to support content you love
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-teal-400">•</span>
+                  <span className="text-violet-400">•</span>
                   First 2 comments per day are free
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-teal-400">•</span>
+                  <span className="text-violet-400">•</span>
+                  First post per day is free
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-violet-400">•</span>
                   Receive weekly stipend for being active
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-teal-400">•</span>
+                  <span className="text-violet-400">•</span>
                   Token value decays on inactive content
                 </li>
               </ul>

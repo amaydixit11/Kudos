@@ -20,8 +20,10 @@ type Config struct {
 	GovernmentShare float64 // 30%
 	BurnShare       float64 // 10%
 	UnlikeWindow    int     // 5 minutes
-	CommentCost     float64 // 1 token
+	CommentCost     float64 // 0.5 tokens per comment
 	FreeComments    int     // 2 per day
+	PostCost        float64 // 1.0 token per post
+	FreePosts       int     // 1 per day
 
 	// Jobs Configuration
 	DecayRate           float64 // 2% weekly (0.02)
@@ -54,14 +56,14 @@ func Load() (*Config, error) {
 		Environment: getEnv("NODE_ENV", "development"),
 
 		// Token Economics
-		CreatorShare:    0.60,
-		GovernmentShare: 0.30,
-		BurnShare:       0.10,
-		UnlikeWindow:    5,
-		CommentCost:     1.0,
-		FreeComments:    2,
-
-		// Jobs Configuration
+		CreatorShare:        0.60,
+		GovernmentShare:     0.30,
+		BurnShare:           0.10,
+		UnlikeWindow:        5,
+		CommentCost:         0.5,
+		FreeComments:        2,
+		PostCost:            1.0,
+		FreePosts:           1,
 		DecayRate:           0.02, // 2% per week
 		DecayMinDays:        7,
 		TaxDay:              0, // Sunday

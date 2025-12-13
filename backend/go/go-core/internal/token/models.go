@@ -89,3 +89,12 @@ type ErrorResponse struct {
 	Error   string `json:"error"`
 	Message string `json:"message"`
 }
+
+// PostCostResponse represents the cost of posting
+type PostCostResponse struct {
+	IsFree         bool    `json:"is_free"`
+	Cost           float64 `json:"cost"`
+	FreeRemaining  int     `json:"free_remaining"`
+	HasSufficient  bool    `json:"has_sufficient_balance"`
+	CurrentBalance float64 `json:"current_balance"`
+}

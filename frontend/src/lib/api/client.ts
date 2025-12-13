@@ -25,6 +25,8 @@ apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     const { token } = useAuthStore.getState();
 
+    console.log("🔐 API Request:", config.url, "| Token:", token ? "EXISTS" : "MISSING");
+
     if (token && config.headers) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -36,6 +38,7 @@ apiClient.interceptors.request.use(
   }
 );
 
+
 // Response interceptor - handle errors globally
 apiClient.interceptors.response.use(
   (response) => response,
@@ -44,8 +47,15 @@ apiClient.interceptors.response.use(
 
     // Handle 401 - unauthorized
     if (error.response?.status === 401) {
-      logout();
-      window.location.href = "/login";
+      // Only redirect if not already on auth pages
+      const currentPath = typeof window !== "undefined" ? window.location.pathname : "";
+      const isAuthPage = currentPath.startsWith("/login") || currentPath.startsWith("/onboarding");
+      
+      if (!isAuthPage) {
+        logout();
+        window.location.href = "/login";
+      }
+      
       return Promise.reject(
         new ApiError(
           "Session expired. Please log in again.",
@@ -54,6 +64,7 @@ apiClient.interceptors.response.use(
         )
       );
     }
+
 
     // Handle 403 - forbidden
     if (error.response?.status === 403) {

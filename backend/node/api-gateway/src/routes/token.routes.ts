@@ -173,4 +173,42 @@ router.post(
   }
 );
 
+// Get post cost
+router.get(
+  '/post-cost',
+  authenticateToken,
+  async (req, res, next) => {
+    try {
+      const accountId = req.user!.accountId;
+
+      const result = await tokenClient.getPostCost({
+        account_id: accountId
+      });
+
+      res.status(200).json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
+// Charge for post (internal use by proxy)
+router.post(
+  '/charge-post',
+  authenticateToken,
+  async (req, res, next) => {
+    try {
+      const accountId = req.user!.accountId;
+
+      const result = await tokenClient.chargePost({
+        account_id: accountId
+      });
+
+      res.status(200).json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+);
+
 export default router;

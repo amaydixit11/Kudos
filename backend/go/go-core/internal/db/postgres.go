@@ -6,6 +6,7 @@ import (
 	"os"
 	"time"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -39,6 +40,22 @@ func Connect(databaseURL string) (*DB, error) {
 	config.HealthCheckPeriod = time.Minute
 	config.ConnConfig.ConnectTimeout = 10 * time.Second
 
+	// FIX: Use "describe" mode for prepared statements to avoid cache conflicts
+	// This mode describes the query each time instead of caching prepared statements
+	// which prevents "prepared statement does not exist" / "already exists" errors
+	config.ConnConfig.DefaultQueryExecMode = pgx.QueryExecModeDescribeExec
+
+	// FIX: Add BeforeAcquire hook to validate connections before use
+	config.BeforeAcquire = func(ctx context.Context, conn *pgx.Conn) bool {
+		// Return false to destroy connections that might have stale state
+		// Ping to verify connection is healthy
+		if err := conn.Ping(ctx); err != nil {
+			fmt.Printf("⚠️  Discarding unhealthy connection: %v\n", err)
+			return false // Don't use this connection
+		}
+		return true
+	}
+
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 
@@ -52,7 +69,7 @@ func Connect(databaseURL string) (*DB, error) {
 		return nil, fmt.Errorf("failed to ping database: %w", err)
 	}
 
-	fmt.Printf("✅ Database connected (MaxConns: %d, MinConns: %d)\n",
+	fmt.Printf("✅ Database connected (MaxConns: %d, MinConns: %d, QueryExecMode: DescribeExec)\n",
 		config.MaxConns, config.MinConns)
 
 	return &DB{Pool: pool}, nil

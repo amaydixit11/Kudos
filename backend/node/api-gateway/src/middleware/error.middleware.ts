@@ -21,9 +21,13 @@ export const errorHandler = (
     const userFriendlyError = getUserFriendlyGrpcError(err);
     const httpStatus = getHttpStatusFromGrpcCode(err.code);
     
+    // Use the actual error details from the service if available
+    // This provides specific messages like "cannot spend tokens on your own content"
+    const message = err.details || userFriendlyError.description;
+    
     return res.status(httpStatus).json({
       error: userFriendlyError.title,
-      message: userFriendlyError.description,
+      message: message,
       service_error: true
     });
   }

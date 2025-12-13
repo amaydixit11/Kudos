@@ -18,6 +18,22 @@ func NewRepository(db *pgxpool.Pool) *Repository {
 	return &Repository{db: db}
 }
 
+// GetAccountBalanceNoTx retrieves account balance without requiring a transaction
+// Use this for read-only operations that don't need row locking
+func (r *Repository) GetAccountBalanceNoTx(ctx context.Context, accountID string) (float64, error) {
+	var balance float64
+	err := r.db.QueryRow(ctx, `
+		SELECT token_balance 
+		FROM accounts 
+		WHERE account_id = $1
+	`, accountID).Scan(&balance)
+
+	if err != nil {
+		return 0, fmt.Errorf("failed to get account balance: %w", err)
+	}
+	return balance, nil
+}
+
 // GetAccountBalance retrieves account balance with row lock
 func (r *Repository) GetAccountBalance(ctx context.Context, tx pgx.Tx, accountID string) (float64, error) {
 	var balance float64
@@ -281,4 +297,51 @@ func (r *Repository) GetTransactionHistory(ctx context.Context, accountID string
 	}
 
 	return transactions, total, nil
+}
+
+// GetDailyPostsFree gets remaining free posts for today
+func (r *Repository) GetDailyPostsFree(ctx context.Context, accountID string) (int, error) {
+	var remaining int
+	var resetDate time.Time
+
+	err := r.db.QueryRow(ctx, `
+		SELECT COALESCE(daily_posts_free_remaining, 1), COALESCE(daily_posts_reset_at, NOW())
+		FROM accounts
+		WHERE account_id = $1
+	`, accountID).Scan(&remaining, &resetDate)
+
+	if err != nil {
+		return 0, err
+	}
+
+	// Check if reset date is today
+	today := time.Now().UTC().Truncate(24 * time.Hour)
+	if resetDate.Before(today) {
+		// Reset counter
+		_, err := r.db.Exec(ctx, `
+			UPDATE accounts
+			SET daily_posts_free_remaining = 1,
+				daily_posts_reset_at = $1
+			WHERE account_id = $2
+		`, today, accountID)
+
+		if err != nil {
+			return 0, err
+		}
+
+		return 1, nil
+	}
+
+	return remaining, nil
+}
+
+// DecrementFreePosts decrements the free post counter
+func (r *Repository) DecrementFreePosts(ctx context.Context, tx pgx.Tx, accountID string) error {
+	_, err := tx.Exec(ctx, `
+		UPDATE accounts
+		SET daily_posts_free_remaining = daily_posts_free_remaining - 1
+		WHERE account_id = $1 AND daily_posts_free_remaining > 0
+	`, accountID)
+
+	return err
 }

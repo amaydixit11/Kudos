@@ -4,7 +4,8 @@ import { Router } from "express";
 import axios from "axios";
 import { authenticateToken, optionalAuth } from "../middleware/auth.middleware";
 import { authLimiter } from "../middleware/rateLimit.middleware";
-import { logInfo, logError } from "../utils/logger";
+import { logInfo, logError, logWarn } from "../utils/logger";
+import tokenClient from "../grpc/tokenClient";
 
 const router = Router();
 
@@ -142,7 +143,35 @@ router.patch("/pages/me", authenticateToken, async (req, res, next) => {
   }
 });
 
-// Get page by username
+// Check username availability - MUST come before /:username
+router.get("/pages/check-username", async (req, res, next) => {
+  try {
+    const response = await httpClient.get(
+      `${USER_SERVICE_URL}/api/v1/pages/check-username`,
+      { params: req.query }
+    );
+
+    res.status(response.status).json(response.data);
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Search users - MUST come before /:username
+router.get("/pages/search", async (req, res, next) => {
+  try {
+    const response = await httpClient.get(
+      `${USER_SERVICE_URL}/api/v1/pages/search`,
+      { params: req.query }
+    );
+
+    res.status(response.status).json(response.data);
+  } catch (error) {
+    next(error);
+  }
+});
+
+// Get page by username - MUST come LAST (wildcard route)
 router.get("/pages/:username", optionalAuth, async (req, res, next) => {
   try {
     const response = await httpClient.get(
@@ -162,41 +191,40 @@ router.get("/pages/:username", optionalAuth, async (req, res, next) => {
   }
 });
 
-// Check username availability
-router.get("/pages/check-username", async (req, res, next) => {
-  try {
-    const response = await httpClient.get(
-      `${USER_SERVICE_URL}/api/v1/pages/check-username`,
-      { params: req.query }
-    );
-
-    res.status(response.status).json(response.data);
-  } catch (error) {
-    next(error);
-  }
-});
-
-// Search users
-router.get("/pages/search", async (req, res, next) => {
-  try {
-    const response = await httpClient.get(
-      `${USER_SERVICE_URL}/api/v1/pages/search`,
-      { params: req.query }
-    );
-
-    res.status(response.status).json(response.data);
-  } catch (error) {
-    next(error);
-  }
-});
 
 // ============================================================================
 // CONTENT SERVICE PROXY
 // ============================================================================
 
-// Create post
+// Create post - with token charging
 router.post("/posts", authenticateToken, async (req, res, next) => {
   try {
+    const accountId = req.user!.accountId;
+
+    // Step 1: Charge tokens for the post (uses free post if available, otherwise deducts 1 token)
+    let chargeResult;
+    try {
+      chargeResult = await tokenClient.chargePost({
+        account_id: accountId
+      });
+      logInfo("Post charged", { 
+        account_id: accountId, 
+        was_free: chargeResult.was_free,
+        message: chargeResult.message 
+      });
+    } catch (error: any) {
+      // Token service error - likely insufficient balance
+      logWarn("Post charge failed", { 
+        account_id: accountId, 
+        error: error.message 
+      });
+      return res.status(402).json({
+        error: "Payment Required",
+        message: error.message || "Insufficient tokens for post. You need 1 token or a free daily post available."
+      });
+    }
+
+    // Step 2: Create the post if charging succeeded
     const response = await httpClient.post(
       `${CONTENT_SERVICE_URL}/api/v1/posts`,
       req.body,
@@ -207,7 +235,10 @@ router.post("/posts", authenticateToken, async (req, res, next) => {
       }
     );
 
-    logInfo("Post created via gateway", { account_id: req.user!.accountId });
+    logInfo("Post created via gateway", { 
+      account_id: accountId,
+      was_free: chargeResult.was_free 
+    });
     res.status(response.status).json(response.data);
   } catch (error) {
     next(error);
@@ -294,12 +325,38 @@ router.delete("/posts/:postId", authenticateToken, async (req, res, next) => {
   }
 });
 
-// Create comment
+// Create comment - with token charging
 router.post(
   "/posts/:postId/comments",
   authenticateToken,
   async (req, res, next) => {
     try {
+      const accountId = req.user!.accountId;
+
+      // Step 1: Charge tokens for the comment (uses free comments if available, otherwise deducts 0.5 tokens)
+      let chargeResult;
+      try {
+        chargeResult = await tokenClient.chargeComment({
+          account_id: accountId
+        });
+        logInfo("Comment charged", { 
+          account_id: accountId, 
+          was_free: chargeResult.was_free,
+          message: chargeResult.message 
+        });
+      } catch (error: any) {
+        // Token service error - likely insufficient balance
+        logWarn("Comment charge failed", { 
+          account_id: accountId, 
+          error: error.message 
+        });
+        return res.status(402).json({
+          error: "Payment Required",
+          message: error.message || "Insufficient tokens for comment. You need 0.5 tokens or a free daily comment available."
+        });
+      }
+
+      // Step 2: Create the comment if charging succeeded
       const response = await httpClient.post(
         `${CONTENT_SERVICE_URL}/api/v1/posts/${req.params.postId}/comments`,
         req.body,
@@ -310,7 +367,10 @@ router.post(
         }
       );
 
-      logInfo("Comment created via gateway", { post_id: req.params.postId });
+      logInfo("Comment created via gateway", { 
+        post_id: req.params.postId,
+        was_free: chargeResult.was_free 
+      });
       res.status(response.status).json(response.data);
     } catch (error) {
       next(error);

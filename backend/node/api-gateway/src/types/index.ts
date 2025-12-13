@@ -110,7 +110,27 @@ export interface ChargeCommentResponse {
   message: string;
 }
 
-// gRPC Feed Service Types
+export interface PostCostRequest {
+  account_id: string;
+}
+
+export interface PostCostResponse {
+  is_free: boolean;
+  cost: number;
+  free_remaining: number;
+  has_sufficient_balance: boolean;
+  current_balance: number;
+}
+
+export interface ChargePostRequest {
+  account_id: string;
+}
+
+export interface ChargePostResponse {
+  success: boolean;
+  was_free: boolean;
+  message: string;
+}
 export interface FeedRequest {
   account_id?: string;
   queue_levels?: number[];

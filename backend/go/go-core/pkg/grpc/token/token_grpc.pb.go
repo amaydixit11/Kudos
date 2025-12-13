@@ -4,7 +4,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.5.1
 // - protoc             v6.33.0
-// source: token.proto
+// source: pkg/grpc/token/token.proto
 
 package token
 
@@ -27,6 +27,8 @@ const (
 	TokenService_GetTransactionHistory_FullMethodName = "/token.TokenService/GetTransactionHistory"
 	TokenService_GetCommentCost_FullMethodName        = "/token.TokenService/GetCommentCost"
 	TokenService_ChargeComment_FullMethodName         = "/token.TokenService/ChargeComment"
+	TokenService_GetPostCost_FullMethodName           = "/token.TokenService/GetPostCost"
+	TokenService_ChargePost_FullMethodName            = "/token.TokenService/ChargePost"
 )
 
 // TokenServiceClient is the client API for TokenService service.
@@ -39,6 +41,8 @@ type TokenServiceClient interface {
 	GetTransactionHistory(ctx context.Context, in *TokenTransactionHistoryRequest, opts ...grpc.CallOption) (*TokenTransactionHistoryResponse, error)
 	GetCommentCost(ctx context.Context, in *CommentCostRequest, opts ...grpc.CallOption) (*CommentCostResponse, error)
 	ChargeComment(ctx context.Context, in *ChargeCommentRequest, opts ...grpc.CallOption) (*ChargeCommentResponse, error)
+	GetPostCost(ctx context.Context, in *PostCostRequest, opts ...grpc.CallOption) (*PostCostResponse, error)
+	ChargePost(ctx context.Context, in *ChargePostRequest, opts ...grpc.CallOption) (*ChargePostResponse, error)
 }
 
 type tokenServiceClient struct {
@@ -109,6 +113,26 @@ func (c *tokenServiceClient) ChargeComment(ctx context.Context, in *ChargeCommen
 	return out, nil
 }
 
+func (c *tokenServiceClient) GetPostCost(ctx context.Context, in *PostCostRequest, opts ...grpc.CallOption) (*PostCostResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PostCostResponse)
+	err := c.cc.Invoke(ctx, TokenService_GetPostCost_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *tokenServiceClient) ChargePost(ctx context.Context, in *ChargePostRequest, opts ...grpc.CallOption) (*ChargePostResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ChargePostResponse)
+	err := c.cc.Invoke(ctx, TokenService_ChargePost_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // TokenServiceServer is the server API for TokenService service.
 // All implementations must embed UnimplementedTokenServiceServer
 // for forward compatibility.
@@ -119,6 +143,8 @@ type TokenServiceServer interface {
 	GetTransactionHistory(context.Context, *TokenTransactionHistoryRequest) (*TokenTransactionHistoryResponse, error)
 	GetCommentCost(context.Context, *CommentCostRequest) (*CommentCostResponse, error)
 	ChargeComment(context.Context, *ChargeCommentRequest) (*ChargeCommentResponse, error)
+	GetPostCost(context.Context, *PostCostRequest) (*PostCostResponse, error)
+	ChargePost(context.Context, *ChargePostRequest) (*ChargePostResponse, error)
 	mustEmbedUnimplementedTokenServiceServer()
 }
 
@@ -146,6 +172,12 @@ func (UnimplementedTokenServiceServer) GetCommentCost(context.Context, *CommentC
 }
 func (UnimplementedTokenServiceServer) ChargeComment(context.Context, *ChargeCommentRequest) (*ChargeCommentResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ChargeComment not implemented")
+}
+func (UnimplementedTokenServiceServer) GetPostCost(context.Context, *PostCostRequest) (*PostCostResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetPostCost not implemented")
+}
+func (UnimplementedTokenServiceServer) ChargePost(context.Context, *ChargePostRequest) (*ChargePostResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ChargePost not implemented")
 }
 func (UnimplementedTokenServiceServer) mustEmbedUnimplementedTokenServiceServer() {}
 func (UnimplementedTokenServiceServer) testEmbeddedByValue()                      {}
@@ -276,6 +308,42 @@ func _TokenService_ChargeComment_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _TokenService_GetPostCost_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PostCostRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TokenServiceServer).GetPostCost(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TokenService_GetPostCost_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TokenServiceServer).GetPostCost(ctx, req.(*PostCostRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _TokenService_ChargePost_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChargePostRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(TokenServiceServer).ChargePost(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: TokenService_ChargePost_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(TokenServiceServer).ChargePost(ctx, req.(*ChargePostRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // TokenService_ServiceDesc is the grpc.ServiceDesc for TokenService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -307,7 +375,15 @@ var TokenService_ServiceDesc = grpc.ServiceDesc{
 			MethodName: "ChargeComment",
 			Handler:    _TokenService_ChargeComment_Handler,
 		},
+		{
+			MethodName: "GetPostCost",
+			Handler:    _TokenService_GetPostCost_Handler,
+		},
+		{
+			MethodName: "ChargePost",
+			Handler:    _TokenService_ChargePost_Handler,
+		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "token.proto",
+	Metadata: "pkg/grpc/token/token.proto",
 }

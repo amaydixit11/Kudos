@@ -3,15 +3,15 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-import morgan from "morgan";
 import { generalLimiter } from "./middleware/rateLimit.middleware";
 import { errorHandler } from "./middleware/error.middleware";
+import { requestIdMiddleware } from "./middleware/requestId.middleware";
 import tokenRoutes from "./routes/token.routes";
 import feedRoutes from "./routes/feed.routes";
 import proxyRoutes from "./routes/proxy.routes";
 import tokenClient from "./grpc/tokenClient";
 import feedClient from "./grpc/feedClient";
-import logger, { logInfo, logError } from "./utils/logger";
+import { logError, logInfo } from "./utils/logger";
 
 const app = express();
 
@@ -36,17 +36,11 @@ app.use(
 );
 
 // ============================================================================
-// LOGGING MIDDLEWARE
+// REQUEST TRACKING & LOGGING MIDDLEWARE
 // ============================================================================
 
-// HTTP request logging
-app.use(
-  morgan("combined", {
-    stream: {
-      write: (message) => logger.info(message.trim()),
-    },
-  })
-);
+// Add request ID to all requests and log request/response
+app.use(requestIdMiddleware);
 
 // ============================================================================
 // PARSING MIDDLEWARE

@@ -8,6 +8,8 @@ service TokenService {
   rpc GetTransactionHistory (TokenTransactionHistoryRequest) returns (TokenTransactionHistoryResponse);
   rpc GetCommentCost (CommentCostRequest) returns (CommentCostResponse);
   rpc ChargeComment (ChargeCommentRequest) returns (ChargeCommentResponse);
+  rpc GetPostCost (PostCostRequest) returns (PostCostResponse);
+  rpc ChargePost (ChargePostRequest) returns (ChargePostResponse);
 }
 
 message TokenSpendRequest {
@@ -97,6 +99,28 @@ message ChargeCommentRequest {
 }
 
 message ChargeCommentResponse {
+  bool success = 1;
+  bool was_free = 2;
+  string message = 3;
+}
+
+message PostCostRequest {
+  string account_id = 1;
+}
+
+message PostCostResponse {
+  bool is_free = 1;
+  double cost = 2;
+  int32 free_remaining = 3;
+  bool has_sufficient_balance = 4;
+  double current_balance = 5;
+}
+
+message ChargePostRequest {
+  string account_id = 1;
+}
+
+message ChargePostResponse {
   bool success = 1;
   bool was_free = 2;
   string message = 3;

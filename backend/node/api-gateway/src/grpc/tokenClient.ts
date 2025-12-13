@@ -15,9 +15,13 @@ import {
   CommentCostRequest,
   CommentCostResponse,
   ChargeCommentRequest,
-  ChargeCommentResponse
+  ChargeCommentResponse,
+  PostCostRequest,
+  PostCostResponse,
+  ChargePostRequest,
+  ChargePostResponse
 } from '../types';
-import { logError, logInfo, logWarn } from '../utils/logger';
+import { logError, logInfo, logWarn, logGrpc } from '../utils/logger';
 
 const PROTO_PATH = path.join(__dirname, '../../proto/token.proto');
 const TOKEN_SERVICE_HOST = process.env.TOKEN_SERVICE_HOST || 'localhost:50051';
@@ -53,29 +57,28 @@ class TokenServiceClient {
     
     this.client.waitForReady(deadline, (error: Error | undefined) => {
       if (error) {
-        logError('Failed to connect to Token Service', error);
+        logGrpc.connectionStatus('TokenService', false, TOKEN_SERVICE_HOST);
         this.isConnected = false;
       } else {
-        logInfo('Connected to Token Service', { host: TOKEN_SERVICE_HOST });
+        logGrpc.connectionStatus('TokenService', true, TOKEN_SERVICE_HOST);
         this.isConnected = true;
       }
     });
   }
 
   async spendTokens(request: TokenSpendRequest): Promise<TokenSpendResponse> {
+    const startTime = Date.now();
     return new Promise((resolve, reject) => {
       const deadline = new Date();
       deadline.setMilliseconds(deadline.getMilliseconds() + TIMEOUT_MS);
 
       this.client.SpendTokens(request, { deadline }, (error: grpc.ServiceError | null, response: TokenSpendResponse) => {
+        const duration = Date.now() - startTime;
         if (error) {
-          logError('Token spend failed', error, { request });
+          logGrpc.callError('TokenService', 'SpendTokens', error, duration);
           reject(this.handleGrpcError(error));
         } else {
-          logInfo('Token spend successful', { 
-            transaction_id: response.transaction_id,
-            amount: request.amount 
-          });
+          logGrpc.callSuccess('TokenService', 'SpendTokens', duration);
           resolve(response);
         }
       });
@@ -83,19 +86,18 @@ class TokenServiceClient {
   }
 
   async unlikeContent(request: TokenUnlikeRequest): Promise<TokenUnlikeResponse> {
+    const startTime = Date.now();
     return new Promise((resolve, reject) => {
       const deadline = new Date();
       deadline.setMilliseconds(deadline.getMilliseconds() + TIMEOUT_MS);
 
       this.client.UnlikeContent(request, { deadline }, (error: grpc.ServiceError | null, response: TokenUnlikeResponse) => {
+        const duration = Date.now() - startTime;
         if (error) {
-          logError('Unlike failed', error, { request });
+          logGrpc.callError('TokenService', 'UnlikeContent', error, duration);
           reject(this.handleGrpcError(error));
         } else {
-          logInfo('Unlike successful', { 
-            transaction_id: request.transaction_id,
-            refunded: response.tokens_refunded 
-          });
+          logGrpc.callSuccess('TokenService', 'UnlikeContent', duration);
           resolve(response);
         }
       });
@@ -103,15 +105,18 @@ class TokenServiceClient {
   }
 
   async getBalance(request: TokenBalanceRequest): Promise<TokenBalanceResponse> {
+    const startTime = Date.now();
     return new Promise((resolve, reject) => {
       const deadline = new Date();
       deadline.setMilliseconds(deadline.getMilliseconds() + TIMEOUT_MS);
 
       this.client.GetBalance(request, { deadline }, (error: grpc.ServiceError | null, response: TokenBalanceResponse) => {
+        const duration = Date.now() - startTime;
         if (error) {
-          logError('Get balance failed', error, { request });
+          logGrpc.callError('TokenService', 'GetBalance', error, duration);
           reject(this.handleGrpcError(error));
         } else {
+          logGrpc.callSuccess('TokenService', 'GetBalance', duration);
           resolve(response);
         }
       });
@@ -119,15 +124,18 @@ class TokenServiceClient {
   }
 
   async getTransactionHistory(request: TokenTransactionHistoryRequest): Promise<TokenTransactionHistoryResponse> {
+    const startTime = Date.now();
     return new Promise((resolve, reject) => {
       const deadline = new Date();
       deadline.setMilliseconds(deadline.getMilliseconds() + TIMEOUT_MS);
 
       this.client.GetTransactionHistory(request, { deadline }, (error: grpc.ServiceError | null, response: TokenTransactionHistoryResponse) => {
+        const duration = Date.now() - startTime;
         if (error) {
-          logError('Get transaction history failed', error, { request });
+          logGrpc.callError('TokenService', 'GetTransactionHistory', error, duration);
           reject(this.handleGrpcError(error));
         } else {
+          logGrpc.callSuccess('TokenService', 'GetTransactionHistory', duration);
           resolve(response);
         }
       });
@@ -135,15 +143,18 @@ class TokenServiceClient {
   }
 
   async getCommentCost(request: CommentCostRequest): Promise<CommentCostResponse> {
+    const startTime = Date.now();
     return new Promise((resolve, reject) => {
       const deadline = new Date();
       deadline.setMilliseconds(deadline.getMilliseconds() + TIMEOUT_MS);
 
       this.client.GetCommentCost(request, { deadline }, (error: grpc.ServiceError | null, response: CommentCostResponse) => {
+        const duration = Date.now() - startTime;
         if (error) {
-          logError('Get comment cost failed', error, { request });
+          logGrpc.callError('TokenService', 'GetCommentCost', error, duration);
           reject(this.handleGrpcError(error));
         } else {
+          logGrpc.callSuccess('TokenService', 'GetCommentCost', duration);
           resolve(response);
         }
       });
@@ -151,19 +162,56 @@ class TokenServiceClient {
   }
 
   async chargeComment(request: ChargeCommentRequest): Promise<ChargeCommentResponse> {
+    const startTime = Date.now();
     return new Promise((resolve, reject) => {
       const deadline = new Date();
       deadline.setMilliseconds(deadline.getMilliseconds() + TIMEOUT_MS);
 
       this.client.ChargeComment(request, { deadline }, (error: grpc.ServiceError | null, response: ChargeCommentResponse) => {
+        const duration = Date.now() - startTime;
         if (error) {
-          logError('Charge comment failed', error, { request });
+          logGrpc.callError('TokenService', 'ChargeComment', error, duration);
           reject(this.handleGrpcError(error));
         } else {
-          logInfo('Comment charged', { 
-            account_id: request.account_id,
-            was_free: response.was_free 
-          });
+          logGrpc.callSuccess('TokenService', 'ChargeComment', duration);
+          resolve(response);
+        }
+      });
+    });
+  }
+
+  async getPostCost(request: PostCostRequest): Promise<PostCostResponse> {
+    const startTime = Date.now();
+    return new Promise((resolve, reject) => {
+      const deadline = new Date();
+      deadline.setMilliseconds(deadline.getMilliseconds() + TIMEOUT_MS);
+
+      this.client.GetPostCost(request, { deadline }, (error: grpc.ServiceError | null, response: PostCostResponse) => {
+        const duration = Date.now() - startTime;
+        if (error) {
+          logGrpc.callError('TokenService', 'GetPostCost', error, duration);
+          reject(this.handleGrpcError(error));
+        } else {
+          logGrpc.callSuccess('TokenService', 'GetPostCost', duration);
+          resolve(response);
+        }
+      });
+    });
+  }
+
+  async chargePost(request: ChargePostRequest): Promise<ChargePostResponse> {
+    const startTime = Date.now();
+    return new Promise((resolve, reject) => {
+      const deadline = new Date();
+      deadline.setMilliseconds(deadline.getMilliseconds() + TIMEOUT_MS);
+
+      this.client.ChargePost(request, { deadline }, (error: grpc.ServiceError | null, response: ChargePostResponse) => {
+        const duration = Date.now() - startTime;
+        if (error) {
+          logGrpc.callError('TokenService', 'ChargePost', error, duration);
+          reject(this.handleGrpcError(error));
+        } else {
+          logGrpc.callSuccess('TokenService', 'ChargePost', duration);
           resolve(response);
         }
       });
@@ -184,7 +232,9 @@ class TokenServiceClient {
       [grpc.status.INTERNAL]: 'Internal server error',
     };
 
-    const message = errorMap[error.code] || error.message || 'Unknown error';
+    // FIXED: Use the actual error details from the service first, then fall back to generic
+    // error.details contains the specific message like "cannot spend tokens on your own content"
+    const message = error.details || errorMap[error.code] || error.message || 'Unknown error';
     const customError = new Error(message) as any;
     customError.code = error.code;
     customError.details = error.details;

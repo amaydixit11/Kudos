@@ -297,8 +297,8 @@ func (s *Service) GetCommentCost(ctx context.Context, accountID string) (*Commen
 		return nil, fmt.Errorf("failed to check free comments: %w", err)
 	}
 
-	// Get current balance
-	balance, err := s.repo.GetAccountBalance(ctx, nil, accountID)
+	// Get current balance (no transaction needed for read-only)
+	balance, err := s.repo.GetAccountBalanceNoTx(ctx, accountID)
 	if err != nil {
 		return nil, err
 	}
@@ -395,4 +395,88 @@ func (s *Service) validateSpendRequest(req *SpendTokensRequest) error {
 	}
 
 	return nil
+}
+
+// GetPostCost checks if post is free or costs tokens
+func (s *Service) GetPostCost(ctx context.Context, accountID string) (*PostCostResponse, error) {
+	// Get remaining free posts
+	freeRemaining, err := s.repo.GetDailyPostsFree(ctx, accountID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to check free posts: %w", err)
+	}
+
+	// Get current balance (no transaction needed for read-only)
+	balance, err := s.repo.GetAccountBalanceNoTx(ctx, accountID)
+	if err != nil {
+		return nil, err
+	}
+
+	isFree := freeRemaining > 0
+	cost := 0.0
+	if !isFree {
+		cost = s.config.PostCost
+	}
+
+	hasSufficient := isFree || balance >= cost
+
+	return &PostCostResponse{
+		IsFree:         isFree,
+		Cost:           cost,
+		FreeRemaining:  freeRemaining,
+		HasSufficient:  hasSufficient,
+		CurrentBalance: balance,
+	}, nil
+}
+
+// ChargeForPost deducts tokens for a post
+func (s *Service) ChargeForPost(ctx context.Context, accountID string) (wasFree bool, err error) {
+	// Check if post is free
+	freeRemaining, err := s.repo.GetDailyPostsFree(ctx, accountID)
+	if err != nil {
+		return false, err
+	}
+
+	// Start transaction
+	tx, err := s.db.Begin(ctx)
+	if err != nil {
+		return false, fmt.Errorf("failed to start transaction: %w", err)
+	}
+	defer tx.Rollback(ctx)
+
+	// If free post available
+	if freeRemaining > 0 {
+		if err := s.repo.DecrementFreePosts(ctx, tx, accountID); err != nil {
+			return false, err
+		}
+		if err := tx.Commit(ctx); err != nil {
+			return false, err
+		}
+		return true, nil
+	}
+
+	// Otherwise, charge tokens
+	balance, err := s.repo.GetAccountBalance(ctx, tx, accountID)
+	if err != nil {
+		return false, err
+	}
+
+	if balance < s.config.PostCost {
+		return false, fmt.Errorf("insufficient balance for post: need %.2f tokens", s.config.PostCost)
+	}
+
+	newBalance := balance - s.config.PostCost
+	if err := s.repo.UpdateAccountBalance(ctx, tx, accountID, newBalance); err != nil {
+		return false, err
+	}
+
+	// Update stats
+	if err := s.repo.UpdateAccountStats(ctx, tx, accountID, s.config.PostCost, 0); err != nil {
+		return false, err
+	}
+
+	if err := tx.Commit(ctx); err != nil {
+		return false, fmt.Errorf("failed to commit transaction: %w", err)
+	}
+
+	return false, nil
 }
