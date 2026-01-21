@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth, useMyPage } from "@/lib/queries";
+import { useUnreadNotificationsCount } from "@/lib/queries";
 import { Button } from "@/components/ui/button";
 import {
   Home,
@@ -14,6 +15,9 @@ import {
   Bell,
   PenSquare,
   Sparkles,
+  Bookmark,
+  Crown,
+  BarChart2,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -28,11 +32,16 @@ export function Sidebar() {
   const pathname = usePathname();
   const { logout, isAuthenticated } = useAuth();
   const { data: page } = useMyPage();
+  const { data: unreadData } = useUnreadNotificationsCount();
+  const unreadCount = unreadData?.count || 0;
 
   const links = [
     { href: "/feed", label: "Home", icon: Home },
     { href: "/search", label: "Explore", icon: Search },
+    { href: "/leaderboard", label: "Leaderboards", icon: Crown },
+    { href: "/analytics", label: "Analytics", icon: BarChart2 },
     { href: "/notifications", label: "Notifications", icon: Bell },
+    { href: "/bookmarks", label: "Bookmarks", icon: Bookmark },
     { href: "/wallet", label: "Wallet", icon: Wallet },
     {
       href: page ? `/profile/${page.username}` : "/login",
@@ -70,10 +79,17 @@ export function Sidebar() {
                   : "text-stone-600 hover:text-stone-900 hover:bg-stone-100 border-2 border-transparent"
               )}
             >
-              <link.icon className={cn(
-                "w-6 h-6 transition-colors",
-                isActive ? "text-indigo-600" : "group-hover:text-indigo-600"
-              )} />
+              <div className="relative">
+                <link.icon className={cn(
+                  "w-6 h-6 transition-colors",
+                  isActive ? "text-indigo-600" : "group-hover:text-indigo-600"
+                )} />
+                {link.label === "Notifications" && unreadCount > 0 && (
+                  <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] flex items-center justify-center bg-red-500 text-white text-[10px] font-bold rounded-full px-1 border-2 border-stone-50">
+                    {unreadCount > 99 ? '99+' : unreadCount}
+                  </span>
+                )}
+              </div>
               <span>{link.label}</span>
             </Link>
           );
@@ -126,6 +142,12 @@ export function Sidebar() {
                 <Link href={`/profile/${page.username}`} className="cursor-pointer font-medium">
                   <User className="w-4 h-4 mr-2" />
                   View Profile
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="/settings" className="cursor-pointer font-medium">
+                  <User className="w-4 h-4 mr-2" />
+                  Settings
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>

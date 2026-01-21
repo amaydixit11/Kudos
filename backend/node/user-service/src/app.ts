@@ -2,10 +2,11 @@
 
 import express from 'express';
 import cors from 'cors';
+import pageRoutes from './api/routes/page.routes';
 import followRoutes from './api/routes/follows.routes';
-
-app.use('/api/v1/pages', pageRoutes);
-app.use('/api/v1/follows', followRoutes);
+import notificationRoutes from './api/routes/notifications.routes';
+import leaderboardRoutes from './api/routes/leaderboard.routes';
+import analyticsRoutes from './api/routes/analytics.routes';
 import { errorHandler } from './middleware/error.middleware';
 
 const app = express();
@@ -54,6 +55,10 @@ app.get('/health', (req, res) => {
 // ============================================================================
 
 app.use('/api/v1/pages', pageRoutes);
+app.use('/api/v1/follows', followRoutes);
+app.use('/api/v1/notifications', notificationRoutes);
+app.use('/api/v1/leaderboard', leaderboardRoutes);
+app.use('/api/v1/analytics', analyticsRoutes);
 
 // 404 Handler
 app.use('*', (req, res) => {

@@ -3,6 +3,7 @@
 import type React from "react";
 import { Sidebar } from "@/components/layout/sidebar";
 import { BottomNav } from "@/components/layout/bottom-nav";
+import { RightSidebar } from "@/components/layout/right-sidebar";
 
 export default function MainLayout({
   children,
@@ -10,14 +11,17 @@ export default function MainLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-screen bg-background">
-      {/* Desktop Sidebar */}
+    <div className="flex justify-center min-h-screen bg-stone-100">
+      {/* Desktop Sidebar (Left) */}
       <Sidebar />
 
       {/* Main Content Area */}
-      <main className="flex-1 w-full md:max-w-3xl mx-auto pb-20 md:pb-0 px-4 md:px-0">
+      <main className="w-full md:max-w-xl lg:max-w-2xl min-h-screen bg-white border-x-2 border-stone-200">
         {children}
       </main>
+
+      {/* Right Sidebar */}
+      <RightSidebar />
 
       {/* Mobile Bottom Navigation */}
       <BottomNav />
