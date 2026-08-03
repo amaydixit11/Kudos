@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"net"
+	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
@@ -71,6 +72,20 @@ func main() {
 		log.Println("🛑 Shutting down Feed Service...")
 		grpcServer.GracefulStop()
 		log.Println("✅ Feed Service stopped gracefully")
+	}()
+
+	// Start health check server in goroutine
+	go func() {
+		mux := http.NewServeMux()
+		mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
+			w.WriteHeader(http.StatusOK)
+			w.Write([]byte(`{"status":"healthy","service":"feed-service"}`))
+		})
+		
+		log.Printf("🏥 Health check available on port 8086")
+		if err := http.ListenAndServe(":8086", mux); err != nil {
+			log.Printf("⚠️ Health check server failed: %v", err)
+		}
 	}()
 
 	// Start serving

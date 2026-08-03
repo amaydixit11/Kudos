@@ -78,16 +78,22 @@ func main() {
 		log.Println("✅ Token Service stopped gracefully")
 	}()
 
+	// Start health check server in goroutine
+	go func() {
+		mux := http.NewServeMux()
+		mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
+			w.WriteHeader(http.StatusOK)
+			w.Write([]byte(`{"status":"healthy"}`))
+		})
+		
+		log.Printf("🏥 Health check available on port 8085")
+		if err := http.ListenAndServe(":8085", mux); err != nil {
+			log.Printf("⚠️ Health check server failed: %v", err)
+		}
+	}()
+
 	// Start serving
 	if err := grpcServer.Serve(listener); err != nil {
 		log.Fatalf("❌ Failed to serve: %v", err)
 	}
-
-	go func() {
-		http.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
-			w.WriteHeader(http.StatusOK)
-			w.Write([]byte(`{"status":"healthy"}`))
-		})
-		http.ListenAndServe(":8080", nil)
-	}()
 }

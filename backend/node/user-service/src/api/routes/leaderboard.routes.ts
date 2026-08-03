@@ -1,51 +1,66 @@
 import { Router } from 'express';
-import { pool } from '../utils/db';
-import { authenticate } from '../middleware/auth.middleware';
+import prisma from '../../utils/prisma';
+import { authenticateToken } from '../../middleware/auth.middleware';
 
 const router = Router();
 
 // Top Creators (Most tokens earned)
-router.get('/creators', authenticate, async (req, res) => {
+router.get('/creators', authenticateToken, async (req, res, next) => {
   const limit = parseInt(req.query.limit as string) || 10;
 
   try {
-    const result = await pool.query(
-      `SELECT page_id, username, display_name, avatar_url, total_tokens_earned, followers_count
-       FROM pages 
-       WHERE is_active = TRUE
-       ORDER BY total_tokens_earned DESC
-       LIMIT $1`,
-      [limit]
-    );
+    const creators = await prisma.page.findMany({
+      where: { isActive: true },
+      select: {
+        id: true,
+        username: true,
+        displayName: true,
+        avatarUrl: true,
+        totalTokensEarned: true,
+        followersCount: true,
+      },
+      orderBy: { totalTokensEarned: 'desc' },
+      take: limit,
+    });
 
-    res.json({ creators: result.rows });
+    res.json({ creators });
   } catch (error) {
-    console.error('Get top creators error:', error);
-    res.status(500).json({ error: 'Internal server error' });
+    next(error);
   }
 });
 
 // Top Spenders (Most tokens spent)
-router.get('/spenders', authenticate, async (req, res) => {
+router.get('/spenders', authenticateToken, async (req, res, next) => {
   const limit = parseInt(req.query.limit as string) || 10;
 
   try {
     // Join with pages to get display info for the account
-    // Note: Assuming 1:1 account-page relationship for MVP as per schema notes
-    const result = await pool.query(
-      `SELECT p.page_id, p.username, p.display_name, p.avatar_url, a.tokens_spent_lifetime
-       FROM accounts a
-       JOIN pages p ON a.account_id = p.account_id
-       WHERE p.is_active = TRUE
-       ORDER BY a.tokens_spent_lifetime DESC
-       LIMIT $1`,
-      [limit]
-    );
+    const spenders = await prisma.account.findMany({
+      select: {
+        tokensSpentLifetime: true,
+        pages: {
+          where: { isActive: true, isPrimary: true },
+          select: {
+            id: true,
+            username: true,
+            displayName: true,
+            avatarUrl: true,
+          }
+        }
+      },
+      orderBy: { tokensSpentLifetime: 'desc' },
+      take: limit,
+    });
 
-    res.json({ spenders: result.rows });
+    // Flatten the result to match expected format
+    const flattenedSpenders = spenders.map(s => ({
+      ...s.pages[0],
+      tokens_spent_lifetime: s.tokensSpentLifetime
+    }));
+
+    res.json({ spenders: flattenedSpenders });
   } catch (error) {
-    console.error('Get top spenders error:', error);
-    res.status(500).json({ error: 'Internal server error' });
+    next(error);
   }
 });
 

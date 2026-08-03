@@ -1,4 +1,6 @@
 # Kudos Platform - Development Makefile
+-include .env
+export
 
 .PHONY: help setup db-up db-down db-reset services-up services-down logs test clean
 
@@ -18,6 +20,7 @@ setup: ## Initial setup - install dependencies and generate code
 	@cd backend/node/content-service && npm install
 	@cd backend/node/user-service && npm install
 	@cd backend/node/api-gateway && npm install
+	@cd frontend && npm install
 	@cd backend/go/go-core && go mod download
 	@echo "✅ Dependencies installed"
 	@echo ""
@@ -28,7 +31,7 @@ setup: ## Initial setup - install dependencies and generate code
 	@echo "✅ Prisma clients generated"
 	@echo ""
 	@echo "🔨 Generating protobuf code..."
-	@cd backend/go/go-core && make proto-gen || echo "⚠️  Protobuf generation failed - you may need to install protoc"
+	@$(MAKE) proto-gen || echo "⚠️  Protobuf generation failed - you may need to install protoc"
 	@echo ""
 	@echo "✅ Setup complete!"
 
@@ -123,6 +126,9 @@ dev-feed: ## Run feed service in dev mode
 dev-jobs: ## Run jobs service in dev mode
 	@cd backend/go/go-core && go run cmd/jobs-service/main.go
 
+dev-frontend: ## Run frontend in dev mode
+	@cd frontend && npm run dev
+
 # ============================================================================
 # LOGS
 # ============================================================================
@@ -176,19 +182,25 @@ health: ## Check health of all services
 	@echo "🏥 Checking service health..."
 	@echo ""
 	@echo "API Gateway:"
-	@curl -s http://localhost:8080/health | jq || echo "❌ Not responding"
+	@curl -s http://localhost:8080/health | (jq . 2>/dev/null || cat) || echo "❌ Not responding"
 	@echo ""
 	@echo "Auth Service:"
-	@curl -s http://localhost:4000/health | jq || echo "❌ Not responding"
+	@curl -s http://localhost:4000/health | (jq . 2>/dev/null || cat) || echo "❌ Not responding"
 	@echo ""
 	@echo "Content Service:"
-	@curl -s http://localhost:4001/health | jq || echo "❌ Not responding"
+	@curl -s http://localhost:4001/health | (jq . 2>/dev/null || cat) || echo "❌ Not responding"
 	@echo ""
 	@echo "User Service:"
-	@curl -s http://localhost:4002/health | jq || echo "❌ Not responding"
+	@curl -s http://localhost:4002/health | (jq . 2>/dev/null || cat) || echo "❌ Not responding"
+	@echo ""
+	@echo "Token Service:"
+	@curl -s http://localhost:8085/health | (jq . 2>/dev/null || cat) || echo "❌ Not responding"
+	@echo ""
+	@echo "Feed Service:"
+	@curl -s http://localhost:8086/health | (jq . 2>/dev/null || cat) || echo "❌ Not responding"
 	@echo ""
 	@echo "Jobs Service:"
-	@curl -s http://localhost:4004/health | jq || echo "❌ Not responding"
+	@curl -s http://localhost:4004/health | (jq . 2>/dev/null || cat) || echo "❌ Not responding"
 
 # ============================================================================
 # CLEANUP
@@ -208,8 +220,10 @@ clean: ## Clean generated files and dependencies
 
 proto-gen: ## Generate protobuf code for Go services
 	@echo "🔨 Generating protobuf code..."
-	@cd backend/go/go-core && protoc --go_out=. --go-grpc_out=. proto/token.proto
-	@cd backend/go/go-core && protoc --go_out=. --go-grpc_out=. proto/feed.proto
+	@export PATH=$(PATH):$(shell go env GOPATH)/bin && \
+	cd backend/go/go-core && \
+	protoc --go_out=. --go-grpc_out=. pkg/grpc/token/token.proto && \
+	protoc --go_out=. --go-grpc_out=. pkg/grpc/feed/feed.proto
 	@echo "✅ Protobuf code generated"
 
 prisma-generate:

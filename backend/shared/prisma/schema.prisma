@@ -58,6 +58,7 @@ model Account {
   notifications       Notification[]
   auditLogs           AuditLog[]
   deletedPosts        Post[] @relation("PostDeleter")
+  follows             Follow[] @relation("AccountFollowing")
 
   @@map("accounts")
 }
@@ -106,8 +107,21 @@ model Page {
   spentTransactions    TokenTransaction[] @relation("TransactionSpenderPage")
   receivedTransactions TokenTransaction[] @relation("TransactionRecipientPage")
   auditLogs            AuditLog[]
+  followers            Follow[]           @relation("PageFollowers")
 
   @@map("pages")
+}
+
+model Follow {
+  followerAccountId String @map("follower_account_id")
+  followingPageId   String @map("following_page_id")
+  createdAt         DateTime? @default(now()) @map("created_at")
+
+  followerAccount Account @relation("AccountFollowing", fields: [followerAccountId], references: [id], onDelete: Cascade)
+  followingPage   Page    @relation("PageFollowers", fields: [followingPageId], references: [id], onDelete: Cascade)
+
+  @@id([followerAccountId, followingPageId])
+  @@map("follows")
 }
 
 // ============================================================================

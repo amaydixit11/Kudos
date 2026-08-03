@@ -1,8 +1,9 @@
-import app from './app';
-import dotenv from 'dotenv';
-import prisma from './utils/prisma';
+import 'dotenv/config';
 
-dotenv.config();
+console.log('DEBUG: DATABASE_URL =', process.env.DATABASE_URL);
+
+import app from './app';
+import prisma from './utils/prisma';
 
 const PORT = process.env.PORT || 4001;
 

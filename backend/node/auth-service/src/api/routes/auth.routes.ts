@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { sendOtp, verifyOtp } from "../controllers/auth.controller";
+import { sendOtp, verifyOtp, supabaseLogin } from "../controllers/auth.controller";
 import { authenticate } from "../middleware/auth.middleware";
 import prisma from "../../utils/prisma";
 
@@ -7,6 +7,7 @@ const router = Router();
 
 router.post("/send-otp", sendOtp);
 router.post("/verify-otp", verifyOtp);
+router.post("/supabase", supabaseLogin);
 
 router.get("/me", authenticate, async (req: any, res) => {
   try {

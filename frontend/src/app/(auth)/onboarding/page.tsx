@@ -104,8 +104,8 @@ export default function OnboardingPage() {
       <div className="w-full max-w-md relative z-10">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-indigo-600 rounded-2xl mb-4 border-2 border-stone-900 neo-shadow">
-            <Sparkles className="w-8 h-8 text-white" />
+          <div className="inline-flex items-center justify-center w-20 h-20 mb-4">
+            <img src="/kudos_logo.svg" alt="Kudos" className="w-20 h-20" />
           </div>
           <h1 className="text-3xl font-black text-stone-900">Create Your Profile</h1>
           <p className="text-stone-500 mt-2 font-medium">One last step to join Kudos</p>

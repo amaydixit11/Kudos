@@ -41,6 +41,11 @@ func main() {
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
 
+	// Wait for services (DB/Migrations) to be ready
+	if err := scheduler.WaitForServicesReady(ctx); err != nil {
+		log.Fatalf("❌ Services failed to become ready: %v", err)
+	}
+
 	// Start all jobs
 	log.Println("📋 Starting job schedulers...")
 

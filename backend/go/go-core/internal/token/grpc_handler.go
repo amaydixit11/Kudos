@@ -2,6 +2,7 @@ package token
 
 import (
 	"context"
+	"fmt"
 	"strings"
 	"time"
 
@@ -205,7 +206,7 @@ func (h *GrpcHandler) ChargeComment(ctx context.Context, req *pb.ChargeCommentRe
 
 	message := "Comment posted for free"
 	if !wasFree {
-		message = "Comment cost 1 token"
+		message = fmt.Sprintf("Comment cost %.1f tokens", h.service.config.CommentCost)
 	}
 
 	return &pb.ChargeCommentResponse{

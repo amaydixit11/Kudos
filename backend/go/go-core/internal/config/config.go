@@ -17,8 +17,8 @@ type Config struct {
 
 	// Token Economics
 	CreatorShare    float64 // 60%
-	GovernmentShare float64 // 30%
-	BurnShare       float64 // 10%
+	GovernmentShare float64 // 20%
+	BurnShare       float64 // 20%
 	UnlikeWindow    int     // 5 minutes
 	CommentCost     float64 // 0.5 tokens per comment
 	FreeComments    int     // 2 per day
@@ -57,8 +57,8 @@ func Load() (*Config, error) {
 
 		// Token Economics
 		CreatorShare:        0.60,
-		GovernmentShare:     0.30,
-		BurnShare:           0.10,
+		GovernmentShare:     0.20,
+		BurnShare:           0.20,
 		UnlikeWindow:        5,
 		CommentCost:         0.5,
 		FreeComments:        2,

@@ -16,8 +16,10 @@ datasource db {
 
 model Account {
   id           String   @id @default(uuid()) @map("account_id")
-  phone        String   @unique @map("phone_number")
-  phoneVerifiedAt DateTime @map("phone_verified_at")
+  phone        String?   @unique @map("phone_number")
+  phoneVerifiedAt DateTime? @map("phone_verified_at")
+  email        String?   @unique @map("email")
+  emailVerifiedAt DateTime? @map("email_verified_at")
   tokenBalance Decimal  @default(100) @map("token_balance") @db.Decimal(12, 2)
   
   // Token economy
@@ -64,7 +66,8 @@ model Account {
 
 model Verification {
   id           String    @id @default(uuid()) @map("verification_id")
-  phoneNumber  String    @map("phone_number")
+  phoneNumber  String?   @map("phone_number")
+  email        String?   @map("email")
   code         String    @map("verification_code")
   codeHash     String    @map("code_hash")
   attempts     Int       @default(0)
@@ -332,4 +335,28 @@ model AuditLog {
   page    Page?    @relation(fields: [pageId], references: [id], onDelete: SetNull)
 
   @@map("audit_logs")
+}
+
+model SystemState {
+  id                      Int      @id @default(1)
+  totalTokensInCirculation Decimal  @default(0) @map("total_tokens_in_circulation") @db.Decimal(15, 2)
+  totalTokensLockedOnContent Decimal @default(0) @map("total_tokens_locked_on_content") @db.Decimal(15, 2)
+  totalTokensInGovernmentPool Decimal @default(0) @map("total_tokens_in_government_pool") @db.Decimal(15, 2)
+  totalTokensBurned       Decimal  @default(0) @map("total_tokens_burned") @db.Decimal(15, 2)
+  totalTokensEverCreated  Decimal  @default(0) @map("total_tokens_ever_created") @db.Decimal(15, 2)
+  
+  totalAccounts          Int      @default(0) @map("total_accounts")
+  activeAccountsToday    Int      @default(0) @map("active_accounts_today")
+  totalPosts             Int      @default(0) @map("total_posts")
+  totalComments          Int      @default(0) @map("total_comments")
+  
+  lastTaxCollectionAt    DateTime? @map("last_tax_collection_at")
+  lastStipendDistributionAt DateTime? @map("last_stipend_distribution_at")
+  lastDecayRunAt         DateTime? @map("last_decay_run_at")
+  lastQueueUpdateAt      DateTime? @map("last_queue_update_at")
+  lastAnalyticsUpdateAt  DateTime? @map("last_analytics_update_at")
+  
+  updatedAt              DateTime @default(now()) @map("updated_at")
+
+  @@map("system_state")
 }

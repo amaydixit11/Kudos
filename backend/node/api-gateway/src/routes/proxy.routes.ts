@@ -58,6 +58,21 @@ router.post("/auth/verify-otp", authLimiter, async (req, res, next) => {
   }
 });
 
+// Supabase Login (Google / Email magic link) - no authLimiter since Supabase token validates itself
+router.post("/auth/supabase", async (req, res, next) => {
+  try {
+    const response = await httpClient.post(
+      `${AUTH_SERVICE_URL}/api/v1/auth/supabase`,
+      req.body
+    );
+
+    logInfo("Supabase login via gateway", { email: req.body.email });
+    res.status(response.status).json(response.data);
+  } catch (error) {
+    next(error);
+  }
+});
+
 // Get current user
 router.get("/auth/me", authenticateToken, async (req, res, next) => {
   try {
