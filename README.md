@@ -4,12 +4,18 @@
 
 **A Token-Based Social Media Platform Where Engagement Has Real Value**
 
+[![Go Core CI](https://github.com/amaydixit11/Kudos/actions/workflows/go-core-ci.yml/badge.svg)](https://github.com/amaydixit11/Kudos/actions/workflows/go-core-ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue.svg)](https://www.typescriptlang.org/)
-[![Go](https://img.shields.io/badge/Go-1.21-00ADD8.svg)](https://go.dev/)
+[![Go](https://img.shields.io/badge/Go-1.24-00ADD8.svg)](https://go.dev/)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
 
 </div>
+
+> **CI scope:** the badge covers the Go core (`backend/go/go-core`) — `gofmt`, `go build`,
+> `go vet` and `go test -race`. Tests cover the MLFQ visibility scoring, the progressive
+> tax brackets, and JWT auth (91.9% statement coverage on the auth middleware, including
+> `alg=none` and wrong-key rejection). The Node services and frontend are not yet under CI.
 
 ---
 
