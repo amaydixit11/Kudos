@@ -14,6 +14,7 @@ import { useAuth } from "@/lib/queries";
 import { PostComposer } from "@/components/post/post-composer";
 import { Flame, Globe, Sparkles, TrendingUp, AlertCircle, Loader2, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { WATCH_ONLY } from "@/lib/utils/constants";
 
 export default function FeedPage() {
   const { isAuthenticated } = useAuth();
@@ -84,7 +85,7 @@ export default function FeedPage() {
       </div>
 
       {/* Post Composer */}
-      {isAuthenticated && (
+      {isAuthenticated && !WATCH_ONLY && (
         <div className="mb-6">
           <PostComposer />
         </div>
@@ -96,7 +97,7 @@ export default function FeedPage() {
         onValueChange={(v) => setFeedType(v as any)}
         className="mb-6"
       >
-        <TabsList className="grid w-full grid-cols-4 bg-stone-100 border-2 border-stone-900 p-1 rounded-xl h-auto">
+        {!WATCH_ONLY && <TabsList className="grid w-full grid-cols-4 bg-stone-100 border-2 border-stone-900 p-1 rounded-xl h-auto">
           <TabsTrigger 
             value="global" 
             className="rounded-lg py-2 data-[state=active]:bg-indigo-600 data-[state=active]:text-white data-[state=active]:font-bold data-[state=active]:border-2 data-[state=active]:border-stone-900 transition-all font-medium"
@@ -129,7 +130,7 @@ export default function FeedPage() {
                 </TabsTrigger>
             </>
           )}
-        </TabsList>
+        </TabsList>}
 
         <TabsContent value="global" className="space-y-4 mt-6">
           {posts.length === 0 ? (

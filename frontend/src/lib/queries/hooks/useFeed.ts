@@ -6,6 +6,7 @@ import {
   PersonalizedFeedFilters,
   TrendingFilters,
 } from "@/lib/api/endpoints/feed.api";
+import { useAuthStore } from "@/lib/stores/auth.store";
 
 export function useGlobalFeed(filters?: FeedFilters) {
   return useInfiniteQuery({
@@ -23,10 +24,12 @@ export function useGlobalFeed(filters?: FeedFilters) {
 }
 
 export function usePersonalizedFeed(filters?: PersonalizedFeedFilters) {
+  const token = useAuthStore((state) => state.token);
   return useInfiniteQuery({
     queryKey: queryKeys.feed.personalized(filters),
     queryFn: ({ pageParam = 0 }) =>
       feedApi.getPersonalized({ ...filters, offset: pageParam }),
+    enabled: !!token, // without one the API answers 401, which sends visitors to the login page
     getNextPageParam: (lastPage) => {
       const pagination = lastPage.pagination;
       return pagination.has_more

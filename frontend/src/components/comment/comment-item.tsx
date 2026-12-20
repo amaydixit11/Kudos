@@ -10,6 +10,7 @@ import { useSpendTokens, useAuth } from "@/lib/queries";
 import { useToast } from "@/lib/stores";
 import { CommentForm } from "./comment-form";
 import { ApiError } from "@/lib/api";
+import { WATCH_ONLY } from "@/lib/utils/constants";
 
 interface CommentItemProps {
   comment: any;
@@ -108,7 +109,7 @@ export function CommentItem({
             )}
           </div>
 
-          <div className="mt-3 flex gap-2">
+          {!WATCH_ONLY && <div className="mt-3 flex gap-2">
             <Button
               variant="ghost"
               size="sm"
@@ -132,7 +133,7 @@ export function CommentItem({
               <Reply className="w-3 h-3 mr-1" />
               Reply
             </Button>
-          </div>
+          </div>}
 
           {showSpendDialog && (
             <div className="mt-3 p-3 bg-stone-50 rounded-lg border-2 border-stone-300 space-y-2">

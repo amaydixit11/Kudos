@@ -1,0 +1,7 @@
+# Local overrides for agents: port 8180 (8080 is often taken) and no per-IP limit, since every agent shares one IP.
+services:
+  api-gateway:
+    ports: !override
+      - "127.0.0.1:8180:8080"
+    environment:
+      - RATE_LIMIT_MAX_REQUESTS=1000000

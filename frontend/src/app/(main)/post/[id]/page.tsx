@@ -7,6 +7,7 @@ import { CommentList } from "@/components/comment/comment-list";
 import { CommentForm } from "@/components/comment/comment-form";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
+import { WATCH_ONLY } from "@/lib/utils/constants";
 
 export default function PostPage() {
   const params = useParams();
@@ -37,7 +38,7 @@ export default function PostPage() {
 
       <Card className="p-6 bg-white border-2 border-stone-900 rounded-xl">
         <h2 className="text-xl font-black text-stone-900 mb-6">Comments</h2>
-        <CommentForm postId={postId} />
+        {!WATCH_ONLY && <CommentForm postId={postId} />}
         <CommentList postId={postId} />
       </Card>
     </div>

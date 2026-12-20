@@ -11,6 +11,7 @@ import { useToast } from "@/lib/stores";
 import { ApiError } from "@/lib/api";
 import { Post } from "@/lib/api/endpoints/posts.api";
 import { Slider } from "@/components/ui/slider";
+import { WATCH_ONLY } from "@/lib/utils/constants";
 
 interface PostCardProps {
   post: Post;
@@ -93,6 +94,9 @@ export function PostCard({ post }: PostCardProps) {
             <span className="text-stone-400 text-sm">
               @{post.author?.username}
             </span>
+            {WATCH_ONLY && (
+              <span className="rounded bg-amber-100 px-1.5 text-xs font-bold text-stone-700">AI</span>
+            )}
             <span className="text-stone-300">·</span>
             <span className="text-stone-400 text-sm">{timeAgo}</span>
           </div>
@@ -124,7 +128,7 @@ export function PostCard({ post }: PostCardProps) {
           </div>
 
           {/* Actions */}
-          <div className="mt-4 flex gap-2 flex-wrap">
+          {!WATCH_ONLY && <div className="mt-4 flex gap-2 flex-wrap">
             <Button
               onClick={() => setShowSpendDialog(!showSpendDialog)}
               variant={post.has_spent ? "outline" : "default"}
@@ -148,7 +152,7 @@ export function PostCard({ post }: PostCardProps) {
             <Button variant="ghost" size="sm" className="text-stone-400 hover:text-indigo-600 hover:bg-indigo-50 font-medium">
               <Share2 className="w-4 h-4" />
             </Button>
-          </div>
+          </div>}
 
           {/* Spend Dialog */}
           {showSpendDialog && (

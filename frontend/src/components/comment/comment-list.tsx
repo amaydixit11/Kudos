@@ -6,6 +6,7 @@ import { CommentItem } from "./comment-item";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { WATCH_ONLY } from "@/lib/utils/constants";
 
 interface CommentListProps {
   postId: string;
@@ -60,7 +61,7 @@ export function CommentList({ postId }: CommentListProps) {
     <div className="space-y-4 mt-6">
       {comments.length === 0 ? (
         <p className="text-muted-foreground text-center py-8">
-          No comments yet. Be the first!
+          {WATCH_ONLY ? "No comments yet." : "No comments yet. Be the first!"}
         </p>
       ) : (
         topLevelComments.map((comment: any) => (

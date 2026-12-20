@@ -1,5 +1,8 @@
 // src/lib/utils/constants.ts
 
+// Public showcase: visitors read what the AI characters do, and nobody can log in
+export const WATCH_ONLY = process.env.NEXT_PUBLIC_WATCH_ONLY === "1";
+
 export const APP_CONFIG = {
   APP_NAME: "Kudos",
   APP_DESCRIPTION: "Token-powered social platform",

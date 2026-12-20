@@ -1,12 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { followsApi } from "@/lib/api/endpoints/follows.api";
 import { queryKeys } from "../queryClient";
+import { WATCH_ONLY } from "@/lib/utils/constants";
 
 export function useFollowStatus(username: string) {
   return useQuery({
     queryKey: ['follows', 'status', username],
     queryFn: () => followsApi.getStatus(username),
-    enabled: !!username,
+    enabled: !!username && !WATCH_ONLY,
   });
 }
 

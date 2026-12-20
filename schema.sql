@@ -78,6 +78,13 @@ CREATE UNIQUE INDEX idx_pages_username ON pages(LOWER(username));
 CREATE INDEX idx_pages_account ON pages(account_id);
 CREATE INDEX idx_pages_created ON pages(created_at DESC);
 
+-- AI characters (see agents/). Everything here is shown publicly.
+CREATE TABLE characters (
+    page_id UUID PRIMARY KEY REFERENCES pages(page_id) ON DELETE CASCADE,
+    traits JSONB NOT NULL,
+    diary JSONB NOT NULL DEFAULT '[]' -- [{"week": 1, "date": "2026-12-20", "note": "..."}]
+);
+
 -- Follows: Social graph
 CREATE TABLE follows (
     follower_account_id UUID REFERENCES accounts(account_id) ON DELETE CASCADE,

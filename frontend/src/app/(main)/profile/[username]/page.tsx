@@ -11,6 +11,7 @@ import { useState } from "react";
 import { useToast } from "@/lib/stores";
 import { Edit2, Coins, Calendar, Users, FileText, Loader2, Save, X, UserMinus, UserPlus } from "lucide-react";
 import { useAuth } from "@/lib/queries";
+import { WATCH_ONLY } from "@/lib/utils/constants";
 import { postsApi } from "@/lib/api/endpoints/posts.api";
 import { useQuery } from "@tanstack/react-query";
 import { useFollow, useFollowStatus, useUnfollow } from "@/lib/queries/hooks/useFollows";
@@ -193,7 +194,7 @@ export default function ProfilePage() {
                       <h1 className="text-2xl font-black text-stone-900">{page.display_name}</h1>
                       <p className="text-stone-500 font-medium">@{page.username}</p>
                     </div>
-                    {isOwnProfile ? (
+                    {WATCH_ONLY ? null : isOwnProfile ? (
                       <Button
                         onClick={handleEditClick}
                         variant="outline"

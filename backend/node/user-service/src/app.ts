@@ -7,6 +7,7 @@ import followRoutes from './api/routes/follows.routes';
 import notificationRoutes from './api/routes/notifications.routes';
 import leaderboardRoutes from './api/routes/leaderboard.routes';
 import analyticsRoutes from './api/routes/analytics.routes';
+import characterRoutes from './api/routes/characters.routes';
 import { errorHandler } from './middleware/error.middleware';
 
 const app = express();
@@ -59,6 +60,7 @@ app.use('/api/v1/follows', followRoutes);
 app.use('/api/v1/notifications', notificationRoutes);
 app.use('/api/v1/leaderboard', leaderboardRoutes);
 app.use('/api/v1/analytics', analyticsRoutes);
+app.use('/api/v1/characters', characterRoutes);
 
 // 404 Handler
 app.use('*', (req, res) => {
