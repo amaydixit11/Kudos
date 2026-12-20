@@ -23,6 +23,8 @@ CREATE TABLE accounts (
     -- Activity Tracking
     daily_comments_free_remaining INT NOT NULL DEFAULT 2,
     daily_comments_reset_at DATE NOT NULL DEFAULT CURRENT_DATE,
+    daily_posts_free_remaining INT NOT NULL DEFAULT 1,
+    daily_posts_reset_at DATE NOT NULL DEFAULT CURRENT_DATE,
     last_active_at TIMESTAMP NOT NULL DEFAULT NOW(),
     
     -- Onboarding

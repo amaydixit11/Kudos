@@ -324,7 +324,7 @@ func (r *Repository) GetDailyPostsFree(ctx context.Context, accountID string) (i
 	var resetDate time.Time
 
 	err := r.db.QueryRow(ctx, `
-		SELECT COALESCE(daily_posts_free_remaining, 1), COALESCE(daily_posts_reset_at, NOW())
+		SELECT COALESCE(daily_posts_free_remaining, 1), COALESCE(daily_posts_reset_at, CURRENT_DATE)
 		FROM accounts
 		WHERE account_id = $1
 	`, accountID).Scan(&remaining, &resetDate)

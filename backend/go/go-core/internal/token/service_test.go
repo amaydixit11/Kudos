@@ -79,4 +79,19 @@ func TestTokenServiceMovesGovernmentPool(t *testing.T) {
 	if got := pool() - before; math.Abs(got-0.5) > 1e-9 {
 		t.Errorf("pool moved by %.2f after one paid comment, want 0.5", got)
 	}
+
+	var free []bool
+	for i := 0; i < 2; i++ { // 1 free post a day, the second is paid
+		wasFree, err := s.ChargeForPost(ctx, spender)
+		if err != nil {
+			t.Fatal(err)
+		}
+		free = append(free, wasFree)
+	}
+	if !free[0] || free[1] {
+		t.Errorf("posts were free: %v, want [true false]", free)
+	}
+	if got := pool() - before; math.Abs(got-1.5) > 1e-9 {
+		t.Errorf("pool moved by %.2f after one paid comment and one paid post, want 1.5", got)
+	}
 }
