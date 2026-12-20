@@ -24,6 +24,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("❌ Failed to load config: %v", err)
 	}
+	log.Printf("🪙 Economy: %s", cfg.Economy.Name)
 
 	// Connect to database
 	database, err := db.Connect(cfg.DatabaseURL)

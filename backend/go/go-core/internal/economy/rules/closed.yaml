@@ -1,0 +1,27 @@
+name: Closed economy
+about: branch feat/closed-economy
+
+starting_tokens: 100
+
+like:                  # where each token spent on a like goes; must add up to 1
+  creator: 0.6
+  pool: 0.4
+  burn: 0
+
+tax:                   # weekly, paid into the pool
+  mode: marginal        # marginal = only the part above each line; whole_balance = everything
+  brackets:            # each rate applies from this balance up
+    - {name: Exempt, above: 0, rate: 0}
+    - {name: Low, above: 200, rate: 0.05}
+    - {name: Medium, above: 500, rate: 0.10}
+    - {name: High, above: 1000, rate: 0.15}
+    - {name: Ultra, above: 2000, rate: 0.20}
+
+stipend:               # weekly, paid out of the pool
+  pool_share: 0.8      # how much of the pool is paid out
+  min_pool: 10         # no payout at all below this
+  min_base: 0          # everyone gets at least this
+  engagement_bonus: 10 # if you earned anything this week
+  new_user_bonus: 20
+  new_user_weeks: 4
+  bonus_cap: 0.5       # bonuses shrink to fit this share of the payout; null = no limit, pool can go negative

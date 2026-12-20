@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"kudos/go-core/internal/config"
+	"kudos/go-core/internal/economy"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -48,7 +49,11 @@ func TestTokenServiceMovesGovernmentPool(t *testing.T) {
 	page := id(`INSERT INTO pages (account_id, username, display_name) VALUES ($1, 'pool_test', 'Pool Test') RETURNING page_id::text`, creator)
 	post := id(`INSERT INTO posts (account_id, page_id, content) VALUES ($1, $2, 'hi') RETURNING post_id::text`, creator, page)
 
-	s := NewService(db, &config.Config{CreatorShare: 0.60, GovernmentShare: 0.40, UnlikeWindow: 5, CommentCost: 0.5, PostCost: 1})
+	rules, err := economy.Load("closed")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := NewService(db, &config.Config{Economy: rules, UnlikeWindow: 5, CommentCost: 0.5, PostCost: 1})
 	before := pool()
 
 	spent, err := s.SpendTokens(ctx, &SpendTokensRequest{AccountID: spender, TargetType: "post", TargetID: post, Amount: 10})

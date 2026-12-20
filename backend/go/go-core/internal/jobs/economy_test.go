@@ -13,6 +13,7 @@ import (
 )
 
 func TestStipendsNeverExceedPool(t *testing.T) {
+	stipend := rules(t, "closed").Stipend
 	everyoneGetsBonuses := make([]StipendRecipient, 1000)
 	for i := range everyoneGetsBonuses {
 		everyoneGetsBonuses[i] = StipendRecipient{TokensEarnedLastWeek: 1}
@@ -23,10 +24,10 @@ func TestStipendsNeverExceedPool(t *testing.T) {
 	}
 	for _, recipients := range [][]StipendRecipient{everyoneGetsBonuses, nobodyDoes} {
 		for _, pool := range []float64{10, 333.33, 10000, 1e6} {
-			base, scale := stipendRates(pool, recipients)
+			base, scale := stipendRates(pool, recipients, stipend)
 			paid := 0.0
 			for _, r := range recipients {
-				engagement, newUser := r.bonuses(scale)
+				engagement, newUser := r.bonuses(scale, stipend)
 				paid += base + engagement + newUser
 			}
 			if base < 0 || paid > pool*0.80+1e-6 {
@@ -71,7 +72,7 @@ func TestWeeklyJobsConserveTokens(t *testing.T) {
 	}
 	before, _ := state()
 
-	cfg := &config.Config{}
+	cfg := &config.Config{Economy: rules(t, "closed")}
 	for week := 1; week <= 3; week++ {
 		tax, err := NewTaxService(db, cfg).RunTaxCollection(ctx)
 		if err != nil || len(tax.Errors) > 0 {

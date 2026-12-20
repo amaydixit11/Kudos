@@ -88,9 +88,9 @@ func (s *Service) SpendTokens(ctx context.Context, req *SpendTokensRequest) (*Sp
 	}
 
 	// Calculate token distribution
-	tokensToCreator := req.Amount * s.config.CreatorShare
-	tokensToGov := req.Amount * s.config.GovernmentShare
-	tokensBurned := req.Amount * s.config.BurnShare
+	tokensToCreator := req.Amount * s.config.Economy.Like.Creator
+	tokensToGov := req.Amount * s.config.Economy.Like.Pool
+	tokensBurned := req.Amount * s.config.Economy.Like.Burn
 
 	// Deduct from spender
 	newSpenderBalance := spenderBalance - req.Amount

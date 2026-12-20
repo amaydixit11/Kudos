@@ -8,9 +8,19 @@ import (
 
 	"kudos/go-core/internal/config"
 	"kudos/go-core/internal/db"
+	"kudos/go-core/internal/economy"
 
 	"github.com/google/uuid"
 )
+
+func rules(t *testing.T, name string) *economy.Rules {
+	t.Helper()
+	r, err := economy.Load(name)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return r
+}
 
 func TestDecayService_RunDecay(t *testing.T) {
 	// Setup test database
@@ -137,6 +147,7 @@ func cleanupTestPost(t *testing.T, pool interface{}, postID string) {
 func TestTaxService_RunTaxCollection(t *testing.T) {
 	cfg := &config.Config{
 		DatabaseURL: "postgresql://localhost:5432/kudos_test",
+		Economy:     rules(t, "closed"),
 	}
 
 	database, err := db.Connect(cfg.DatabaseURL)
@@ -210,7 +221,7 @@ func TestTaxService_RunTaxCollection(t *testing.T) {
 }
 
 func TestTaxService_TaxBrackets(t *testing.T) {
-	service := &TaxService{}
+	service := &TaxService{config: &config.Config{Economy: rules(t, "closed")}}
 
 	tests := []struct {
 		balance         float64
@@ -245,11 +256,8 @@ func TestTaxService_TaxBrackets(t *testing.T) {
 
 func TestStipendService_RunStipendDistribution(t *testing.T) {
 	cfg := &config.Config{
-		DatabaseURL:        "postgresql://localhost:5432/kudos_test",
-		StipendPoolPercent: 0.80,
-		EngagementBonus:    10.0,
-		NewUserBonus:       20.0,
-		NewUserWeeks:       4,
+		DatabaseURL: "postgresql://localhost:5432/kudos_test",
+		Economy:     rules(t, "closed"),
 	}
 
 	database, err := db.Connect(cfg.DatabaseURL)
@@ -487,11 +495,9 @@ func TestIntegration_FullEconomicCycle(t *testing.T) {
 	}
 
 	cfg := &config.Config{
-		DatabaseURL:        "postgresql://localhost:5432/kudos_test",
-		DecayRate:          0.02,
-		StipendPoolPercent: 0.80,
-		EngagementBonus:    10.0,
-		NewUserBonus:       20.0,
+		DatabaseURL: "postgresql://localhost:5432/kudos_test",
+		DecayRate:   0.02,
+		Economy:     rules(t, "closed"),
 	}
 
 	database, err := db.Connect(cfg.DatabaseURL)

@@ -295,6 +295,8 @@ When a user spends **10 tokens** on a post:
 - **New user bonus**: +20 tokens for first 4 weeks
 - Bonuses shrink together if they would use more than half the payout, so the pool is never overdrawn
 
+These rules are the `closed` economy. Each economy is a YAML file in [internal/economy/rules](./backend/go/go-core/internal/economy/rules), read by both the Go services and the simulator beside it; `ECONOMY` picks the live one.
+
 See **[DESIGN.md](./DESIGN.md)** for the complete specification.
 
 ---

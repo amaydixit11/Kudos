@@ -111,6 +111,7 @@ services:
       - "50051:50051"
     environment:
       - TOKEN_PORT=50051
+      - ECONOMY=${ECONOMY:-closed}
       - DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@postgres:5432/kudos?sslmode=disable
       - JWT_SECRET=${JWT_SECRET}
       - SERVICE_TYPE=api
@@ -150,6 +151,7 @@ services:
       - PORT=4004
       - DATABASE_URL=postgresql://postgres:${DB_PASSWORD}@postgres:5432/kudos?sslmode=disable
       - SERVICE_TYPE=jobs
+      - ECONOMY=${ECONOMY:-closed}
       - DECAY_RATE=0.02
       - TAX_DAY=0
       - STIPEND_DAY=0

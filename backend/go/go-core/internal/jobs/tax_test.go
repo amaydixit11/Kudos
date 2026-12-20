@@ -3,10 +3,17 @@ package jobs
 import (
 	"math"
 	"testing"
+
+	"kudos/go-core/internal/config"
 )
 
+func taxService(t *testing.T, name string) *TaxService {
+	t.Helper()
+	return &TaxService{config: &config.Config{Economy: rules(t, name)}}
+}
+
 func TestGetTaxBracketBoundaries(t *testing.T) {
-	s := &TaxService{}
+	s := taxService(t, "closed")
 
 	cases := []struct {
 		balance float64
@@ -38,7 +45,7 @@ func TestGetTaxBracketBoundaries(t *testing.T) {
 // Above the top bracket's ceiling the loop finds no match and must still fall
 // through to Ultra rather than returning a zero-value bracket (0% tax).
 func TestGetTaxBracketAboveTopCeiling(t *testing.T) {
-	s := &TaxService{}
+	s := taxService(t, "closed")
 	got := s.getTaxBracket(1e12)
 	if got.Name != "Ultra" {
 		t.Errorf("very large balance → %q, want Ultra", got.Name)
@@ -48,23 +55,9 @@ func TestGetTaxBracketAboveTopCeiling(t *testing.T) {
 	}
 }
 
-// KNOWN ISSUE (characterization test — documents current behaviour, not desired
-// behaviour). A negative balance matches no bracket, so getTaxBracket falls
-// through to its default and returns Ultra/20%. Not reachable today because
-// getTaxableAccounts only selects balance >= 200, and collectTaxFromAccount
-// skips amounts under 0.01 — so a negative balance would compute a negative tax
-// and be dropped. Worth a guard if that query ever changes.
-func TestGetTaxBracketNegativeBalanceFallsThroughToUltra(t *testing.T) {
-	s := &TaxService{}
-	got := s.getTaxBracket(-100)
-	if got.Name != "Ultra" {
-		t.Errorf("negative balance → %q; behaviour changed, revisit this test", got.Name)
-	}
-}
-
 // Taxation is progressive: a richer account never pays a lower rate.
 func TestTaxRateIsMonotonicInBalance(t *testing.T) {
-	s := &TaxService{}
+	s := taxService(t, "closed")
 	prev := -1.0
 	for balance := 0.0; balance <= 5000; balance += 25 {
 		rate := s.getTaxBracket(balance).Rate
@@ -77,9 +70,10 @@ func TestTaxRateIsMonotonicInBalance(t *testing.T) {
 
 // Earning more always leaves you with more, including across bracket edges.
 func TestPostTaxBalanceNeverFalls(t *testing.T) {
+	s := taxService(t, "closed")
 	prev := -1.0
 	for balance := 0.0; balance <= 10000; balance += 0.25 {
-		after := balance - taxFor(balance)
+		after := balance - s.taxFor(balance)
 		if after < prev {
 			t.Fatalf("post-tax balance fell at %.2f: %.4f after %.4f", balance, after, prev)
 		}
@@ -87,29 +81,8 @@ func TestPostTaxBalanceNeverFalls(t *testing.T) {
 	}
 }
 
-func TestTaxBracketsAreContiguousAndOrdered(t *testing.T) {
-	for i := 1; i < len(taxBrackets); i++ {
-		prev, cur := taxBrackets[i-1], taxBrackets[i]
-		if cur.MinBalance != prev.MaxBalance {
-			t.Errorf("gap or overlap between %s (max %.2f) and %s (min %.2f)",
-				prev.Name, prev.MaxBalance, cur.Name, cur.MinBalance)
-		}
-		if cur.Rate <= prev.Rate {
-			t.Errorf("rate not increasing: %s %.4f then %s %.4f",
-				prev.Name, prev.Rate, cur.Name, cur.Rate)
-		}
-	}
-	if taxBrackets[0].MinBalance != 0 {
-		t.Errorf("first bracket starts at %.2f, want 0", taxBrackets[0].MinBalance)
-	}
-	for _, b := range taxBrackets {
-		if b.Rate < 0 || b.Rate > 1 {
-			t.Errorf("bracket %s has nonsensical rate %.4f", b.Name, b.Rate)
-		}
-	}
-}
-
 func TestTaxIsMarginal(t *testing.T) {
+	s := taxService(t, "closed")
 	cases := []struct{ balance, want float64 }{
 		{100, 0},
 		{200, 0},
@@ -120,8 +93,17 @@ func TestTaxIsMarginal(t *testing.T) {
 		{3000, 415},
 	}
 	for _, c := range cases {
-		if got := taxFor(c.balance); math.Abs(got-c.want) > 1e-9 {
+		if got := s.taxFor(c.balance); math.Abs(got-c.want) > 1e-9 {
 			t.Errorf("tax on %.2f = %.4f, want %.4f", c.balance, got, c.want)
+		}
+	}
+}
+
+func TestWholeBalanceTax(t *testing.T) {
+	s := taxService(t, "original_code")
+	for balance, want := range map[float64]float64{199: 0, 300: 15, 1500: 225, 3000: 600} {
+		if got := s.taxFor(balance); math.Abs(got-want) > 1e-9 {
+			t.Errorf("tax on %.2f = %.4f, want %.4f", balance, got, want)
 		}
 	}
 }

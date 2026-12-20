@@ -101,6 +101,7 @@ DATABASE_URL="postgresql://user:pass@localhost:5432/kudos?sslmode=disable"
 NODE_ENV=development
 
 # Optional: Override defaults
+ECONOMY=closed               # Rules file in internal/economy/rules, same for token-service
 DECAY_RATE=0.02              # 2% weekly
 TAX_DAY=0                    # 0 = Sunday
 STIPEND_DAY=0                # 0 = Sunday
@@ -570,13 +571,15 @@ Edit `internal/config/config.go`:
 ```go
 // Increase decay rate to 5%
 DecayRate: 0.05,
+```
 
-// Change tax brackets
-TaxExemptThreshold: 300.0,  // Raise exemption
+Like split, tax and stipend rules live in `internal/economy/rules/*.yaml`. Copy one, change it,
+compare it with the others, then rebuild and start both services with `ECONOMY=<file name>`:
 
-// Increase bonuses
-EngagementBonus: 15.0,
-NewUserBonus: 30.0,
+```bash
+cd internal/economy
+uv run kudos_sim.py                  # compare every economy
+uv run kudos_sim.py closed my_idea   # compare two
 ```
 
 ---

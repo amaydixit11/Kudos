@@ -8,6 +8,7 @@ import (
 	"sync"
 
 	"kudos/go-core/internal/config"
+	"kudos/go-core/internal/economy"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -30,27 +31,11 @@ type TaxableAccount struct {
 	TokenBalance float64
 }
 
-type TaxBracket struct {
-	Name       string
-	MinBalance float64
-	MaxBalance float64
-	Rate       float64
-}
-
 func NewTaxService(db *pgxpool.Pool, cfg *config.Config) *TaxService {
 	return &TaxService{
 		db:     db,
 		config: cfg,
 	}
-}
-
-// Tax brackets (progressive taxation)
-var taxBrackets = []TaxBracket{
-	{"Exempt", 0, 200, 0.0},          // 0% under 200
-	{"Low", 200, 500, 0.05},          // 5% for 200-500
-	{"Medium", 500, 1000, 0.10},      // 10% for 500-1000
-	{"High", 1000, 2000, 0.15},       // 15% for 1000-2000
-	{"Ultra", 2000, 999999999, 0.20}, // 20% over 2000
 }
 
 // RunTaxCollection collects progressive taxes from all accounts
@@ -59,7 +44,7 @@ func (s *TaxService) RunTaxCollection(ctx context.Context) (*TaxStats, error) {
 		Errors: make([]error, 0),
 	}
 
-	// Get all taxable accounts (balance > 200)
+	// Get all taxable accounts
 	accounts, err := s.getTaxableAccounts(ctx)
 	if err != nil {
 		return stats, fmt.Errorf("failed to get taxable accounts: %w", err)
@@ -108,16 +93,27 @@ func (s *TaxService) RunTaxCollection(ctx context.Context) (*TaxStats, error) {
 	return stats, nil
 }
 
-// getTaxableAccounts retrieves accounts with balance > 200
+// getTaxableAccounts retrieves accounts that reach the first taxed bracket
 func (s *TaxService) getTaxableAccounts(ctx context.Context) ([]TaxableAccount, error) {
+	threshold := math.Inf(1)
+	for _, b := range s.config.Economy.Tax.Brackets {
+		if b.Rate > 0 {
+			threshold = b.Above
+			break
+		}
+	}
+	if math.IsInf(threshold, 1) {
+		return nil, nil // this economy has no tax
+	}
+
 	query := `
 		SELECT account_id, token_balance
 		FROM accounts
-		WHERE token_balance >= 200
+		WHERE token_balance >= $1
 		ORDER BY token_balance DESC
 	`
 
-	rows, err := s.db.Query(ctx, query)
+	rows, err := s.db.Query(ctx, query, threshold)
 	if err != nil {
 		return nil, err
 	}
@@ -140,7 +136,7 @@ func (s *TaxService) collectTaxFromAccount(ctx context.Context, account TaxableA
 	// Top bracket reached, kept on the tax record
 	bracket := s.getTaxBracket(account.TokenBalance)
 
-	taxAmount := taxFor(account.TokenBalance)
+	taxAmount := s.taxFor(account.TokenBalance)
 	if taxAmount < 0.01 {
 		return 0, nil // Skip tiny amounts
 	}
@@ -198,14 +194,22 @@ func (s *TaxService) collectTaxFromAccount(ctx context.Context, account TaxableA
 	return taxAmount, nil
 }
 
-// taxFor taxes only the slice of the balance inside each bracket, so earning
-// more never leaves an account poorer. Rounded down to the 2 decimals stored in
-// the database, or chk_tax_math rejects the record.
-func taxFor(balance float64) float64 {
+// taxFor returns the weekly tax on a balance. Marginal mode taxes only the slice
+// inside each bracket, so earning more never leaves an account poorer. Rounded down
+// to the 2 decimals stored in the database, or chk_tax_math rejects the record.
+func (s *TaxService) taxFor(balance float64) float64 {
+	rules := s.config.Economy.Tax
+	if rules.Mode == "whole_balance" {
+		return floorCents(balance * s.getTaxBracket(balance).Rate)
+	}
 	tax := 0.0
-	for _, b := range taxBrackets {
-		if balance > b.MinBalance {
-			tax += (math.Min(balance, b.MaxBalance) - b.MinBalance) * b.Rate
+	for i, b := range rules.Brackets {
+		top := balance
+		if i+1 < len(rules.Brackets) {
+			top = math.Min(balance, rules.Brackets[i+1].Above)
+		}
+		if top > b.Above {
+			tax += (top - b.Above) * b.Rate
 		}
 	}
 	return floorCents(tax)
@@ -216,15 +220,16 @@ func floorCents(v float64) float64 {
 	return math.Floor(v*100+1e-6) / 100
 }
 
-// getTaxBracket determines which tax bracket an account falls into
-func (s *TaxService) getTaxBracket(balance float64) TaxBracket {
-	for _, bracket := range taxBrackets {
-		if balance >= bracket.MinBalance && balance < bracket.MaxBalance {
-			return bracket
+// getTaxBracket returns the highest bracket the balance reaches
+func (s *TaxService) getTaxBracket(balance float64) economy.Bracket {
+	brackets := s.config.Economy.Tax.Brackets
+	bracket := brackets[0]
+	for _, b := range brackets[1:] {
+		if balance >= b.Above {
+			bracket = b
 		}
 	}
-	// Default to ultra bracket
-	return taxBrackets[len(taxBrackets)-1]
+	return bracket
 }
 
 // updateGovernmentPool adds collected taxes to government pool
