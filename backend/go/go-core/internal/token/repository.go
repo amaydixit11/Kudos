@@ -79,6 +79,25 @@ func (r *Repository) UpdateAccountStats(ctx context.Context, tx pgx.Tx, accountI
 	return err
 }
 
+// AddToGovernmentPool adjusts the shared pool (negative amount reverses a spend).
+// Call it last in a transaction: every spend locks this one row until commit.
+func (r *Repository) AddToGovernmentPool(ctx context.Context, tx pgx.Tx, amount float64) error {
+	tag, err := tx.Exec(ctx, `
+		UPDATE system_state
+		SET
+			total_tokens_in_government_pool = total_tokens_in_government_pool + $1,
+			updated_at = NOW()
+		WHERE id = 1
+	`, amount)
+	if err != nil {
+		return err
+	}
+	if tag.RowsAffected() == 0 {
+		return fmt.Errorf("system_state row is missing")
+	}
+	return nil
+}
+
 // GetContentCreator gets the creator of a post or comment
 func (r *Repository) GetContentCreator(ctx context.Context, targetType, targetID string) (accountID, pageID string, err error) {
 	var query string

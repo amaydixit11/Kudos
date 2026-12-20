@@ -144,6 +144,10 @@ func (s *Service) SpendTokens(ctx context.Context, req *SpendTokensRequest) (*Sp
 		return nil, fmt.Errorf("failed to create transaction: %w", err)
 	}
 
+	if err := s.repo.AddToGovernmentPool(ctx, tx, tokensToGov); err != nil {
+		return nil, fmt.Errorf("failed to add to government pool: %w", err)
+	}
+
 	// Commit transaction
 	if err := tx.Commit(ctx); err != nil {
 		return nil, fmt.Errorf("failed to commit transaction: %w", err)
@@ -235,6 +239,10 @@ func (s *Service) Unlike(ctx context.Context, req *UnlikeRequest) (*UnlikeRespon
 	// Mark transaction as unliked
 	if err := s.repo.MarkTransactionUnliked(ctx, tx, req.TransactionID); err != nil {
 		return nil, err
+	}
+
+	if err := s.repo.AddToGovernmentPool(ctx, tx, -trans.TokensToGovernment); err != nil {
+		return nil, fmt.Errorf("failed to reverse government pool share: %w", err)
 	}
 
 	// Commit transaction

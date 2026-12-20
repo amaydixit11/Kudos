@@ -1,0 +1,68 @@
+package token
+
+import (
+	"context"
+	"math"
+	"os"
+	"testing"
+
+	"kudos/go-core/internal/config"
+
+	"github.com/jackc/pgx/v5/pgxpool"
+)
+
+// Needs an empty database loaded with schema.sql:
+// TEST_DATABASE_URL=postgres://... go test ./internal/token/
+func TestSpendAndUnlikeMoveGovernmentPool(t *testing.T) {
+	url := os.Getenv("TEST_DATABASE_URL")
+	if url == "" {
+		t.Skip("TEST_DATABASE_URL not set")
+	}
+	ctx := context.Background()
+	db, err := pgxpool.New(ctx, url)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+
+	id := func(sql string, args ...any) string {
+		t.Helper()
+		var v string
+		if err := db.QueryRow(ctx, sql, args...).Scan(&v); err != nil {
+			t.Fatal(err)
+		}
+		return v
+	}
+	pool := func() float64 {
+		t.Helper()
+		var v float64
+		if err := db.QueryRow(ctx, `SELECT total_tokens_in_government_pool FROM system_state WHERE id = 1`).Scan(&v); err != nil {
+			t.Fatal(err)
+		}
+		return v
+	}
+
+	const newAccount = `INSERT INTO accounts (phone_number, phone_verified_at) VALUES ($1, NOW()) RETURNING account_id::text`
+	spender := id(newAccount, "+15550000001")
+	creator := id(newAccount, "+15550000002")
+	page := id(`INSERT INTO pages (account_id, username, display_name) VALUES ($1, 'pool_test', 'Pool Test') RETURNING page_id::text`, creator)
+	post := id(`INSERT INTO posts (account_id, page_id, content) VALUES ($1, $2, 'hi') RETURNING post_id::text`, creator, page)
+
+	s := NewService(db, &config.Config{CreatorShare: 0.60, GovernmentShare: 0.30, BurnShare: 0.10, UnlikeWindow: 5})
+	before := pool()
+
+	spent, err := s.SpendTokens(ctx, &SpendTokensRequest{AccountID: spender, TargetType: "post", TargetID: post, Amount: 10})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := pool() - before; math.Abs(got-3) > 1e-9 {
+		t.Errorf("pool moved by %.2f after a 10-token spend, want 3", got)
+	}
+
+	if _, err := s.Unlike(ctx, &UnlikeRequest{AccountID: spender, TransactionID: spent.TransactionID}); err != nil {
+		t.Fatal(err)
+	}
+	if got := pool() - before; math.Abs(got) > 1e-9 {
+		t.Errorf("pool is off by %.2f after unlike, want 0", got)
+	}
+}
