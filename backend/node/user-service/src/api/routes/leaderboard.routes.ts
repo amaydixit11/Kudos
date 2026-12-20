@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { pool } from '../utils/db';
-import { authenticate } from '../middleware/auth.middleware';
+import { pool } from '../../utils/db';
+import { authenticateToken as authenticate } from '../../middleware/auth.middleware';
 
 const router = Router();
 

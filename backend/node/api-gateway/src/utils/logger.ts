@@ -67,7 +67,7 @@ const devFormat = winston.format.combine(
     
     // Add request ID if present (makes tracing easy)
     if (requestId) {
-      msg += ` [${requestId.substring(0, 8)}]`;
+      msg += ` [${String(requestId).substring(0, 8)}]`;
     }
     
     // Add service context

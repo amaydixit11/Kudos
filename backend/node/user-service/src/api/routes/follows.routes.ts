@@ -1,14 +1,14 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { pool } from '../utils/db';
-import { authenticate } from '../middleware/auth.middleware';
+import { pool } from '../../utils/db';
+import { authenticateToken as authenticate } from '../../middleware/auth.middleware';
 
 const router = Router();
 
 // Follow a page
 router.post('/:username/follow', authenticate, async (req, res) => {
   const { username } = req.params;
-  const followerAccountId = req.user?.account_id;
+  const followerAccountId = req.user?.accountId;
 
   if (!followerAccountId) {
     return res.status(401).json({ error: 'Unauthorized' });
@@ -51,7 +51,7 @@ router.post('/:username/follow', authenticate, async (req, res) => {
 // Unfollow a page
 router.delete('/:username/follow', authenticate, async (req, res) => {
   const { username } = req.params;
-  const followerAccountId = req.user?.account_id;
+  const followerAccountId = req.user?.accountId;
 
   if (!followerAccountId) {
     return res.status(401).json({ error: 'Unauthorized' });
@@ -94,7 +94,7 @@ router.delete('/:username/follow', authenticate, async (req, res) => {
 // Get followers status
 router.get('/:username/status', authenticate, async (req, res) => {
     const { username } = req.params;
-    const followerAccountId = req.user?.account_id;
+    const followerAccountId = req.user?.accountId;
   
     if (!followerAccountId) {
       return res.status(401).json({ error: 'Unauthorized' });

@@ -1,12 +1,12 @@
 import { Router } from 'express';
-import { pool } from '../utils/db';
-import { authenticate } from '../middleware/auth.middleware';
+import { pool } from '../../utils/db';
+import { authenticateToken as authenticate } from '../../middleware/auth.middleware';
 
 const router = Router();
 
 // Get recent notifications
 router.get('/', authenticate, async (req, res) => {
-  const accountId = req.user?.account_id;
+  const accountId = req.user?.accountId;
   const limit = parseInt(req.query.limit as string) || 20;
   const offset = parseInt(req.query.offset as string) || 0;
 
@@ -39,7 +39,7 @@ router.get('/', authenticate, async (req, res) => {
 
 // Get unread count
 router.get('/unread-count', authenticate, async (req, res) => {
-    const accountId = req.user?.account_id;
+    const accountId = req.user?.accountId;
 
     if (!accountId) {
         return res.status(401).json({ error: 'Unauthorized' });
@@ -59,7 +59,7 @@ router.get('/unread-count', authenticate, async (req, res) => {
 
 // Mark as read
 router.put('/:id/read', authenticate, async (req, res) => {
-  const accountId = req.user?.account_id;
+  const accountId = req.user?.accountId;
   const { id } = req.params;
 
   if (!accountId) {
@@ -82,7 +82,7 @@ router.put('/:id/read', authenticate, async (req, res) => {
 
 // Mark all as read
 router.put('/read-all', authenticate, async (req, res) => {
-    const accountId = req.user?.account_id;
+    const accountId = req.user?.accountId;
 
     if (!accountId) {
         return res.status(401).json({ error: 'Unauthorized' });

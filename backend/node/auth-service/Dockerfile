@@ -28,9 +28,6 @@ COPY prisma ./prisma
 # Copy production dependencies
 COPY --from=dependencies /app/node_modules ./node_modules
 
-# Copy generated Prisma client
-COPY --from=build /app/src/generated ./src/generated
-
 # Copy built code
 COPY --from=build /app/dist ./dist
 

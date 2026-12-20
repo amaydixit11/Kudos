@@ -1,12 +1,12 @@
 import { Router } from 'express';
-import { pool } from '../utils/db';
-import { authenticate } from '../middleware/auth.middleware';
+import { pool } from '../../utils/db';
+import { authenticateToken as authenticate } from '../../middleware/auth.middleware';
 
 const router = Router();
 
 // Get Analytics Summary
 router.get('/summary', authenticate, async (req, res) => {
-  const accountId = req.user?.account_id;
+  const accountId = req.user?.accountId;
 
   if (!accountId) {
     return res.status(401).json({ error: 'Unauthorized' });
