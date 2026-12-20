@@ -156,10 +156,10 @@ func TestTaxService_RunTaxCollection(t *testing.T) {
 		expectedRate float64
 	}{
 		{uuid.New().String(), 150, 0, 0},       // Below threshold
-		{uuid.New().String(), 300, 15, 0.05},   // 5% bracket
-		{uuid.New().String(), 700, 70, 0.10},   // 10% bracket
-		{uuid.New().String(), 1500, 225, 0.15}, // 15% bracket
-		{uuid.New().String(), 3000, 600, 0.20}, // 20% bracket
+		{uuid.New().String(), 300, 5, 0.05},    // 5% bracket
+		{uuid.New().String(), 700, 35, 0.10},   // 10% bracket
+		{uuid.New().String(), 1500, 140, 0.15}, // 15% bracket
+		{uuid.New().String(), 3000, 415, 0.20}, // 20% bracket
 	}
 
 	for _, acc := range accounts {

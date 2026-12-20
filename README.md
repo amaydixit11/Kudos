@@ -39,7 +39,7 @@ Traditional social media incentivizes engagement at any cost. Kudos flips this m
 
 ### Token Economics
 - 💰 **100 starting tokens** for every new user
-- 📊 **60/20/20 split** — 60% to creator, 20% to government pool, 20% burned
+- 📊 **60/40 split** — 60% to creator, 40% to government pool, nothing burned
 - 📈 **Progressive taxation** — Wealthy accounts pay more to fund stipends
 - 🔄 **Weekly stipends** — Active users receive tokens from the community pool
 - ⏰ **Time decay** — Inactive content gradually loses token value
@@ -276,12 +276,11 @@ make stop            # Stop all running services
 
 When a user spends **10 tokens** on a post:
 - **6 tokens (60%)** → Creator
-- **2 tokens (20%)** → Government pool (funds stipends)
-- **2 tokens (20%)** → Burned (deflationary)
+- **4 tokens (40%)** → Government pool (funds stipends)
 
 ### Progressive Taxation (Weekly)
 
-| Balance | Tax Rate |
+| Slice of balance | Tax Rate |
 |---------|----------|
 | 0-200 | 0% (exempt) |
 | 201-500 | 5% |
@@ -291,9 +290,10 @@ When a user spends **10 tokens** on a post:
 
 ### Stipends & Bonuses
 
-- **Base stipend**: ~10 tokens/week for active users
+- **Base stipend**: equal share of what is left of 80% of the pool after bonuses
 - **Engagement bonus**: +10 tokens if you earned tokens last week
-- **New user bonus**: 2x stipend for first 4 weeks
+- **New user bonus**: +20 tokens for first 4 weeks
+- Bonuses shrink together if they would use more than half the payout, so the pool is never overdrawn
 
 See **[DESIGN.md](./DESIGN.md)** for the complete specification.
 

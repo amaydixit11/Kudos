@@ -374,6 +374,10 @@ func (s *Service) ChargeForComment(ctx context.Context, accountID string) (wasFr
 		return false, err
 	}
 
+	if err := s.repo.AddToGovernmentPool(ctx, tx, s.config.CommentCost); err != nil {
+		return false, fmt.Errorf("failed to add to government pool: %w", err)
+	}
+
 	if err := tx.Commit(ctx); err != nil {
 		return false, fmt.Errorf("failed to commit transaction: %w", err)
 	}
@@ -480,6 +484,10 @@ func (s *Service) ChargeForPost(ctx context.Context, accountID string) (wasFree 
 	// Update stats
 	if err := s.repo.UpdateAccountStats(ctx, tx, accountID, s.config.PostCost, 0); err != nil {
 		return false, err
+	}
+
+	if err := s.repo.AddToGovernmentPool(ctx, tx, s.config.PostCost); err != nil {
+		return false, fmt.Errorf("failed to add to government pool: %w", err)
 	}
 
 	if err := tx.Commit(ctx); err != nil {

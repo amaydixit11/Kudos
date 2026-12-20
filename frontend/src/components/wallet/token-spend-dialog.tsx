@@ -81,12 +81,8 @@ export function TokenSpendDialog({ targetId, targetType, onClose }: TokenSpendDi
           <span className="font-semibold text-primary">{(amount * 0.6).toFixed(2)}</span>
         </div>
         <div className="flex justify-between">
-          <span>Government (30%):</span>
-          <span className="font-semibold text-accent">{(amount * 0.3).toFixed(2)}</span>
-        </div>
-        <div className="flex justify-between">
-          <span>Burned (10%):</span>
-          <span className="font-semibold text-muted">{(amount * 0.1).toFixed(2)}</span>
+          <span>Government (40%):</span>
+          <span className="font-semibold text-accent">{(amount * 0.4).toFixed(2)}</span>
         </div>
       </div>
 

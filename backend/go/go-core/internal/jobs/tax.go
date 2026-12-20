@@ -4,6 +4,7 @@ package jobs
 import (
 	"context"
 	"fmt"
+	"math"
 	"sync"
 
 	"kudos/go-core/internal/config"
@@ -136,11 +137,10 @@ func (s *TaxService) getTaxableAccounts(ctx context.Context) ([]TaxableAccount, 
 
 // collectTaxFromAccount applies progressive tax to a single account
 func (s *TaxService) collectTaxFromAccount(ctx context.Context, account TaxableAccount) (float64, error) {
-	// Determine tax bracket
+	// Top bracket reached, kept on the tax record
 	bracket := s.getTaxBracket(account.TokenBalance)
 
-	// Calculate tax amount
-	taxAmount := account.TokenBalance * bracket.Rate
+	taxAmount := taxFor(account.TokenBalance)
 	if taxAmount < 0.01 {
 		return 0, nil // Skip tiny amounts
 	}
@@ -196,6 +196,24 @@ func (s *TaxService) collectTaxFromAccount(ctx context.Context, account TaxableA
 	}
 
 	return taxAmount, nil
+}
+
+// taxFor taxes only the slice of the balance inside each bracket, so earning
+// more never leaves an account poorer. Rounded down to the 2 decimals stored in
+// the database, or chk_tax_math rejects the record.
+func taxFor(balance float64) float64 {
+	tax := 0.0
+	for _, b := range taxBrackets {
+		if balance > b.MinBalance {
+			tax += (math.Min(balance, b.MaxBalance) - b.MinBalance) * b.Rate
+		}
+	}
+	return floorCents(tax)
+}
+
+// floorCents rounds down to 2 decimals; the epsilon absorbs float error (0.29*100 = 28.99...).
+func floorCents(v float64) float64 {
+	return math.Floor(v*100+1e-6) / 100
 }
 
 // getTaxBracket determines which tax bracket an account falls into

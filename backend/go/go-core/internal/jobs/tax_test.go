@@ -75,53 +75,15 @@ func TestTaxRateIsMonotonicInBalance(t *testing.T) {
 	}
 }
 
-// KNOWN ISSUE (characterization test). Each bracket applies its rate to the
-// *entire* balance rather than only to the slice above the threshold, so every
-// bracket edge is a cliff: crossing it can leave an account worse off than it
-// was one token earlier. At the 500 boundary, gaining 10 tokens costs 15.5.
-//
-// True marginal taxation (tax only the amount above each threshold) removes the
-// cliff. That is an economic design decision, so this test pins the current
-// behaviour rather than asserting the fix.
-func TestTaxBracketBoundariesAreCliffs(t *testing.T) {
-	s := &TaxService{}
-	after := func(balance float64) float64 {
-		return balance - balance*s.getTaxBracket(balance).Rate
-	}
-
-	cliffs := []struct{ below, above float64 }{
-		{199, 200},
-		{499, 500},
-		{999, 1000},
-		{1999, 2000},
-	}
-	for _, c := range cliffs {
-		if after(c.above) >= after(c.below) {
-			t.Errorf("no cliff at %.0f (below=%.2f above=%.2f) — if taxation was made "+
-				"marginal, delete this test and enable monotonicity instead",
-				c.above, after(c.below), after(c.above))
+// Earning more always leaves you with more, including across bracket edges.
+func TestPostTaxBalanceNeverFalls(t *testing.T) {
+	prev := -1.0
+	for balance := 0.0; balance <= 10000; balance += 0.25 {
+		after := balance - taxFor(balance)
+		if after < prev {
+			t.Fatalf("post-tax balance fell at %.2f: %.4f after %.4f", balance, after, prev)
 		}
-	}
-}
-
-// Within a single bracket, earning more always leaves you with more.
-func TestPostTaxBalanceIsMonotonicWithinBrackets(t *testing.T) {
-	s := &TaxService{}
-	for _, br := range taxBrackets {
-		hi := math.Min(br.MaxBalance, 10000)
-		prev := -1.0
-		for balance := br.MinBalance; balance < hi; balance += 1 {
-			after := balance - balance*br.Rate
-			if after < prev-1e-9 {
-				t.Fatalf("in bracket %s, post-tax balance fell at %.0f: %.4f after %.4f",
-					br.Name, balance, after, prev)
-			}
-			prev = after
-			if s.getTaxBracket(balance).Name != br.Name {
-				t.Fatalf("balance %.0f resolved to bracket %q, expected %q",
-					balance, s.getTaxBracket(balance).Name, br.Name)
-			}
-		}
+		prev = after
 	}
 }
 
@@ -147,18 +109,18 @@ func TestTaxBracketsAreContiguousAndOrdered(t *testing.T) {
 	}
 }
 
-func TestTaxAmountMatchesBracketRate(t *testing.T) {
-	s := &TaxService{}
+func TestTaxIsMarginal(t *testing.T) {
 	cases := []struct{ balance, want float64 }{
 		{100, 0},
-		{300, 15},   // 5%
-		{800, 80},   // 10%
-		{1500, 225}, // 15%
-		{3000, 600}, // 20%
+		{200, 0},
+		{300, 5},
+		{300.10, 5}, // 5.005 rounds down
+		{800, 45},
+		{1500, 140}, // worked example in DESIGN.md
+		{3000, 415},
 	}
 	for _, c := range cases {
-		got := c.balance * s.getTaxBracket(c.balance).Rate
-		if math.Abs(got-c.want) > 1e-9 {
+		if got := taxFor(c.balance); math.Abs(got-c.want) > 1e-9 {
 			t.Errorf("tax on %.2f = %.4f, want %.4f", c.balance, got, c.want)
 		}
 	}

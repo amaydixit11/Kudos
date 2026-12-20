@@ -473,3 +473,20 @@ The system is built on PostgreSQL with the following core tables:
 ---
 
 *This is a living document. As we address open questions and run simulations, this design will evolve.*
+
+---
+
+## Update 2026-12-20: Closed Token Economy
+
+Replaces the post split, burn and stipend rules above. The sections above are kept as the original design.
+
+**Why:** a 1,000-user simulation over two years ran out of tokens under the original rules. Burning removed tokens for good, and stipend bonuses could cost more than the pool held, which stopped payouts.
+
+| Rule | Before | Now |
+|------|--------|-----|
+| Spending split (creator/pool/burn) | 60/20/20 | 60/40/0 |
+| Extra post and comment fees | Removed from supply | Go to the pool |
+| Stipend payout | Could overdraw the pool | At most 80% of the pool |
+| Stipend bonuses | Always +10 / +20 | Scaled down above half the payout |
+
+New accounts (100 tokens each) are the only source of new tokens.

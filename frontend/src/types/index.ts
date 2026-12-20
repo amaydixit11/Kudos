@@ -262,8 +262,8 @@ export const CONTENT_LIMITS = {
 
 export const TOKEN_ECONOMICS = {
   CREATOR_SHARE: 0.6, // 60%
-  GOVERNMENT_SHARE: 0.3, // 30%
-  BURN_SHARE: 0.1, // 10%
+  GOVERNMENT_SHARE: 0.4, // 40%
+  BURN_SHARE: 0, // nothing is burned
   UNLIKE_WINDOW_MINUTES: 5,
   COMMENT_COST: 1,
   FREE_COMMENTS_DAILY: 2,

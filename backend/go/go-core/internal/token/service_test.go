@@ -11,9 +11,9 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-// Needs an empty database loaded with schema.sql:
-// TEST_DATABASE_URL=postgres://... go test ./internal/token/
-func TestSpendAndUnlikeMoveGovernmentPool(t *testing.T) {
+// Needs an empty database loaded with schema.sql. Run packages one at a time, they share it:
+// TEST_DATABASE_URL=postgres://... go test -p 1 ./...
+func TestTokenServiceMovesGovernmentPool(t *testing.T) {
 	url := os.Getenv("TEST_DATABASE_URL")
 	if url == "" {
 		t.Skip("TEST_DATABASE_URL not set")
@@ -48,15 +48,15 @@ func TestSpendAndUnlikeMoveGovernmentPool(t *testing.T) {
 	page := id(`INSERT INTO pages (account_id, username, display_name) VALUES ($1, 'pool_test', 'Pool Test') RETURNING page_id::text`, creator)
 	post := id(`INSERT INTO posts (account_id, page_id, content) VALUES ($1, $2, 'hi') RETURNING post_id::text`, creator, page)
 
-	s := NewService(db, &config.Config{CreatorShare: 0.60, GovernmentShare: 0.30, BurnShare: 0.10, UnlikeWindow: 5})
+	s := NewService(db, &config.Config{CreatorShare: 0.60, GovernmentShare: 0.40, UnlikeWindow: 5, CommentCost: 0.5, PostCost: 1})
 	before := pool()
 
 	spent, err := s.SpendTokens(ctx, &SpendTokensRequest{AccountID: spender, TargetType: "post", TargetID: post, Amount: 10})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := pool() - before; math.Abs(got-3) > 1e-9 {
-		t.Errorf("pool moved by %.2f after a 10-token spend, want 3", got)
+	if got := pool() - before; math.Abs(got-4) > 1e-9 {
+		t.Errorf("pool moved by %.2f after a 10-token spend, want 4", got)
 	}
 
 	if _, err := s.Unlike(ctx, &UnlikeRequest{AccountID: spender, TransactionID: spent.TransactionID}); err != nil {
@@ -64,5 +64,14 @@ func TestSpendAndUnlikeMoveGovernmentPool(t *testing.T) {
 	}
 	if got := pool() - before; math.Abs(got) > 1e-9 {
 		t.Errorf("pool is off by %.2f after unlike, want 0", got)
+	}
+
+	for i := 0; i < 3; i++ { // 2 free comments a day, the third is paid
+		if _, err := s.ChargeForComment(ctx, spender); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if got := pool() - before; math.Abs(got-0.5) > 1e-9 {
+		t.Errorf("pool moved by %.2f after one paid comment, want 0.5", got)
 	}
 }

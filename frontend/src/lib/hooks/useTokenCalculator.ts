@@ -13,8 +13,7 @@ export function useTokenCalculator(amount: number) {
       burned: distribution.burned,
       breakdown: [
         { label: "To Creator", value: distribution.toCreator, percentage: 60 },
-        { label: "To Government", value: distribution.toGovernment, percentage: 30 },
-        { label: "Burned", value: distribution.burned, percentage: 10 },
+        { label: "To Government", value: distribution.toGovernment, percentage: 40 },
       ],
     };
   }, [amount]);

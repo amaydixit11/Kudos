@@ -66,11 +66,7 @@ func (s *StipendService) RunStipendDistribution(ctx context.Context) (*StipendSt
 		return stats, nil
 	}
 
-	// Calculate base stipend (80% of pool divided equally)
-	baseStipend := (govPoolBalance * 0.80) / float64(len(recipients))
-	if baseStipend < 1.0 {
-		baseStipend = 1.0 // Minimum 1 token
-	}
+	baseStipend, bonusScale := stipendRates(govPoolBalance, recipients)
 
 	// Process distributions concurrently
 	const maxConcurrent = 50
@@ -86,7 +82,7 @@ func (s *StipendService) RunStipendDistribution(ctx context.Context) (*StipendSt
 			defer wg.Done()
 			defer func() { <-sem }()
 
-			stipendAmount, hasEngagement, hasNewUser, err := s.distributeToAccount(ctx, rec, baseStipend)
+			stipendAmount, hasEngagement, hasNewUser, err := s.distributeToAccount(ctx, rec, baseStipend, bonusScale)
 
 			mu.Lock()
 			defer mu.Unlock()
@@ -119,6 +115,36 @@ func (s *StipendService) RunStipendDistribution(ctx context.Context) (*StipendSt
 	}
 
 	return stats, nil
+}
+
+// bonuses returns the engagement bonus (10 tokens if anything was earned last
+// week) and new user bonus (20 tokens for the first 4 weeks), scaled to what the
+// pool can afford. Each is rounded down to the 2 decimals stored in the database,
+// or chk_stipend_sum rejects the record.
+func (r StipendRecipient) bonuses(scale float64) (engagement, newUser float64) {
+	if r.TokensEarnedLastWeek > 0 {
+		engagement = floorCents(10 * scale)
+	}
+	if r.WeeksSinceSignup <= 4 {
+		newUser = floorCents(20 * scale)
+	}
+	return engagement, newUser
+}
+
+// stipendRates splits 80% of the pool so payouts can never exceed it. Bonuses
+// shrink together once they need more than half; the rest is the equal base stipend.
+func stipendRates(pool float64, recipients []StipendRecipient) (base, bonusScale float64) {
+	budget := pool * 0.80
+	wanted := 0.0
+	for _, r := range recipients {
+		engagement, newUser := r.bonuses(1)
+		wanted += engagement + newUser
+	}
+	bonusScale = 1
+	if wanted > budget/2 {
+		bonusScale = budget / 2 / wanted
+	}
+	return floorCents((budget - wanted*bonusScale) / float64(len(recipients))), bonusScale
 }
 
 // getGovernmentPoolBalance retrieves current government pool
@@ -184,25 +210,11 @@ func (s *StipendService) distributeToAccount(
 	ctx context.Context,
 	recipient StipendRecipient,
 	baseStipend float64,
+	bonusScale float64,
 ) (float64, bool, bool, error) {
-	// Start with base stipend
-	totalStipend := baseStipend
-	engagementBonus := 0.0
-	newUserBonus := 0.0
-
-	// Engagement bonus: 10 tokens if earned anything last week
-	hasEngagement := recipient.TokensEarnedLastWeek > 0
-	if hasEngagement {
-		engagementBonus = 10.0
-		totalStipend += engagementBonus
-	}
-
-	// New user bonus: 20 tokens for first 4 weeks
-	hasNewUser := recipient.WeeksSinceSignup <= 4
-	if hasNewUser {
-		newUserBonus = 20.0
-		totalStipend += newUserBonus
-	}
+	engagementBonus, newUserBonus := recipient.bonuses(bonusScale)
+	hasEngagement, hasNewUser := engagementBonus > 0, newUserBonus > 0
+	totalStipend := baseStipend + engagementBonus + newUserBonus
 
 	// Start transaction
 	tx, err := s.db.Begin(ctx)

@@ -170,18 +170,14 @@ export function PostCard({ post }: PostCardProps) {
               />
 
               {/* Distribution Preview */}
-              <div className="grid grid-cols-3 gap-3 text-center">
+              <div className="grid grid-cols-2 gap-3 text-center">
                 <div className="p-3 bg-white rounded-lg border-2 border-stone-300">
                   <p className="text-xs text-stone-500 mb-1 font-bold uppercase tracking-wider">Creator</p>
                   <p className="text-lg font-black text-green-600">{(spendAmount[0] * 0.6).toFixed(1)}</p>
                 </div>
                 <div className="p-3 bg-white rounded-lg border-2 border-stone-300">
                   <p className="text-xs text-stone-500 mb-1 font-bold uppercase tracking-wider">Pool</p>
-                  <p className="text-lg font-black text-indigo-600">{(spendAmount[0] * 0.3).toFixed(1)}</p>
-                </div>
-                <div className="p-3 bg-white rounded-lg border-2 border-stone-300">
-                  <p className="text-xs text-stone-500 mb-1 font-bold uppercase tracking-wider">Burned</p>
-                  <p className="text-lg font-black text-amber-600">{(spendAmount[0] * 0.1).toFixed(1)}</p>
+                  <p className="text-lg font-black text-indigo-600">{(spendAmount[0] * 0.4).toFixed(1)}</p>
                 </div>
               </div>
 

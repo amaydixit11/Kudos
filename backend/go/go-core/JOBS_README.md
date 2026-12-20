@@ -12,7 +12,7 @@ Automated economic functions for the Kudos platform. Handles decay, taxation, st
 
 ### 2. **Tax Collection**
 - Runs every Sunday at 12 AM UTC
-- Progressive taxation based on balance:
+- Progressive taxation, each rate applied only to the slice in its range:
   - 0-200 tokens: **0% (Exempt)**
   - 200-500 tokens: **5%**
   - 500-1000 tokens: **10%**
@@ -22,7 +22,7 @@ Automated economic functions for the Kudos platform. Handles decay, taxation, st
 
 ### 3. **Stipend Distribution**
 - Runs every Sunday at 1 AM UTC (after tax)
-- Distributes 80% of government pool equally
+- Distributes 80% of government pool: bonuses first (at most half), the rest equally
 - **Engagement Bonus**: +10 tokens if earned anything last week
 - **New User Bonus**: +20 tokens for first 4 weeks
 - Universal basic income for all accounts
@@ -148,10 +148,10 @@ QUEUE_UPDATE_INTERVAL=1      # Hours
 ```go
 Balance          Rate    Example Tax
 < 200            0%      0 tokens
-200-500          5%      250 → 12.5 tokens
-500-1000         10%     750 → 75 tokens
-1000-2000        15%     1500 → 225 tokens
-2000+            20%     3000 → 600 tokens
+200-500          5%      250 → 2.5 tokens
+500-1000         10%     750 → 40 tokens
+1000-2000        15%     1500 → 140 tokens
+2000+            20%     3000 → 415 tokens
 ```
 
 **Example Output**:
@@ -171,18 +171,20 @@ Balance          Rate    Example Tax
 
 **Logic**:
 1. Get government pool balance
-2. Calculate base stipend (80% / active accounts)
-3. Add engagement bonus (+10) if earned last week
-4. Add new user bonus (+20) for first 4 weeks
+2. Scale bonuses down if they need more than half of 80% of the pool
+3. Split the rest equally as the base stipend
+4. Add engagement bonus (+10) and new user bonus (+20, first 4 weeks), scaled
 5. Distribute to all accounts
 6. Create stipend records
 7. Deduct from government pool
 
 **Bonus Calculation**:
 ```
-Base Stipend: (Gov Pool × 0.80) / Active Accounts
-+ Engagement Bonus: +10 if earned > 0 last week
-+ New User Bonus: +20 if account age ≤ 4 weeks
+Budget: Gov Pool × 0.80
+Scale: min(1, (Budget / 2) / all bonuses)
+Base Stipend: (Budget - all bonuses × Scale) / Accounts
++ Engagement Bonus: +10 × Scale if earned > 0 last week
++ New User Bonus: +20 × Scale if account age ≤ 4 weeks
 = Total Stipend
 ```
 
@@ -190,16 +192,18 @@ Base Stipend: (Gov Pool × 0.80) / Active Accounts
 ```
 Government Pool: 10,000 tokens
 Active Accounts: 1,000
-Base Stipend: 8 tokens per account
+Bonuses wanted: 234 × 10 + 123 × 20 = 4,800 tokens
+Scale: 4,000 / 4,800 = 0.833
+Base Stipend: 4 tokens per account
 
 User A (new, earned 50 last week):
-  8 + 10 (engagement) + 20 (new user) = 38 tokens
+  4 + 8.33 (engagement) + 16.66 (new user) = 28.99 tokens
 
 User B (old, earned 0):
-  8 tokens
+  4 tokens
 
 User C (new, earned 0):
-  8 + 20 (new user) = 28 tokens
+  4 + 16.66 (new user) = 20.66 tokens
 ```
 
 **Example Output**:
@@ -207,8 +211,8 @@ User C (new, earned 0):
 💸 Starting stipend distribution...
 ✅ Stipend distribution completed in 4.5s
    - Accounts paid: 1,000
-   - Total distributed: 15,234.00 tokens
-   - Average per account: 15.23
+   - Total distributed: 7,998.40 tokens
+   - Average per account: 8.00
    - Engagement bonuses: 234
    - New user bonuses: 123
 ```

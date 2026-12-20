@@ -4,7 +4,7 @@ import { useBalance, useTransactions } from "@/lib/queries/hooks/useTokens"
 import { Card } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { TrendingUp, TrendingDown, Wallet, ArrowUpRight, ArrowDownRight, Coins, Sparkles, Flame } from "lucide-react"
+import { TrendingUp, TrendingDown, Wallet, ArrowUpRight, ArrowDownRight, Coins, Sparkles } from "lucide-react"
 import { formatDistanceToNow } from "date-fns"
 
 export default function WalletPage() {
@@ -167,23 +167,10 @@ export default function WalletPage() {
                       <Wallet className="w-4 h-4 text-indigo-600" />
                       Government Pool
                     </span>
-                    <span className="font-black text-indigo-600">30%</span>
+                    <span className="font-black text-indigo-600">40%</span>
                   </div>
                   <div className="w-full bg-stone-200 rounded-full h-4 border-2 border-stone-900 overflow-hidden">
-                    <div className="bg-indigo-500 h-full" style={{ width: "30%" }} />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex justify-between items-center mb-2">
-                    <span className="text-stone-700 flex items-center gap-2 font-medium">
-                      <Flame className="w-4 h-4 text-amber-600" />
-                      Burned (Deflationary)
-                    </span>
-                    <span className="font-black text-amber-600">10%</span>
-                  </div>
-                  <div className="w-full bg-stone-200 rounded-full h-4 border-2 border-stone-900 overflow-hidden">
-                    <div className="bg-amber-500 h-full" style={{ width: "10%" }} />
+                    <div className="bg-indigo-500 h-full" style={{ width: "40%" }} />
                   </div>
                 </div>
               </div>
