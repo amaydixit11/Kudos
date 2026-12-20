@@ -6,8 +6,23 @@ import { validateQuery } from '../middleware/validation.middleware';
 import feedClient from '../grpc/feedClient';
 import { z } from 'zod';
 import { logInfo } from '../utils/logger';
+import { FeedResponse } from '../types';
 
 const router = Router();
+
+// Posts elsewhere in the API carry an author object; the feed service sends flat fields.
+const withAuthors = (feed: FeedResponse) => ({
+  ...feed,
+  posts: feed.posts.map((post) => ({
+    ...post,
+    author: {
+      page_id: post.page_id,
+      username: post.username,
+      display_name: post.display_name,
+      avatar_url: post.avatar_url || null
+    }
+  }))
+});
 
 // Validation schemas
 const feedQuerySchema = z.object({
@@ -63,7 +78,7 @@ router.get(
         authenticated: !!req.user
       });
 
-      res.status(200).json(result);
+      res.status(200).json(withAuthors(result));
     } catch (error) {
       next(error);
     }
@@ -98,7 +113,7 @@ router.get(
         posts_count: result.posts.length
       });
 
-      res.status(200).json(result);
+      res.status(200).json(withAuthors(result));
     } catch (error) {
       next(error);
     }
@@ -125,7 +140,7 @@ router.get(
         posts_count: result.posts.length
       });
 
-      res.status(200).json(result);
+      res.status(200).json(withAuthors(result));
     } catch (error) {
       next(error);
     }

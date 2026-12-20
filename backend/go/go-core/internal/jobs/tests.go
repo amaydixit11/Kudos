@@ -427,7 +427,7 @@ func TestQueueService_VisibilityScore(t *testing.T) {
 	createTestPostWithMetrics(t, database.Pool, postID, 100.0, 2.5, 12) // 100 tokens, 2.5 velocity, 12 hours old
 
 	// Update visibility score
-	_, err = service.updateVisibilityScore(ctx, postID, 2.5)
+	err = service.updateVisibilityScore(ctx, PostInQueue{PostID: postID, TotalTokens: 100, EngagementVelocity: 2.5, HoursOld: 12})
 	if err != nil {
 		t.Fatalf("updateVisibilityScore failed: %v", err)
 	}
@@ -657,8 +657,8 @@ func BenchmarkQueueService_UpdatePost(b *testing.B) {
 		QueueLevel:         0,
 		TotalTokens:        50.0,
 		EngagementVelocity: 1.5,
-		QueueEnteredAt:     time.Now().Add(-12 * time.Hour),
-		CreatedAt:          time.Now().Add(-24 * time.Hour),
+		HoursInQueue:       12,
+		HoursOld:           24,
 	}
 
 	b.ResetTimer()

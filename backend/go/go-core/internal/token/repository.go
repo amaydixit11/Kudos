@@ -75,7 +75,13 @@ func (r *Repository) UpdateAccountStats(ctx context.Context, tx pgx.Tx, accountI
 			updated_at = NOW()
 		WHERE account_id = $3
 	`, spent, earned, accountID)
+	if err != nil || earned == 0 {
+		return err
+	}
 
+	_, err = tx.Exec(ctx, `
+		UPDATE pages SET total_tokens_earned = total_tokens_earned + $1 WHERE account_id = $2 AND is_primary
+	`, earned, accountID)
 	return err
 }
 
@@ -146,7 +152,8 @@ func (r *Repository) CreateTransaction(ctx context.Context, tx pgx.Tx, trans *Tr
 	return nil
 }
 
-// UpdateContentTokens updates token count on post/comment
+// UpdateContentTokens updates token and spender counts on post/comment.
+// Amount is negative for an unlike; one account can spend on a target only once.
 func (r *Repository) UpdateContentTokens(ctx context.Context, tx pgx.Tx, targetType, targetID string, amount float64) error {
 	var query string
 
@@ -155,6 +162,7 @@ func (r *Repository) UpdateContentTokens(ctx context.Context, tx pgx.Tx, targetT
 			UPDATE posts 
 			SET 
 				total_tokens_received = total_tokens_received + $1,
+				unique_spenders_count = unique_spenders_count + SIGN($1::numeric)::int,
 				last_token_received_at = NOW(),
 				updated_at = NOW()
 			WHERE post_id = $2
@@ -164,6 +172,7 @@ func (r *Repository) UpdateContentTokens(ctx context.Context, tx pgx.Tx, targetT
 			UPDATE comments 
 			SET 
 				total_tokens_received = total_tokens_received + $1,
+				unique_spenders_count = unique_spenders_count + SIGN($1::numeric)::int,
 				updated_at = NOW()
 			WHERE comment_id = $2
 		`

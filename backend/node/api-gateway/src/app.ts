@@ -53,6 +53,8 @@ app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 // RATE LIMITING
 // ============================================================================
 
+// Behind a proxy, req.ip is the proxy's, so every visitor would share one limit
+app.set("trust proxy", parseInt(process.env.TRUST_PROXY_HOPS || "0"));
 app.use(generalLimiter);
 
 // ============================================================================

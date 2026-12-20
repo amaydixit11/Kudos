@@ -1,6 +1,6 @@
 // src/routes/proxy.routes.ts
 
-import { Router } from "express";
+import { Request, Response, Router } from "express";
 import axios from "axios";
 import { authenticateToken, optionalAuth } from "../middleware/auth.middleware";
 import { authLimiter } from "../middleware/rateLimit.middleware";
@@ -123,6 +123,16 @@ router.get("/pages/me", authenticateToken, async (req, res, next) => {
   }
 });
 
+// AI characters, with their balances and diaries
+router.get("/characters", async (_req, res, next) => {
+  try {
+    const response = await httpClient.get(`${USER_SERVICE_URL}/api/v1/characters`);
+    res.status(response.status).json(response.data);
+  } catch (error) {
+    next(error);
+  }
+});
+
 // Update page
 router.patch("/pages/me", authenticateToken, async (req, res, next) => {
   try {
@@ -196,50 +206,45 @@ router.get("/pages/:username", optionalAuth, async (req, res, next) => {
 // CONTENT SERVICE PROXY
 // ============================================================================
 
+// Saves the post or comment first and charges second, so a rejected one costs nothing.
+// If the charge fails, what was saved is deleted again.
+const createAndCharge = async (
+  req: Request,
+  res: Response,
+  path: string,
+  getCost: () => Promise<{ has_sufficient_balance: boolean }>,
+  charge: () => Promise<{ was_free: boolean }>,
+  deletePath: (created: any) => string
+) => {
+  const config = { headers: { Authorization: req.headers.authorization } };
+  const noTokens = {
+    error: "Payment Required",
+    message: "Insufficient tokens, and no free ones left today.",
+  };
+  if (!(await getCost()).has_sufficient_balance) {
+    return res.status(402).json(noTokens);
+  }
+
+  const response = await httpClient.post(`${CONTENT_SERVICE_URL}/api/v1${path}`, req.body, config);
+  try {
+    const { was_free } = await charge();
+    logInfo("Created and charged", { path, account_id: req.user!.accountId, was_free });
+  } catch (error: any) {
+    logWarn("Charge failed, deleting", { path, account_id: req.user!.accountId, error: error.message });
+    await httpClient.delete(`${CONTENT_SERVICE_URL}/api/v1${deletePath(response.data)}`, config);
+    return res.status(402).json(noTokens);
+  }
+  return res.status(response.status).json(response.data);
+};
+
 // Create post - with token charging
 router.post("/posts", authenticateToken, async (req, res, next) => {
   try {
-    const accountId = req.user!.accountId;
-
-    // Step 1: Charge tokens for the post (uses free post if available, otherwise deducts 1 token)
-    let chargeResult;
-    try {
-      chargeResult = await tokenClient.chargePost({
-        account_id: accountId
-      });
-      logInfo("Post charged", { 
-        account_id: accountId, 
-        was_free: chargeResult.was_free,
-        message: chargeResult.message 
-      });
-    } catch (error: any) {
-      // Token service error - likely insufficient balance
-      logWarn("Post charge failed", { 
-        account_id: accountId, 
-        error: error.message 
-      });
-      return res.status(402).json({
-        error: "Payment Required",
-        message: error.message || "Insufficient tokens for post. You need 1 token or a free daily post available."
-      });
-    }
-
-    // Step 2: Create the post if charging succeeded
-    const response = await httpClient.post(
-      `${CONTENT_SERVICE_URL}/api/v1/posts`,
-      req.body,
-      {
-        headers: {
-          Authorization: req.headers.authorization,
-        },
-      }
-    );
-
-    logInfo("Post created via gateway", { 
-      account_id: accountId,
-      was_free: chargeResult.was_free 
-    });
-    res.status(response.status).json(response.data);
+    const account = { account_id: req.user!.accountId };
+    await createAndCharge(req, res, "/posts",
+      () => tokenClient.getPostCost(account),
+      () => tokenClient.chargePost(account),
+      (post) => `/posts/${post.post_id}`);
   } catch (error) {
     next(error);
   }
@@ -326,57 +331,17 @@ router.delete("/posts/:postId", authenticateToken, async (req, res, next) => {
 });
 
 // Create comment - with token charging
-router.post(
-  "/posts/:postId/comments",
-  authenticateToken,
-  async (req, res, next) => {
-    try {
-      const accountId = req.user!.accountId;
-
-      // Step 1: Charge tokens for the comment (uses free comments if available, otherwise deducts 0.5 tokens)
-      let chargeResult;
-      try {
-        chargeResult = await tokenClient.chargeComment({
-          account_id: accountId
-        });
-        logInfo("Comment charged", { 
-          account_id: accountId, 
-          was_free: chargeResult.was_free,
-          message: chargeResult.message 
-        });
-      } catch (error: any) {
-        // Token service error - likely insufficient balance
-        logWarn("Comment charge failed", { 
-          account_id: accountId, 
-          error: error.message 
-        });
-        return res.status(402).json({
-          error: "Payment Required",
-          message: error.message || "Insufficient tokens for comment. You need 0.5 tokens or a free daily comment available."
-        });
-      }
-
-      // Step 2: Create the comment if charging succeeded
-      const response = await httpClient.post(
-        `${CONTENT_SERVICE_URL}/api/v1/posts/${req.params.postId}/comments`,
-        req.body,
-        {
-          headers: {
-            Authorization: req.headers.authorization,
-          },
-        }
-      );
-
-      logInfo("Comment created via gateway", { 
-        post_id: req.params.postId,
-        was_free: chargeResult.was_free 
-      });
-      res.status(response.status).json(response.data);
-    } catch (error) {
-      next(error);
-    }
+router.post("/posts/:postId/comments", authenticateToken, async (req, res, next) => {
+  try {
+    const account = { account_id: req.user!.accountId };
+    await createAndCharge(req, res, `/posts/${req.params.postId}/comments`,
+      () => tokenClient.getCommentCost(account),
+      () => tokenClient.chargeComment(account),
+      (comment) => `/comments/${comment.comment_id}`);
+  } catch (error) {
+    next(error);
   }
-);
+});
 
 // Get comments for post
 router.get("/posts/:postId/comments", async (req, res, next) => {

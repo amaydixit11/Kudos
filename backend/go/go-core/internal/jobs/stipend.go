@@ -3,6 +3,7 @@ package jobs
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"sync"
 
@@ -12,6 +13,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
+
+// ErrPoolTooSmall means no stipends are paid this week.
+var ErrPoolTooSmall = errors.New("insufficient government pool balance")
 
 type StipendService struct {
 	db     *pgxpool.Pool
@@ -54,7 +58,7 @@ func (s *StipendService) RunStipendDistribution(ctx context.Context) (*StipendSt
 	}
 
 	if govPoolBalance < s.config.Economy.Stipend.MinPool {
-		return stats, fmt.Errorf("insufficient government pool balance: %.2f", govPoolBalance)
+		return stats, fmt.Errorf("%w: %.2f", ErrPoolTooSmall, govPoolBalance)
 	}
 
 	// Get all eligible accounts

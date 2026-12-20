@@ -43,6 +43,18 @@ func TestTokenServiceMovesGovernmentPool(t *testing.T) {
 		return v
 	}
 
+	checkCounts := func(when string, wantPeople, wantEarned float64) {
+		t.Helper()
+		var people, earned float64
+		if err := db.QueryRow(ctx, `SELECT unique_spenders_count::float8, total_tokens_earned::float8
+			FROM posts JOIN pages USING (page_id) WHERE username = 'pool_test'`).Scan(&people, &earned); err != nil {
+			t.Fatal(err)
+		}
+		if people != wantPeople || earned != wantEarned {
+			t.Errorf("after %s: %v people, %v earned, want %v and %v", when, people, earned, wantPeople, wantEarned)
+		}
+	}
+
 	const newAccount = `INSERT INTO accounts (phone_number, phone_verified_at) VALUES ($1, NOW()) RETURNING account_id::text`
 	spender := id(newAccount, "+15550000001")
 	creator := id(newAccount, "+15550000002")
@@ -63,6 +75,7 @@ func TestTokenServiceMovesGovernmentPool(t *testing.T) {
 	if got := pool() - before; math.Abs(got-4) > 1e-9 {
 		t.Errorf("pool moved by %.2f after a 10-token spend, want 4", got)
 	}
+	checkCounts("like", 1, 6)
 
 	if _, err := s.Unlike(ctx, &UnlikeRequest{AccountID: spender, TransactionID: spent.TransactionID}); err != nil {
 		t.Fatal(err)
@@ -70,6 +83,7 @@ func TestTokenServiceMovesGovernmentPool(t *testing.T) {
 	if got := pool() - before; math.Abs(got) > 1e-9 {
 		t.Errorf("pool is off by %.2f after unlike, want 0", got)
 	}
+	checkCounts("unlike", 0, 0)
 
 	for i := 0; i < 3; i++ { // 2 free comments a day, the third is paid
 		if _, err := s.ChargeForComment(ctx, spender); err != nil {
